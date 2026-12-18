@@ -1,0 +1,8 @@
+cat
+cot
+cut
+char
+unsigned
+while
+else
+return
