@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "locale": "en-US",
+  "context": "admin",
+  "fields": {"hostname": "hostname"},
+  "topics": {"hostname": {"path": "/help/network/#hostname"}}
+}

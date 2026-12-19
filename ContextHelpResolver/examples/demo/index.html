@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextHelpResolver | GlidePhase</title>
+<style>
+:root { font-family: system-ui,sans-serif; color: #18262f; background:#f4f7f8; }
+body { margin:0; } header { background:#112b36; color:white; padding:24px max(24px,calc((100% - 850px)/2)); }
+header small { color:#9cd8ca; letter-spacing:.08em; } h1 { margin:8px 0 0; font-size:26px; }
+main { max-width:850px; margin:32px auto; padding:0 20px; } section { background:white; border:1px solid #dce5e8; border-radius:12px; padding:24px; margin-bottom:20px; }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; } h2 { margin:0; font-size:20px; }
+label { display:block; font-weight:600; margin:20px 0 5px; } input { box-sizing:border-box; width:100%; padding:11px; border:1px solid #a6bac2; border-radius:6px; font:inherit; }
+a,button { color:#076b62; font-weight:600; } .action { display:inline-block; background:#08675f; color:white; border:0; border-radius:7px; padding:10px 15px; text-decoration:none; font:inherit; cursor:pointer; }
+a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #d29130; outline-offset:3px; }
+#status { color:#475f69; min-height:24px; } .hint { color:#475f69; font-size:14px; }
+</style>
+</head>
+<body>
+<header><small>GLIDEPHASE / DEVELOPER TOOLS</small><h1>ContextHelpResolver</h1></header>
+<main>
+<section>
+<div class="bar"><h2>Network configuration</h2><a class="action" data-context-help target="context-help" href="./help/network.html">Open Help</a></div>
+<p id="shortcut" class="hint">Select a field and press F1, or use the Help link beside it. Help opens independently of this page.</p>
+<form>
+<label for="host">Host name</label><input id="host" name="hostName" value="edge-node-01" aria-describedby="shortcut"><a data-context-help target="context-help" href="./help/network.html?topic=hostname#hostname">Host name help</a>
+<label for="primary">Primary address</label><input id="primary" name="primaryAddress" value="192.0.2.10" aria-describedby="shortcut"><a data-context-help target="context-help" href="./help/network.html?topic=address#address">Address help</a>
+<label for="secondary">Secondary address</label><input id="secondary" name="secondaryAddress" placeholder="Optional" aria-describedby="shortcut">
+<label for="dns">DNS server</label><input id="dns" name="dnsServer" value="192.0.2.53" aria-describedby="shortcut"><a data-context-help target="context-help" href="./help/network.html?topic=dns#dns">DNS help</a>
+</form>
+</section>
+<section>
+<div class="bar"><h2>Dynamic UI</h2><button id="add" type="button" class="action">Add a help link</button></div>
+<p class="hint">New links work without registering additional listeners.</p>
+<div id="dynamic"></div><p role="status" id="status">Loading the resolver…</p>
+</section>
+</main>
+<script type="module">
+import { ContextHelpResolver } from "../../src/index.js";
+const status = document.querySelector("#status");
+try {
+ const manifest = await fetch("./topics.json").then(r => { if (!r.ok) throw Error("Manifest unavailable"); return r.json(); });
+ // Paths in the manifest are relative to the demonstration's own site root.
+ // Make them deployment-relative for this nested demonstration.
+ for (const topic of Object.values(manifest.topics)) topic.path = new URL("." + topic.path, location.href).href;
+ const help = new ContextHelpResolver({
+   endpoint: "./help/network.html", manifest, fieldHelp:true,
+   routeMode:"static", unknownTopic:"reject",
+   onFailure: () => { status.textContent = "Popup blocked or unavailable. Use a visible documentation link or allow popups."; }
+ }).start();
+ document.querySelector("#add").addEventListener("click", () => {
+   const link = document.createElement("a");
+   link.href = "./help/network.html?topic=dns#dns";
+   link.dataset.contextHelp = "";
+   link.target = "context-help";
+   link.textContent = "DNS documentation";
+   const p = document.createElement("p"); p.append(link);
+   document.querySelector("#dynamic").append(p);
+ });
+ status.textContent = "Resolver ready.";
+ window.addEventListener("pagehide", e => { if (!e.persisted) help.stop(); });
+} catch (error) { status.textContent = error.message + ". Native help links still work."; }
+</script>
+</body></html>

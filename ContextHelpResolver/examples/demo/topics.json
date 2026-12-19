@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "locale": "en-US",
+  "context": "network",
+  "fields": {
+    "hostName": "hostname",
+    "primaryAddress": "address",
+    "secondaryAddress": "address",
+    "dnsServer": "dns"
+  },
+  "topics": {
+    "hostname": {"path": "/help/network.html#hostname"},
+    "address": {"path": "/help/network.html#address"},
+    "dns": {"path": "/help/network.html#dns"}
+  }
+}

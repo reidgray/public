@@ -1,0 +1,30 @@
+{
+  "name": "context-help-resolver",
+  "version": "2.0.0-beta.1",
+  "description": "Framework-agnostic, deterministic interception of web application help links.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "context-help-validate": "./bin/validate.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate:demo": "node bin/validate.js examples/demo/topics.json examples/demo",
+    "test:browser": "playwright test",
+    "test:browser:install": "playwright install"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
