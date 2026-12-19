@@ -1,6 +1,6 @@
 # GlidePhase | Keyword Hash Index
 
-**A C demonstration of hybrid hash-table collision resolution**
+**A C demonstration of chained hash-table collision resolution**
 
 This utility, written by Reid Gray, indexes keywords from a text file in a fixed-size hash table. It combines a lightweight string hash, iterative quadratic rehashing and singly linked chains to demonstrate how collisions can be handled when multiple keys map to the same bucket.
 
