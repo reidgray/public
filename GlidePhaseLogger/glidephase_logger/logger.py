@@ -50,6 +50,13 @@ class GlidePhaseLogger:
         if profile not in PROFILES:
             raise ValueError("Unknown logging profile")
         defaults = PROFILES[profile]
+        self._profile = profile
+        self._fatal_only = profile == "FATAL_ONLY"
+        if self._fatal_only and (
+                level not in (None, "CRITICAL") or detail not in (None, "MINIMAL")
+                or destination not in (None, "STDERR") or console != "STDERR"
+                or require_critical_persistence not in (None, False)):
+            raise ValueError("FATAL_ONLY requires CRITICAL, MINIMAL, STDERR and no disk persistence")
         self.level = defaults[0] if level is None else level
         self.detail = defaults[1] if detail is None else detail
         self.destination = defaults[2] if destination is None else destination
@@ -94,6 +101,10 @@ class GlidePhaseLogger:
         self._degraded = False
 
     @property
+    def profile(self):
+        return self._profile
+
+    @property
     def events(self):
         return self._events
 
@@ -114,11 +125,15 @@ class GlidePhaseLogger:
             stamp = timestamp if timestamp is not None else datetime.now(timezone.utc)
             if not isinstance(stamp, datetime) or stamp.utcoffset() is None:
                 raise ValueError("Timestamp must be a timezone-aware datetime")
-            prefix = f"{self.name}_{stamp.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}_{os.getpid()}_{uuid.uuid4().hex[:12]}"
             self._opened = True
             self._closed = False
+            if self._fatal_only:
+                # Deliberately never construct a storage or recovery object.
+                self._setup_handler(SafeConsoleHandler(sys.stderr))
+                return self
             if self.level == "OFF":
                 return self
+            prefix = f"{self.name}_{stamp.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}_{os.getpid()}_{uuid.uuid4().hex[:12]}"
             if self.destination in ("FILE", "BOTH"):
                 try:
                     self._directory = SecureDirectory(self.log_dir)
@@ -147,7 +162,8 @@ class GlidePhaseLogger:
     def is_enabled(self, level):
         self._check_owner()
         with self._lock:
-            return level in _LEVELS and level != "OFF" and _LEVELS[level] >= _LEVELS[self.level]
+            threshold = logging.CRITICAL if self._fatal_only else _LEVELS[self.level]
+            return level in _LEVELS and level != "OFF" and _LEVELS[level] >= threshold
 
     def _queue(self, entry):
         self._pending.append(entry)
@@ -178,9 +194,11 @@ class GlidePhaseLogger:
         with self._lock:
             if level not in _LEVELS or level == "OFF":
                 raise ValueError("Invalid event severity")
-            if not self.is_enabled(level):
-                return False
             severity = _LEVELS[level]
+            # Fast path: no event lookup, sanitization, timestamp, handler or I/O.
+            threshold = logging.CRITICAL if self._fatal_only else _LEVELS[self.level]
+            if severity < threshold:
+                return False
             if self._closed:
                 self._dropped += 1
                 self._degraded = True
@@ -192,9 +210,9 @@ class GlidePhaseLogger:
                 event = self._events[identifier(code)]
                 fields = safe_fields(event, measurements)
                 message = f"{code}: {event.message}"
-                if self.detail != "MINIMAL" and fields:
+                if not self._fatal_only and self.detail != "MINIMAL" and fields:
                     message += " | " + fields
-                if exc is not None and self.detail == "VERBOSE":
+                if not self._fatal_only and exc is not None and self.detail == "VERBOSE":
                     kind, depth = safe_exception(exc)
                     message += f" | exception={kind} frames={depth}"
             except Exception:
@@ -225,6 +243,16 @@ class GlidePhaseLogger:
                 except Exception:
                     self._failures += 1
                     self._degraded = True
+            if self._fatal_only:
+                # A failed stream is not permission to create log files elsewhere.
+                if not console_ok:
+                    console_ok = screen(line)
+                if not console_ok:
+                    self._dropped += 1
+                    self._degraded = True
+                    self._critical_lost = True
+                    last_resort()
+                return console_ok
             file_requested = self.destination in ("FILE", "BOTH")
             console_requested = self.destination in ("STDOUT", "STDERR", "BOTH")
             if (file_requested and not file_ok) or (console_requested and not console_ok):
@@ -251,6 +279,7 @@ class GlidePhaseLogger:
     def warning(self, code, **fields): return self.log("WARNING", code, **fields)
     def error(self, code, **fields): return self.log("ERROR", code, **fields)
     def critical(self, code, **fields): return self.log("CRITICAL", code, **fields)
+    def fatal(self, code, **fields): return self.critical(code, **fields)
     def exception(self, code, exc=None, **fields):
         return self.log("ERROR", code, exc=exc if exc is not None else sys.exc_info()[1], **fields)
 
@@ -259,6 +288,8 @@ class GlidePhaseLogger:
         with self._lock:
             if level not in _LEVELS:
                 raise ValueError("Unknown severity")
+            if self._fatal_only and level != "CRITICAL":
+                raise ValueError("FATAL_ONLY severity is fixed")
             was_off = self.level == "OFF"
             self.level = level
             if was_off and level != "OFF" and self._opened and self._journal is None:
@@ -270,6 +301,8 @@ class GlidePhaseLogger:
         with self._lock:
             if detail not in _DETAILS:
                 raise ValueError("Unknown detail level")
+            if self._fatal_only and detail != "MINIMAL":
+                raise ValueError("FATAL_ONLY detail is fixed")
             self.detail = detail
 
     def set_destination(self, destination):
@@ -277,6 +310,10 @@ class GlidePhaseLogger:
         with self._lock:
             if destination not in _DESTINATIONS:
                 raise ValueError("Unknown destination")
+            if self._fatal_only and destination != "STDERR":
+                raise ValueError("FATAL_ONLY destination is fixed")
+            if destination == self.destination:
+                return
             opened = self._opened
             self.close()
             self.destination = destination
@@ -317,6 +354,8 @@ class GlidePhaseLogger:
         self._check_owner()
         with self._lock:
             return {"status": "DEGRADED" if self._degraded else "OK",
+                    "profile": self._profile,
+                    "disk_logging_allowed": not self._fatal_only and self.level != "OFF",
                     "active_handlers": len(self._logger.handlers),
                     "lifecycle": "OPEN" if self._opened else ("CLOSED" if self._closed else "NEW"),
                     "persistence_available": self._file is not None and self._file.stream is not None,
@@ -440,7 +479,7 @@ class GlidePhaseLogger:
                     sys.unraisablehook = previous_unraisable
                 _RUN_HOOK_LOCK.release()
         if status == 0 and (self._worker_failed or
-                           (self.require_critical_persistence and self._critical_lost)):
+                           ((self.require_critical_persistence or self._fatal_only) and self._critical_lost)):
             status = 2
         return status
 

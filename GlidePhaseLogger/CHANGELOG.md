@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — Production deployment and architectural drivers
+
+- Document extensibility and production performance alongside security, reliability and lightweight deployment as architectural drivers.
+- Add locked `FATAL_ONLY` profile: CRITICAL/MINIMAL on stderr only, with no filesystem storage or temporary recovery even on failure. Add `fatal()` alias.
+- Avoid duplicate level-lock acquisition in the suppressed-event fast path; add reproducible local benchmark harness.
+- Add six regression tests for fatal-only filtering, no storage, failure behavior, configuration and fast-path isolation.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for current implementation versus proposed extension interface and benchmark guidance.
+
 ## 0.2.0 — Security and reliability hardening
 
 Remediation of the v0.1.0 audit (commit abe6883).

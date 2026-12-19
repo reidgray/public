@@ -1,6 +1,6 @@
 # GlidePhaseLogger
 
-Version 0.2.0. A standalone, dependency-free Python 3.10+ package for application diagnostics, intended for reuse by SmartCrossLinker, BurstDetector and other projects. Uses native Python logging levels, records and handlers with an explicit secure formatter and isolated dispatch. Does not configure the root logger or use the global record factory.
+Version 0.3.0. A standalone, dependency-free Python 3.10+ package for application diagnostics, intended for reuse by SmartCrossLinker, BurstDetector and other projects. Uses native Python logging levels, records and handlers with an explicit secure formatter and isolated dispatch. Does not configure the root logger or use the global record factory.
 
 ## Install and use
 
@@ -36,7 +36,7 @@ For BurstDetector, use the same package with the application name "BurstDetector
 
 | Setting | Choices / default |
 |---|---|
-| profile | DEVELOPMENT, STANDARD (default), PRODUCTION |
+| profile | DEVELOPMENT, STANDARD (default), PRODUCTION, FATAL_ONLY |
 | level | DEBUG, INFO, WARNING, ERROR, CRITICAL, OFF |
 | detail | MINIMAL, STANDARD, VERBOSE |
 | destination | STDOUT, STDERR, FILE, BOTH |
@@ -50,14 +50,14 @@ For BurstDetector, use the same package with the application name "BurstDetector
 | durability | FLUSH (default), SYNC (PRODUCTION default) |
 | require_critical_persistence | True in PRODUCTION, otherwise False |
 
-Profile defaults: DEVELOPMENT = DEBUG/VERBOSE/BOTH; STANDARD = INFO/STANDARD/STDERR; PRODUCTION = CRITICAL/MINIMAL/BOTH. Explicit settings override profile defaults. Production alerts are critical diagnostic records, not email/webhook delivery. OFF creates no logs on open; setting it on an active logger suppresses further records without deleting existing logs.
+Profile defaults: DEVELOPMENT = DEBUG/VERBOSE/BOTH; STANDARD = INFO/STANDARD/STDERR; PRODUCTION = CRITICAL/MINIMAL/BOTH; FATAL_ONLY = CRITICAL/MINIMAL/STDERR (no disk). Explicit settings override ordinary profile defaults; FATAL_ONLY rejects conflicting overrides. Production alerts are critical diagnostic records, not email/webhook delivery. OFF creates no logs on open; setting it on an active logger suppresses further records without deleting existing logs.
 
 MINIMAL contains a UTC event timestamp, application name, severity, event ID, trusted message, and session sequence number. STANDARD adds allowed numeric/boolean metrics. VERBOSE also reports an allowlisted exception class and frame count, not real stack frames, paths or exception text. Severity and detail are independent.
 
 ### Public API
 
 - `open(timestamp=None)` starts a session, using a timezone-aware datetime for the UTC filename timestamp. Opening an already active session is idempotent. The first enabled event lazily opens a new instance; after explicit close use open to start another session.
-- `log(level, code, **measurements)`, `debug`, `info`, `warning`, `error`, `critical`, `exception`: return True if the requested file output was persisted (primary or journal), or if console-only output was delivered (console or journal). False indicates suppression, disabled output, closed logger or inability to deliver to the requested sink. This is not a guarantee against subsequent physical storage failure.
+- `log(level, code, **measurements)`, `debug`, `info`, `warning`, `error`, `critical` (alias `fatal`), `exception`: return True if the requested file output was persisted (primary or journal), or if console-only output was delivered (console or journal). False indicates suppression, disabled output, closed logger or inability to deliver to the requested sink. This is not a guarantee against subsequent physical storage failure.
 - `set_level`, `set_detail`, `set_destination`, `is_enabled`: runtime settings. Changing destination closes the session and opens a new one if previously active.
 - `rotate`, `flush`, `recover`, `close`: lifecycle and recovery. Recover returns the last successfully written journal path, if available while the session is active.
 - `get_health()`: snapshot of lifecycle, active handlers, currently open primary file (persistence_available), delivery failures, pending/dropped/recovered records, deliberate retention evictions and critical persistence failure. Health is cumulative for the logger instance. A degraded state or failed critical persistence is latched conservatively; create a new instance for an independent job.
@@ -65,6 +65,17 @@ MINIMAL contains a UTC event timestamp, application name, severity, event ID, tr
 - `worker(function, *args, **kwargs)`: worker/future boundary; logs a fixed critical event, latches worker failure, raises a fixed WorkerFailure without printing the original exception. Join threads and collect futures before returning from run.
 
 A context manager closes handlers but intentionally allows exceptions to propagate. Use run for sanitized CLI termination. Run temporarily installs process-wide thread and unraisable exception hooks and restores them when finished. Only one run boundary per process is allowed at once; use it at the outer application boundary, not in a shared library or an application with unrelated active threads. Threads must finish before the boundary exits. Direct application output, third-party logging, worker processes outside a protected entry point, OS crash reports, native fatal faults and exceptions outside run are not controlled by this package.
+
+## Restricted-infrastructure operation
+
+```python
+logger = GlidePhaseLogger("BurstDetector", profile="FATAL_ONLY")
+raise SystemExit(logger.run(main))
+```
+
+FATAL_ONLY suppresses DEBUG, INFO, WARNING and ERROR, accepts CRITICAL (`fatal()` is an alias), and emits sanitized minimal events to stderr only. It never creates normal or recovery files, even when stderr is unavailable. If console delivery fails it attempts a fixed emergency diagnostic, records the failure in health, and an otherwise successful protected run returns status 2. No disk persistence is requested. Unlike OFF, this mode still reports fatal failures. External stderr capture is outside the library's control. Select another profile to enable files or lower severity.
+
+For the design drivers, extension contracts and production performance benchmark, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## File output and recovery
 
@@ -91,4 +102,4 @@ cd GlidePhaseLogger
 python -m unittest discover -s tests -v
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for the audit remediation scope. Regression tests include synthetic leakage probes, failed writes, recovery priority/retention, explicit close, eight-thread stress (2,400 records), fork isolation, record-factory isolation, exit-status normalization and scoped hooks. The package has been tested on Linux with Python 3.12; application integrations and deployment-specific security review are separate work.
+See [CHANGELOG.md](CHANGELOG.md) for the audit remediation scope. Regression tests include fatal-only no-storage and failure behavior, synthetic leakage probes, failed writes, recovery priority/retention, explicit close, eight-thread stress (2,400 records), fork isolation, record-factory isolation, exit-status normalization and scoped hooks. The package has been tested on Linux with Python 3.12; application integrations and deployment-specific security review are separate work.
