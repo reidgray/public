@@ -2,9 +2,9 @@
 
 **GlidePhase Networks · Python reference implementation · v0.1.0**
 
-A domain-independent, adaptive time-series module for complex event processing (CEP). Based on Reid Gray's 2013 *Modules.BurstDetector* functional specification and Augustine et al.'s 2012 SPOONS Trend Monitor research. This is a new AI-assisted implementation, not the original Microsoft or Netflix software.
+A domain-independent, adaptive time-series module for complex event processing (CEP). Based on Reid Gray's 2014 project and Augustine et al.'s 2012 SPOONS Trend Monitor research. This is a new AI-assisted implementation.
 
-The module answers **when did the signal become unusually high?** It does not determine why. A downstream CEP engine can correlate burst periods from query traffic, media complaints, service metrics, or any suitably sampled numerical signal.
+The module answers **when did the signal become unusually high?** It does not determine why. A downstream event engine can correlate burst periods from query traffic, media complaints, service metrics, or any suitably sampled numerical signal.
 
 ## Pipeline
 
