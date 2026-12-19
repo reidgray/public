@@ -45,10 +45,28 @@ test("createPages helper writes manifest, invokes Python and preserves existing 
       publishedPages,contentDir:path.join(__dirname,"../examples/content"),cacheDir:dir
     });
     assert.equal(generated.length,publishedPages.length);
+    assert.equal(fs.existsSync(path.join(dir,"logs")), false);
     const ssh=generated.find(p=>p.path==="/docs/v1/sftp/");
     assert.equal(ssh.context.id,"v1/sftp-overview.md");
     assert.ok(ssh.context.relatedTopics.some(l=>l.url==="/docs/v1/reverse-proxy/"));
     assert.ok(generated.every(p=>Array.isArray(p.context.relatedTopics)));
     assert.deepEqual(generated.find(p=>p.path==="/docs/v2/sftp/").context.relatedTopics,[]);
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test("createPages stops on a failed build without leaking arguments or creating log files", () => {
+  const {createDocumentationPages} = require("./create-pages.example.cjs");
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"crosslink-failure-"));
+  try {
+    const generated=[];
+    const sentinel="SYNTHETIC_SECRET_PATH";
+    assert.throws(()=>createDocumentationPages({
+      actions:{createPage:page=>generated.push(page)},
+      publishedPages:[],contentDir:path.join(dir,sentinel),cacheDir:dir
+    }), error=>error.message === "SmartCrossLinker failed; see sanitized diagnostics." &&
+        !error.message.includes(sentinel));
+    assert.deepEqual(generated,[]);
+    assert.equal(fs.existsSync(path.join(dir,"logs")),false);
+    assert.equal(fs.existsSync(path.join(dir,"crosslinks.json")),false);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
