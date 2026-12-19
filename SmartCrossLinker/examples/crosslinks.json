@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "method": "hybrid",
+  "effective_method": "hybrid",
+  "config": {
+    "top_k": 3,
+    "min_score": 0.2,
+    "lsi_dimensions": 4,
+    "semantic_weight": 0.4,
+    "include_existing": false,
+    "max_features": 50000,
+    "actual_lsi_dimensions": 4
+  },
+  "pages": {
+    "/docs/v1/database-backup": {
+      "source": "v1/db-backup.md",
+      "url": "/docs/v1/database-backup/",
+      "title": "Database backup and recovery",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/recovery/",
+          "title": "Recover a SQL database",
+          "score": 0.63278,
+          "lexical_score": 0.387967,
+          "semantic_score": 1.0,
+          "shared_terms": [
+            "database",
+            "recovery",
+            "sql",
+            "sql database",
+            "backup"
+          ]
+        }
+      ]
+    },
+    "/docs/v1/recovery": {
+      "source": "v1/recovery.md",
+      "url": "/docs/v1/recovery/",
+      "title": "Recover a SQL database",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/database-backup/",
+          "title": "Database backup and recovery",
+          "score": 0.63278,
+          "lexical_score": 0.387967,
+          "semantic_score": 1.0,
+          "shared_terms": [
+            "database",
+            "recovery",
+            "sql",
+            "sql database",
+            "backup"
+          ]
+        }
+      ]
+    },
+    "/docs/v1/reverse-proxy": {
+      "source": "v1/reverse-proxy.md",
+      "url": "/docs/v1/reverse-proxy/",
+      "title": "SSH reverse proxy",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/sftp/",
+          "title": "SFTP file transfer",
+          "score": 0.537282,
+          "lexical_score": 0.262698,
+          "semantic_score": 0.949158,
+          "shared_terms": [
+            "proxy",
+            "reverse",
+            "reverse proxy",
+            "transfer",
+            "ssh"
+          ]
+        },
+        {
+          "url": "/docs/v1/ssh-keys/",
+          "title": "SSH public key authentication",
+          "score": 0.308806,
+          "lexical_score": 0.087575,
+          "semantic_score": 0.640652,
+          "shared_terms": [
+            "ssh",
+            "key",
+            "configure",
+            "host",
+            "host key"
+          ]
+        },
+        {
+          "url": "/docs/v1/ssh-troubleshooting/",
+          "title": "Troubleshoot SSH connections",
+          "score": 0.279536,
+          "lexical_score": 0.105666,
+          "semantic_score": 0.540341,
+          "shared_terms": [
+            "ssh",
+            "connections",
+            "network",
+            "key",
+            "host"
+          ]
+        }
+      ]
+    },
+    "/docs/v1/sftp": {
+      "source": "v1/sftp-overview.md",
+      "url": "/docs/v1/sftp/",
+      "title": "SFTP file transfer",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/reverse-proxy/",
+          "title": "SSH reverse proxy",
+          "score": 0.537282,
+          "lexical_score": 0.262698,
+          "semantic_score": 0.949158,
+          "shared_terms": [
+            "proxy",
+            "reverse",
+            "reverse proxy",
+            "transfer",
+            "ssh"
+          ]
+        },
+        {
+          "url": "/docs/v1/ssh-keys/",
+          "title": "SSH public key authentication",
+          "score": 0.276058,
+          "lexical_score": 0.20935,
+          "semantic_score": 0.37612,
+          "shared_terms": [
+            "key",
+            "ssh",
+            "authentication ssh",
+            "ssh public",
+            "public"
+          ]
+        }
+      ]
+    },
+    "/de/docs/v1/ssh": {
+      "source": "v1/ssh-de.md",
+      "url": "/de/docs/v1/ssh/",
+      "title": "SSH-Schlüsselauthentifizierung",
+      "version": "1",
+      "locale": "de",
+      "related": []
+    },
+    "/docs/v1/ssh-keys": {
+      "source": "v1/ssh-keys.md",
+      "url": "/docs/v1/ssh-keys/",
+      "title": "SSH public key authentication",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/ssh-troubleshooting/",
+          "title": "Troubleshoot SSH connections",
+          "score": 0.480879,
+          "lexical_score": 0.14002,
+          "semantic_score": 0.992169,
+          "shared_terms": [
+            "ssh",
+            "key",
+            "public",
+            "public key",
+            "authentication"
+          ]
+        },
+        {
+          "url": "/docs/v1/reverse-proxy/",
+          "title": "SSH reverse proxy",
+          "score": 0.308806,
+          "lexical_score": 0.087575,
+          "semantic_score": 0.640652,
+          "shared_terms": [
+            "ssh",
+            "key",
+            "configure",
+            "host",
+            "host key"
+          ]
+        },
+        {
+          "url": "/docs/v1/sftp/",
+          "title": "SFTP file transfer",
+          "score": 0.276058,
+          "lexical_score": 0.20935,
+          "semantic_score": 0.37612,
+          "shared_terms": [
+            "key",
+            "ssh",
+            "authentication ssh",
+            "ssh public",
+            "public"
+          ]
+        }
+      ]
+    },
+    "/docs/v1/ssh-troubleshooting": {
+      "source": "v1/ssh-troubleshooting.md",
+      "url": "/docs/v1/ssh-troubleshooting/",
+      "title": "Troubleshoot SSH connections",
+      "version": "1",
+      "locale": "en",
+      "related": [
+        {
+          "url": "/docs/v1/ssh-keys/",
+          "title": "SSH public key authentication",
+          "score": 0.480879,
+          "lexical_score": 0.14002,
+          "semantic_score": 0.992169,
+          "shared_terms": [
+            "ssh",
+            "key",
+            "public",
+            "public key",
+            "authentication"
+          ]
+        },
+        {
+          "url": "/docs/v1/reverse-proxy/",
+          "title": "SSH reverse proxy",
+          "score": 0.279536,
+          "lexical_score": 0.105666,
+          "semantic_score": 0.540341,
+          "shared_terms": [
+            "ssh",
+            "connections",
+            "network",
+            "key",
+            "host"
+          ]
+        }
+      ]
+    },
+    "/docs/v1/tls-certificates": {
+      "source": "v1/tls-certificates.md",
+      "url": "/docs/v1/tls-certificates/",
+      "title": "TLS certificate management",
+      "version": "1",
+      "locale": "en",
+      "related": []
+    },
+    "/docs/v2/sftp": {
+      "source": "v2/sftp-overview.md",
+      "url": "/docs/v2/sftp/",
+      "title": "SFTP file transfer (v2)",
+      "version": "2",
+      "locale": "en",
+      "related": []
+    }
+  },
+  "warnings": [],
+  "skipped": [
+    {
+      "source": "v1/draft.md",
+      "reason": "excluded by front matter"
+    }
+  ]
+}
