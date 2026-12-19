@@ -1,0 +1,44 @@
+{
+  "augustine": {
+    "config": {
+      "mode": "augustine",
+      "alpha": 0.1,
+      "beta": 0.05,
+      "threshold_multiplier": 1,
+      "adaptation_policy": "continuous"
+    },
+    "calibration_f05": 0.35519125683060115,
+    "holdout_metrics": {
+      "tp": 42,
+      "fp": 86,
+      "fn": 0,
+      "tn": 152,
+      "precision": 0.328125,
+      "recall": 1.0,
+      "f05": 0.37906137184115524,
+      "false_positive_rate": 0.36134453781512604
+    },
+    "events": 44
+  },
+  "statistical": {
+    "config": {
+      "mode": "statistical",
+      "alpha": 0.2,
+      "beta": 0.2,
+      "threshold_multiplier": 5,
+      "adaptation_policy": "exclude_bursts"
+    },
+    "calibration_f05": 1.0,
+    "holdout_metrics": {
+      "tp": 42,
+      "fp": 0,
+      "fn": 0,
+      "tn": 238,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f05": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "events": 4
+  }
+}

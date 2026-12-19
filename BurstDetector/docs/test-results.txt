@@ -1,0 +1,29 @@
+test_grid_and_scores (test_burst_detector.CalibrationTests.test_grid_and_scores) ... ok
+test_metrics (test_burst_detector.CalibrationTests.test_metrics) ... ok
+test_invalid (test_burst_detector.ComparisonTests.test_invalid) ... ok
+test_positive_multiplier_monotonic (test_burst_detector.ComparisonTests.test_positive_multiplier_monotonic) ... ok
+test_signed_trend_and_equality (test_burst_detector.ComparisonTests.test_signed_trend_and_equality) ... ok
+test_specification_figure (test_burst_detector.ComparisonTests.test_specification_figure) ... ok
+test_statistical_strict_and_zero (test_burst_detector.ComparisonTests.test_statistical_strict_and_zero) ... ok
+test_gap_and_streaming (test_burst_detector.EventTests.test_gap_and_streaming) ... ok
+test_no_event (test_burst_detector.EventTests.test_no_event) ... ok
+test_pending_gap_not_included (test_burst_detector.EventTests.test_pending_gap_not_included) ... ok
+test_strict (test_burst_detector.EventTests.test_strict) ... ok
+test_custom_filter (test_burst_detector.FilterTests.test_custom_filter) ... ok
+test_hand_calculated (test_burst_detector.FilterTests.test_hand_calculated) ... ok
+test_batch_stream_equivalence_both_modes_and_policies (test_burst_detector.PipelineTests.test_batch_stream_equivalence_both_modes_and_policies) ... ok
+test_constant_and_permanent_step (test_burst_detector.PipelineTests.test_constant_and_permanent_step) ... ok
+test_datetime_and_irregular (test_burst_detector.PipelineTests.test_datetime_and_irregular) ... ok
+test_declining_and_periodic_signals (test_burst_detector.PipelineTests.test_declining_and_periodic_signals) ... ok
+test_independent_signals (test_burst_detector.PipelineTests.test_independent_signals) ... ok
+test_inputs_not_mutated_and_selectors (test_burst_detector.PipelineTests.test_inputs_not_mutated_and_selectors) ... ok
+test_invalid_input_does_not_advance (test_burst_detector.PipelineTests.test_invalid_input_does_not_advance) ... ok
+test_no_leakage_and_policy (test_burst_detector.PipelineTests.test_no_leakage_and_policy) ... ok
+test_refit (test_burst_detector.PipelineTests.test_refit) ... ok
+test_state_moments (test_burst_detector.PipelineTests.test_state_moments) ... ok
+test_three_ports (test_burst_detector.PipelineTests.test_three_ports) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.114s
+
+OK
