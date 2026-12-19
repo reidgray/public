@@ -1,6 +1,7 @@
 """Command-line entry point; atomic JSON output, no content rewriting."""
 import argparse
 import json
+import logging
 import os
 from pathlib import Path
 import sys
