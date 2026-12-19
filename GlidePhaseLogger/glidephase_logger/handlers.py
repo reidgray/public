@@ -1,84 +1,97 @@
-"""Exclusive timestamped files, physical-line rotation and safe failure fallback."""
+"""Python logging handlers with bounded line/byte rotation and exclusive files."""
 import logging
 import os
 from collections import deque
-from pathlib import Path
-from .recovery import emergency_write
+from .storage import write_all
 
 
 class LineRotatingFileHandler(logging.Handler):
-    def __init__(self, directory, prefix, max_lines, durability):
+    def __init__(self, directory, prefix, max_lines, durability, max_files, max_bytes):
         super().__init__()
-        self.directory = Path(directory)
+        self.directory = directory
         self.prefix = prefix
         self.max_lines = max_lines
         self.durability = durability
+        self.max_files = max_files
+        self.max_bytes = max_bytes
         self.sequence = 0
         self.lines = 0
+        self.bytes = 0
         self.stream = None
-        self.pending = deque(maxlen=128)
-        self.recovery_path = None
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.rotate()
+        self.files = deque()
+        self.owner = os.getpid()
+        try:
+            self.rotate()
+        except Exception:
+            self.close()
+            raise
+
+    def _check_owner(self):
+        if self.owner != os.getpid():
+            raise RuntimeError("Create a new logger in the child process")
 
     def rotate(self):
+        self._check_owner()
         with self.lock:
+            if self._closed:
+                raise RuntimeError("Diagnostic handler closed")
             if self.stream is not None:
                 self.stream.close()
                 self.stream = None
-            while True:
-                self.sequence += 1
-                path = self.directory / f"{self.prefix}_{self.sequence:04d}.log"
-                try:
-                    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-                except FileExistsError:
-                    continue
-                self.stream = os.fdopen(fd, "w", encoding="utf-8", newline="\n")
-                self.lines = 0
-                break
+            # Never grow the retention set if deletion is unavailable.
+            while len(self.files) >= self.max_files:
+                self.directory.unlink(self.files[0])
+                self.files.popleft()
+            # Unique session prefix; fail safely rather than looping forever on collisions.
+            self.sequence += 1
+            name = f"{self.prefix}_{self.sequence:06d}.log"
+            self.stream = self.directory.create(name)
+            self.files.append(name)
+            self.lines = self.bytes = 0
+            if self.durability == "SYNC":
+                self.directory.sync()
 
     def emit(self, record):
+        self._check_owner()
+        if self._closed:
+            raise RuntimeError("Diagnostic handler closed")
         line = self.format(record)
-        self.pending.append(line)
+        data = (line + "\n").encode("utf-8")
+        count = line.count("\n") + 1
+        if len(data) > self.max_bytes:
+            raise ValueError("Diagnostic record exceeds file size limit")
         try:
-            count = line.count("\n") + 1
-            if self.stream is None or (self.lines and self.lines + count > self.max_lines):
+            if self.stream is None or (self.lines and (self.lines + count > self.max_lines or self.bytes + len(data) > self.max_bytes)):
                 self.rotate()
-            self.stream.write(line + "\n")
+            write_all(self.stream, data)
             self.stream.flush()
             if self.durability == "SYNC" or record.levelno >= logging.CRITICAL:
                 os.fsync(self.stream.fileno())
+                self.directory.sync()
             self.lines += count
-            self.pending.pop()
+            self.bytes += len(data)
         except Exception:
-            self.recover()
-
-    def recover(self):
-        with self.lock:
-            if not self.pending:
-                return self.recovery_path
-            path = emergency_write(self.pending, self.directory)
-            if path is not None:
-                self.recovery_path = path
-                self.pending.clear()
-            return path
-
-    def flush(self):
-        with self.lock:
             if self.stream is not None:
                 try:
-                    self.stream.flush()
+                    self.stream.close()
                 except Exception:
-                    self.recover()
+                    pass
+                self.stream = None
+            raise
+
+    def flush(self):
+        if self.owner == os.getpid() and self.stream is not None:
+            with self.lock:
+                if self.stream is not None:
+                    self.stream.flush()
 
     def close(self):
+        # Unbuffered file descriptors can safely be closed in the fork child without
+        # flushing any inherited Python file buffer.
         with self.lock:
             try:
-                self.recover()
                 if self.stream is not None:
                     self.stream.close()
-            except Exception:
-                self.recover()
             finally:
                 self.stream = None
                 super().close()
@@ -86,5 +99,12 @@ class LineRotatingFileHandler(logging.Handler):
 
 class SafeConsoleHandler(logging.StreamHandler):
     def handleError(self, record):
-        # Never call logging's default handler: it can print raw diagnostics.
-        emergency_write((self.format(record),))
+        # Dispatcher handles delivery failure without invoking logging's traceback.
+        raise OSError("Console diagnostic output unavailable") from None
+
+    def flush(self):
+        # During explicit emit, flushing is a delivery requirement. At interpreter
+        # shutdown a closed redirected stream must not trigger a traceback.
+        if self._closed:
+            return
+        super().flush()

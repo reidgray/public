@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.2.0 — Security and reliability hardening
+
+Remediation of the v0.1.0 audit (commit abe6883).
+
+| Finding | Change |
+|---|---|
+| HIGH-01 | Normalize return values and SystemExit codes; fixed critical reporting for unsafe exits. |
+| HIGH-02 | Scoped thread/unraisable hooks and a worker wrapper; worker failures latch nonzero exit status. |
+| HIGH-03 | Private LogRecord creation and explicit safe formatting; no global factory or cached exception text. |
+| HIGH-04 | Independent fixed stderr last-resort reporting; protected cleanup. |
+| HIGH-05 | Reentrant lifecycle/dispatch lock; close prevents accidental reopening; explicit reopen supported. |
+| HIGH-06 | Delivery results, health counters, bounded priority recovery, nonzero production status on critical persistence failure. |
+| MED-01 | PID ownership guard and fork-child reset of the run-scope lock. |
+| MED-02 | Per-session file/byte limits and bounded atomically replaced recovery journals. Cross-session quotas remain operational policy. |
+| MED-03 | POSIX descriptor-anchored private directory validation and exclusive files; Windows ACL review remains deployment work. |
+| MED-04 | Immutable event catalog, strict identifiers and optional typed/ranged metrics. Catalog authors still must exclude sensitive data. |
+| MED-05 | Private severity decisions independent of native global disable/cache and record factory. |
+
+Regression suite: 26 tests on Linux/Python 3.12 (8 prior tests and 18 new regression tests). This is not a security certification. No proof of recovery across power loss, arbitrary native process crashes, or malicious code inside the application. Windows/macOS and the two downstream application integrations remain unverified.
+
+## 0.1.0
+
+Initial standalone implementation with severity and detail controls, production profile, rotation, allowlisted events and best-effort recovery.

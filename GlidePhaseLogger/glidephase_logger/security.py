@@ -1,5 +1,6 @@
-"""Only registered, trusted event definitions may produce diagnostic records."""
+"""Trusted event definitions and a formatter with an explicit output schema."""
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import logging
 import math
 import re
@@ -9,66 +10,109 @@ _SAFE_EXCEPTIONS = {
     ValueError, TypeError, OSError, RuntimeError, TimeoutError,
     ConnectionError, FileNotFoundError, PermissionError, UnicodeDecodeError,
     MemoryError, ZeroDivisionError, KeyError, IndexError, KeyboardInterrupt,
+    SystemExit,
 }
 
 
 def identifier(value):
-    if not isinstance(value, str) or not _IDENTIFIER.fullmatch(value):
+    if type(value) is not str or not _IDENTIFIER.fullmatch(value):
         raise ValueError("Invalid diagnostic identifier")
     return value
 
 
+def _number(value):
+    return (type(value) is int and abs(value) <= 10**18
+            or type(value) is float and math.isfinite(value) and abs(value) <= 10**18)
+
+
 @dataclass(frozen=True)
-class Event:
-    """Trusted source-code constant; never construct from user or document data."""
-    message: str
-    fields: tuple[str, ...] = ()
+class Metric:
+    """Trusted metric definition; kind is bool, int, float, or number."""
+    name: str
+    kind: str = "number"
+    minimum: int | float = -10**18
+    maximum: int | float = 10**18
 
     def __post_init__(self):
-        if (not isinstance(self.message, str) or not self.message
+        identifier(self.name)
+        if (self.kind not in ("bool", "int", "float", "number")
+                or not _number(self.minimum) or not _number(self.maximum)
+                or self.minimum > self.maximum):
+            raise ValueError("Invalid diagnostic metric")
+
+    def validate(self, value):
+        if self.kind == "bool":
+            valid = type(value) is bool
+        elif self.kind == "int":
+            valid = type(value) is int
+        elif self.kind == "float":
+            valid = type(value) is float
+        else:
+            valid = _number(value) or type(value) is bool
+        if not valid or not self.minimum <= value <= self.maximum:
+            raise ValueError("Unsafe diagnostic measurement")
+
+
+@dataclass(frozen=True)
+class Event:
+    """Trusted source-code constant; never construct from untrusted data."""
+    message: str
+    fields: tuple[str | Metric, ...] = ()
+
+    def __post_init__(self):
+        if (type(self.message) is not str or not self.message
                 or len(self.message) > 256 or not self.message.isprintable()):
             raise ValueError("Invalid diagnostic event definition")
-        if not isinstance(self.fields, tuple):
-            raise ValueError("Diagnostic fields must be a tuple")
+        if type(self.fields) is not tuple or len(self.fields) > 16:
+            raise ValueError("Invalid diagnostic field list")
+        names = []
         for field in self.fields:
-            identifier(field)
+            names.append(field.name if type(field) is Metric else identifier(field))
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate diagnostic field")
 
 
 def safe_exception(exc):
-    """Never serialize exception messages, filenames, frames or local variables."""
     kind = type(exc)
     name = kind.__name__ if kind in _SAFE_EXCEPTIONS else "Exception"
     depth = 0
-    tb = exc.__traceback__
-    while tb is not None:
-        depth += 1
-        tb = tb.tb_next
+    # Do not invoke an arbitrary exception object's __getattribute__.
+    if isinstance(exc, BaseException):
+        tb = BaseException.__traceback__.__get__(exc)
+        while tb is not None and depth < 10000:
+            depth += 1
+            tb = tb.tb_next
     return name, depth
 
 
 def safe_fields(event, values):
-    """Only explicitly registered finite numeric/boolean measurements are accepted."""
-    if set(values) - set(event.fields):
+    schema = tuple(f if type(f) is Metric else Metric(f) for f in event.fields)
+    if set(values) - {f.name for f in schema}:
         raise ValueError("Unregistered diagnostic field")
     result = []
-    for key in event.fields:
-        if key not in values:
-            continue
-        value = values[key]
-        if type(value) not in (bool, int, float):
-            raise ValueError("Unsafe diagnostic value")
-        if type(value) is float and not math.isfinite(value):
-            raise ValueError("Invalid diagnostic measurement")
-        if type(value) is int and abs(value) > 10**18:
-            raise ValueError("Invalid diagnostic measurement")
-        result.append(f"{key}={value}")
+    for field in schema:
+        if field.name in values:
+            value = values[field.name]
+            field.validate(value)
+            result.append(f"{field.name}={value}")
     return " ".join(result)
 
 
 class SecureLogFilter(logging.Filter):
-    """Defense in depth: reject records not explicitly constructed by this package."""
     def filter(self, record):
-        return (getattr(record, "_glidephase_safe", False) is True
+        return (type(record) is logging.LogRecord
+                and getattr(record, "_glidephase_safe", False) is True
                 and not record.args and record.exc_info is None
-                and record.stack_info is None and isinstance(record.msg, str)
-                and record.msg.isprintable())
+                and record.exc_text is None and record.stack_info is None
+                and type(record.msg) is str and record.msg.isprintable())
+
+
+class SafeFormatter(logging.Formatter):
+    """Never append exc_text, traceback, stack data or arbitrary extra fields."""
+    def format(self, record):
+        if not SecureLogFilter().filter(record):
+            return "CRITICAL GP-0001: Diagnostic record suppressed for security reasons."
+        name = identifier(record.name)
+        level = {10:"DEBUG",20:"INFO",30:"WARNING",40:"ERROR",50:"CRITICAL"}[record.levelno]
+        stamp = datetime.fromtimestamp(record.created, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return f"{stamp} {level} [{name}] {record.msg}"
