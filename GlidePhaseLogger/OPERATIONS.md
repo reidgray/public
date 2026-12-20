@@ -38,6 +38,27 @@ For file-backed production:
 
 For a host without storage infrastructure, use FATAL_ONLY instead of assuming a console-only standard profile prohibits all disk fallback.
 
+## Operational ownership and handoffs
+
+These are deployment roles, not necessarily separate people. Assign an accountable owner for each before deploying; the library does not provide a supervisor, collector, or site-wide retention service.
+
+| Responsible role | Required control | When / response to failure |
+| --- | --- | --- |
+| Application maintainer | Select a profile explicitly; emit only allowlisted, non-sensitive events; close the logger on normal and handled-error exits; preserve application exit status. Own detection state/checkpoints and replay. | At integration and shutdown. Report final health to the host without raw exception text or recovery paths. Never treat log recovery as detection-state recovery. |
+| Platform / deployment operator | Provide continuously drained stdout/stderr (including fd 2), progress monitoring, bounded watchdog and termination grace, and private log and temporary directories where applicable. | Before startup and throughout execution. Alert on stalls or collector failures; apply the configured termination/restart policy. Hard kills may lose in-memory records. |
+| Storage / retention operator | Size and enforce disk/inode quotas across concurrent sessions and temporary recovery storage; alert before exhaustion; govern retention and access. | Continuously monitor capacity. Archive or remove only verified inactive artifacts; preserve incident evidence under the applicable retention policy. |
+| Security / incident responder | Approve event content and access controls for collectors, files, journals, application output and host crash dumps. | At release and after configuration changes. Investigate abnormal loss or disclosure through restricted incident channels; do not copy raw diagnostic data into general-purpose logs. |
+| Release owner | Record the chosen profile, watchdog/collector settings, quota/retention policy, responsible owners, and deployment qualification results. | Before production rollout. Withhold rollout if required controls or target-environment tests are missing; merging code is not deployment approval. |
+
+## Operator readiness checklist
+
+- [ ] Verify that the selected profile matches infrastructure: FATAL_ONLY for diskless logging, PRODUCTION for required critical file persistence, or OFF only when complete diagnostic suppression is explicitly acceptable.
+- [ ] Confirm the collector continuously drains all configured streams, alert routing receives a controlled critical event, and congestion/stall tests exercise the external timeout or restart policy.
+- [ ] For file-backed deployments, test permissions, rotation, quota alerts, recovery behavior and retention of inactive artifacts under concurrent load.
+- [ ] Test clean shutdown and sink failures; surface the logger's final health, dropped-record count and shutdown status through a separate trusted host monitor. Do not depend on a failed logger to report its own failure.
+- [ ] Exercise restart and application checkpoint/replay independently of log recovery. Establish how the operator preserves recovered diagnostic artifacts after a crash.
+- [ ] Record target-environment validation and an approved rollback/restart procedure.
+
 ## Release qualification
 
 Locally verified on Linux/Python 3.12. Validate ACLs and platform-specific paths on Windows/macOS, target filesystem latency, collector congestion and supervisor termination, full Gatsby deployment, and live Ollama/broker traffic before production release. No external dependency vulnerability scan or OS crash-dump certification is represented by the unit tests.
