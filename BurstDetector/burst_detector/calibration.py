@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from .detector import BurstDetector
 from .core import series
+from .diagnostics import stage, trial_count
 
 
 def metrics(labels, predictions):
@@ -28,7 +29,7 @@ def calibrate(history, calibration, *, column=1, labels=None,
               mode="augustine", alphas=(.1,.2,.4), betas=(.05,.1,.2),
               multipliers=(1,2,3,5,8,12,15),
               adaptation_policies=("continuous","exclude_bursts"),
-              target_fpr=.01):
+              target_fpr=.01, logger=None):
     """Return (best constructor kwargs, ranked trial table).
 
     No labels means calibration is assumed normal-only. Prefer configurations
@@ -36,6 +37,16 @@ def calibrate(history, calibration, *, column=1, labels=None,
     If none meet target, minimize FPR then MAE; expose target_met in table.
     Labeled calibration maximizes sample-level F0.5 with deterministic tie-breaks.
     """
+    return stage(logger, "INFO", "BD-1500", "BD-1501", "BD-4008",
+                 _calibrate, history, calibration, column=column, labels=labels, mode=mode,
+                 alphas=alphas, betas=betas, multipliers=multipliers,
+                 adaptation_policies=adaptation_policies, target_fpr=target_fpr,
+                 measure=trial_count)
+
+
+def _calibrate(history, calibration, *, column, labels, mode, alphas, betas,
+               multipliers, adaptation_policies, target_fpr):
+    # Deliberately do not attach the logger to each grid-search candidate.
     if not 0 <= target_fpr <= 1:
         raise ValueError("target_fpr must be in [0,1]")
     actual = series(calibration, column)
