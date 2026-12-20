@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- Require GlidePhaseLogger 0.3.1+, share its validated CLI configuration and protected application boundary.
+- Add a stdlib-only CLI bootstrap for sanitized dependency initialization failure.
+- Harden Gatsby's full exception boundary, bound child capture and execution, forward only allowlisted diagnostics, and avoid stale reports via private staging.
+- Preserve report/ranking outputs; add release-audit regression tests.
+
+
 ## 0.2.0 — Shared diagnostic logging
 
 - Integrate the independently installable GlidePhaseLogger 0.3.x package; use one protected CLI session and optional injected logging in the library API.

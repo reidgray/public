@@ -1,6 +1,6 @@
 # Logging integration
 
-BurstDetector 0.2.0 consumes GlidePhaseLogger 0.3.x, a standalone, dependency-free logging package maintained in the sibling repository directory. It is the same package used by SmartCrossLinker. See its README and architecture document for logger internals, durability, rotation and recovery semantics.
+BurstDetector 0.2.1 consumes GlidePhaseLogger >=0.3.1, <0.4, a standalone, dependency-free logging package maintained in the sibling repository directory. It is the same package used by SmartCrossLinker. See its README and architecture document for logger internals, durability, rotation and recovery semantics.
 
 ## Public API and ownership
 
@@ -81,6 +81,7 @@ python -m examples.demo --log-profile DEVELOPMENT \
 | BD-4008 | ERROR | Calibration failed |
 | BD-5001 | CRITICAL | Invalid example CLI configuration |
 | BD-5002 | CRITICAL | Example application execution failed |
+| BD-5003 | CRITICAL | Fixed example bootstrap failure |
 
 The shared logger may add GP-prefixed lifecycle, suppression, error and nonzero-status records. A recoverable API error is ERROR, not CRITICAL. If it escapes the outer protected run, the shared logger reports a generic CRITICAL record; the example boundary adds BD-5002 for terminal ordinary exceptions. A detected burst is never an error severity.
 
@@ -88,6 +89,13 @@ The shared logger may add GP-prefixed lifecycle, suppression, error and nonzero-
 
 Only fixed source-controlled descriptions plus bounded row/trial/warning counts and elapsed times are allowed. No actual values, input timestamps, signal identifiers, column names, labels, burst/event counts, forecasts, model parameters, file paths, arbitrary argument strings, exception text, or tracebacks are registered. VERBOSE may include an allowlisted exception class and frame count, not the underlying frames. MINIMAL removes metrics. Even aggregate workload counts, timings and diagnostic timestamps can be operationally sensitive; choose MINIMAL where appropriate.
 
-Example boundaries suppress Python warning contents and report a count; this scope does not cover arbitrary third-party output, interpreter startup/import failures, native crashes, host crash reports, direct library exceptions printed by the caller, or external capture of stderr. The host must review those channels. Application data products (including signal IDs, source values, timestamps, events, and metrics) remain unchanged and require their own protection. No live event broker is included or tested.
+Example boundaries suppress Python warning contents and report a count; this scope does not cover arbitrary third-party output, native/interpreter startup failures, native crashes, host crash reports, direct library exceptions printed by the caller, or external capture of stderr. The host must review those channels. Application data products (including signal IDs, source values, timestamps, events, and metrics) remain unchanged and require their own protection. No live event broker is included or tested.
 
 A runtime arithmetic or custom-filter failure can leave the stateful detector or aggregator partially advanced, as before. Logging/recovery does not checkpoint algorithm state. Discard/refit/replay from a known state if a processing failure may have advanced it. These classes are not thread-safe; parallelize independent signals externally and use the logger's protected worker contract if required. No public PyPI release is necessary; install the sibling logger or its versioned wheel.
+
+
+### Release hardening (0.2.1)
+
+Both applications share the logger's safe CLI parser, immutable configuration and protected ApplicationBoundary. UTC Z timestamps and timezone-aware offsets are supported. Console-only PRODUCTION requires explicit `--no-log-require-critical-persistence`; otherwise select FATAL_ONLY for diskless critical-only logging. Quiet PRODUCTION does not create empty normal log files. See [production operations](../../GlidePhaseLogger/OPERATIONS.md) for collector deadlines and cross-session retention.
+
+The example bootstrap emits fixed BD-5003 on ordinary dependency import or boundary errors. The wrapper now propagates None or integer statuses to ApplicationBoundary; nonzero statuses are not discarded. Direct API exceptions and arbitrary third-party prints remain the host's responsibility.

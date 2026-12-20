@@ -5,6 +5,7 @@ import sys
 import tempfile
 import uuid
 from .storage import SecureDirectory, write_all
+from .delivery import write_text_all
 
 EMERGENCY_MESSAGE = b"CRITICAL GP-5002: Diagnostic output unavailable.\n"
 
@@ -12,15 +13,20 @@ EMERGENCY_MESSAGE = b"CRITICAL GP-5002: Diagnostic output unavailable.\n"
 def last_resort():
     """Independent fixed diagnostic, no logger, formatter, paths, or exception data."""
     try:
-        os.write(2, EMERGENCY_MESSAGE)
+        view = memoryview(EMERGENCY_MESSAGE)
+        while view:
+            count = os.write(2, view)
+            if not 0 < count <= len(view):
+                return False
+            view = view[count:]
+        return True
     except BaseException:
-        pass
+        return False
 
 
 def screen(line):
     try:
-        sys.stderr.write(line + "\n")
-        sys.stderr.flush()
+        write_text_all(sys.stderr, line + "\n")
         return True
     except Exception:
         return False

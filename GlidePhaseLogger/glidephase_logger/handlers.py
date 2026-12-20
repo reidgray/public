@@ -3,6 +3,7 @@ import logging
 import os
 from collections import deque
 from .storage import write_all
+from .delivery import write_text_all
 
 
 class LineRotatingFileHandler(logging.Handler):
@@ -20,11 +21,7 @@ class LineRotatingFileHandler(logging.Handler):
         self.stream = None
         self.files = deque()
         self.owner = os.getpid()
-        try:
-            self.rotate()
-        except Exception:
-            self.close()
-            raise
+        # No file until the first enabled record (or an explicit rotate).
 
     def _check_owner(self):
         if self.owner != os.getpid():
@@ -98,6 +95,13 @@ class LineRotatingFileHandler(logging.Handler):
 
 
 class SafeConsoleHandler(logging.StreamHandler):
+    def emit(self, record):
+        # Unlike StreamHandler.emit, check the number of characters accepted.
+        # The owning logger, not logging.handleError, handles any exception.
+        if self._closed:
+            raise OSError("Diagnostic handler closed")
+        write_text_all(self.stream, self.format(record) + self.terminator)
+
     def handleError(self, record):
         # Dispatcher handles delivery failure without invoking logging's traceback.
         raise OSError("Console diagnostic output unavailable") from None

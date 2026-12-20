@@ -32,7 +32,7 @@ class HardeningTests(unittest.TestCase):
     def test_system_exit_and_return_values(self):
         for statement in (f"raise SystemExit({SECRET!r})", f"return {SECRET!r}"):
             with self.subTest(statement=statement):
-                p = process(f"def main(): {statement}\nraise SystemExit(GlidePhaseLogger('Test', profile='PRODUCTION', destination='STDERR').run(main))")
+                p = process(f"def main(): {statement}\nraise SystemExit(GlidePhaseLogger('Test', profile='PRODUCTION', destination='STDERR', require_critical_persistence=False).run(main))")
                 self.assertEqual(p.returncode, 2)
                 self.assertNotIn(SECRET, p.stderr)
                 self.assertIn("CRITICAL", p.stderr)
@@ -44,7 +44,7 @@ class HardeningTests(unittest.TestCase):
         p = process(f"""def worker(): raise RuntimeError({SECRET!r})
 def main():
  t=threading.Thread(target=worker); t.start(); t.join(); return 0
-raise SystemExit(GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR').run(main))""")
+raise SystemExit(GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR',require_critical_persistence=False).run(main))""")
         self.assertEqual(p.returncode, 2)
         self.assertNotIn(SECRET, p.stderr)
         self.assertNotIn("Traceback", p.stderr)
@@ -88,7 +88,7 @@ raise SystemExit(GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDER
     def test_secondary_failure_no_traceback(self):
         p = process(f"""from unittest.mock import patch
 with patch("glidephase_logger.logger.SafeFormatter.format",side_effect=RuntimeError({SECRET!r})):
- log=GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR')
+ log=GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR',require_critical_persistence=False)
  def main(): raise RuntimeError({SECRET!r})
  raise SystemExit(log.run(main))""")
         self.assertEqual(p.returncode, 2)
@@ -102,7 +102,7 @@ with patch("glidephase_logger.logger.SafeFormatter.format",side_effect=RuntimeEr
             logging.disable(logging.CRITICAL)
             output = io.StringIO()
             with contextlib.redirect_stderr(output):
-                with GlidePhaseLogger("Test",events=EVENTS,profile="PRODUCTION",destination="STDERR") as log:
+                with GlidePhaseLogger("Test",events=EVENTS,profile="PRODUCTION",destination="STDERR",require_critical_persistence=False) as log:
                     log.info("OK")
                     log.critical("FAIL")
             self.assertIn("CRITICAL", output.getvalue())
@@ -267,7 +267,7 @@ def main():
  Failing()
  t=threading.Thread(target=worker);t.start();t.join()
  return 0
-raise SystemExit(GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR').run(main))""")
+raise SystemExit(GlidePhaseLogger('Test',profile='PRODUCTION',destination='STDERR',require_critical_persistence=False).run(main))""")
         self.assertEqual(p.returncode,2)
         self.assertNotIn(SECRET,p.stderr)
         self.assertEqual(p.stderr.count("GP-5003"),2)

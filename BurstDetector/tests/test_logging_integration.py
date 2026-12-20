@@ -44,7 +44,8 @@ class LoggingIntegrationTests(unittest.TestCase):
                 for profile in ("DEVELOPMENT", "STANDARD", "PRODUCTION", "FATAL_ONLY"):
                     with self.subTest(mode=mode, policy=policy, profile=profile):
                         with contextlib.redirect_stderr(io.StringIO()) as err:
-                            log = create_logger(profile=profile, destination="STDERR")
+                            log = create_logger(profile=profile, destination="STDERR",
+                                                require_critical_persistence=False)
                             d = BurstDetector(**kw, logger=log, log_every_n_batches=1).fit(self.history)
                             parts = [d.transform(self.data.iloc[:2]), d.transform(self.data.iloc[2:])]
                             actual = pd.concat(parts)
@@ -220,6 +221,7 @@ class LoggingIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()) as err:
             log = create_logger(profile="DEVELOPMENT", log_dir=Path(tmp)/"logs")
             with log:
+                log.info("BD-1000")  # Primary file is lazily created.
                 with patch.object(log._file.stream, "write", side_effect=OSError(SECRET)):
                     with self.assertRaises(KeyError):
                         BurstDetector(logger=log).fit(self.history, SECRET+"missing")

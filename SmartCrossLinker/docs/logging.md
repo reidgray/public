@@ -1,6 +1,6 @@
 # SmartCrossLinker logging integration
 
-SmartCrossLinker 0.2.0 consumes GlidePhaseLogger 0.3.x as an independent package. See the sibling project's README and architecture document for the logger's general API, performance, rotation and recovery semantics. The cross-linker owns only its trusted event catalog and processing instrumentation.
+SmartCrossLinker 0.2.1 consumes GlidePhaseLogger >=0.3.1, <0.4 as an independent package. See the sibling project's README and architecture document for the logger's general API, performance, rotation and recovery semantics. The cross-linker owns only its trusted event catalog and processing instrumentation.
 
 ## Architecture and lifecycle
 
@@ -62,6 +62,7 @@ POSIX file destinations require a private log directory (0700); the logger creat
 | SCL-5003 | CRITICAL | Similarity ranking (including embedding) failed |
 | SCL-5004 | CRITICAL | Atomic report serialization failed |
 | SCL-5005 | CRITICAL | Input/output validation failed |
+| SCL-5006 | CRITICAL | Fixed bootstrap failure (ordinary dependency import/boundary) |
 
 GlidePhaseLogger may also produce its own GP-prefixed lifecycle, suppression and failure events. For example, a failed corpus stage emits a stage-specific CRITICAL followed by the generic nonzero status event. MINIMAL omits metrics; VERBOSE includes only the allowlisted exception class and frame count, not a traceback. No raw model name, URL, query, document content, source title, route, path, file name, argument value, shared lexical term, or exception message is registered as a diagnostic field.
 
@@ -71,6 +72,15 @@ The example createPages helper invokes Python with FATAL_ONLY by default and a l
 
 ## Scope and limitations
 
-The security boundary is diagnostic output produced by the CLI and shared logger, not the contents of the requested JSON report, direct Python API exceptions, Python startup/import failures, arbitrary third-party output or OS-level crashes. Python dependency warnings emitted within the CLI execution are counted rather than printed. Application callers must review additional instrumentation and third-party components. No external alert transport, cloud logging, or live Ollama validation is included.
+The security boundary is diagnostic output produced by the CLI and shared logger, not the contents of the requested JSON report, direct Python API exceptions, native/interpreter startup failures, arbitrary third-party output or OS-level crashes. Python dependency warnings emitted within the CLI execution are counted rather than printed. Application callers must review additional instrumentation and third-party components. No external alert transport, cloud logging, or live Ollama validation is included.
 
 The regression suite verifies output invariance across retrieval modes/profiles, scoped warnings, failure sanitization, no-disk operation, line rotation, atomic output preservation, mocked neural embeddings and the example Gatsby adapter. Real Gatsby installation, deployment filesystem performance, Windows/macOS and live Ollama remain deployment-specific validation tasks.
+
+
+### Release hardening (0.2.1)
+
+Both applications share the logger's safe CLI parser, immutable configuration and protected ApplicationBoundary. UTC Z timestamps and timezone-aware offsets are supported. Console-only PRODUCTION requires explicit `--no-log-require-critical-persistence`; otherwise select FATAL_ONLY for diskless critical-only logging. Quiet PRODUCTION does not create empty normal log files. See [production operations](../../GlidePhaseLogger/OPERATIONS.md) for collector deadlines and cross-session retention.
+
+The stdlib-only CLI bootstrap emits fixed SCL-5006 on ordinary dependency import or boundary errors. Gatsby captures stdout/stderr with a bounded buffer and forwards only complete records matching its static Python catalog projection (plus fixed emergency messages). Unknown raw output is discarded. The full helper sanitizes preparatory, subprocess, report-validation, and page creation exceptions. A unique private run directory prevents stale-report consumption; fresh validated cache artifacts replace previous ones. The default subprocess deadline is 600000 ms and capture limit is 1 MiB per stream; configure positive `timeoutMs` and `maxDiagnosticBytes` (maximum 16 MiB each stream) as needed. Forwarded diagnostics arrive after child exit, not live. Cache directories must remain trusted and access-controlled; Gatsby page creation is not transactional if the host callback fails.
+
+The catalog projection `gatsby/diagnostic-catalog.json` is source-controlled; regenerate it from the SmartCrossLinker directory with `python -m smart_cross_linker._catalog_projection > gatsby/diagnostic-catalog.json` after changing the trusted catalog; tests require exact agreement with Python's trusted event definitions and exception classes. The filter is an allowlist, not authentication of malicious code running inside the child.

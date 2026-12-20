@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+- Check console short/zero writes and flushes, recover safely, and expose explicit DeliveryResult.
+- Reject contradictory critical persistence configuration and preserve NEW lifecycle on pre-initialization destination changes.
+- Lazily create normal files; finalize and count unrecoverable pending records on close, retain the last recovery location.
+- Separate ApplicationBoundary and shared LoggerConfiguration; retain existing bool log and run APIs.
+- Document bounded-supervision and cross-session storage requirements and add fault-injection tests.
+
+
 ## 0.3.0 — Production deployment and architectural drivers
 
 - Document extensibility and production performance alongside security, reliability and lightweight deployment as architectural drivers.

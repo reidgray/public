@@ -81,6 +81,7 @@ class LoggerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stderr(out):
             log = GlidePhaseLogger("Test", events=EVENTS, destination="FILE", log_dir=directory)
             log.open(STAMP)
+            log.info("START")  # Create the primary file before injecting a write failure.
             with patch.object(log._file.stream, "write", side_effect=OSError("SECRET")):
                 log.error("FAIL")
             recovery = log.recover()

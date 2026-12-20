@@ -20,7 +20,7 @@ Security cannot be traded away to improve performance or extensibility.
 
 Every approved event passes through validation and severity policy before it reaches a destination. A future extension receives only an immutable, sanitized, versioned record, never the raw exception, document, arbitrary caller object or Python log-record extras. Implement sink delivery failures through a predictable acknowledgement/health contract. Extensions must have bounded resource use, deterministic close/flush, and optionally declare whether they can persist data or transmit it over the network. They must never be discovered or enabled automatically. Explicit application policy enables each sink; FATAL_ONLY disallows all storage/network sinks and permits stderr only.
 
-Existing layout: logger/session orchestration, security/catalog/formatter, profile policy, native handlers, private storage and recovery are separate modules. The current public API supports the built-in destinations. A public extension interface, structured/JSONL record schema, adapter registry, and a separate ApplicationBoundary are future additions; do not describe them as implemented. Add those only when an actual consumer needs them, with conformance/security tests. Keep third-party adapter dependencies optional and external to the core.
+Existing layout: logger/session orchestration, security/catalog/formatter, profile policy, native handlers, private storage and recovery are separate modules. The current public API supports the built-in destinations. v0.3.1 separates ApplicationBoundary, shared LoggerConfiguration and DeliveryResult; legacy log/run APIs remain compatible. A public custom-sink extension interface, structured/JSONL record schema, and adapter registry are future additions. Add those only when an actual consumer needs them, with conformance/security tests. Keep third-party adapter dependencies optional and external to the core.
 
 ## Production performance
 
@@ -28,7 +28,7 @@ Existing layout: logger/session orchestration, security/catalog/formatter, profi
 - Use `is_enabled(level)` before computing expensive diagnostics. Suppressed events skip field validation, timestamp/record creation and file I/O. No background worker is started.
 - Separate severity from detail; prefer CRITICAL/MINIMAL in production. Measure throughput, latency, contention, rotation and the cost of disk synchronization on the deployment filesystem before changing defaults.
 - Keep record and buffer sizes bounded. Retention limits apply per session; deploy an external directory-level retention/quota policy for multiple sessions.
-- Run the benchmark harness locally; compare like-for-like Python versions, hardware, filesystem, profile, record count and worker count. The null-device console case measures logging overhead, not actual terminal or collector performance. No fixed portable throughput SLA is claimed.
+- Run the benchmark harness locally; compare like-for-like Python versions, hardware, filesystem, profile, record count and worker count. The null-device console case measures logging overhead, not actual terminal or collector performance. No fixed portable throughput SLA is claimed. Sinks can block; arbitrary synchronous Python stream writes cannot be made reliably time-bounded without changing the execution model. Require a draining collector and supervisor deadline; see [OPERATIONS.md](OPERATIONS.md).
 
 ```sh
 cd GlidePhaseLogger
@@ -46,7 +46,7 @@ raise SystemExit(logger.run(main))
 
 ## Decisions to revisit after integration
 
-1. Extract optional process-level execution boundary from session logging.
+1. Validate the extracted ApplicationBoundary, LoggerConfiguration and DeliveryResult against additional consumers.
 2. Specify a versioned structured event schema and opt-in JSONL formatter.
 3. Introduce a narrow, sanitized sink interface and contract tests.
 4. Establish benchmark baselines and target budgets for SmartCrossLinker/BurstDetector on their deployment systems.

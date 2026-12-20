@@ -10,8 +10,10 @@ from types import MappingProxyType
 from .handlers import LineRotatingFileHandler, SafeConsoleHandler
 from .profiles import PROFILES
 from .recovery import RecoveryJournal, last_resort, screen
-from .security import Event, SafeFormatter, SecureLogFilter, identifier, safe_exception, safe_fields
+from .security import Event, Metric, SafeFormatter, SecureLogFilter, identifier, safe_exception, safe_fields, catalog_schema
 from .storage import SecureDirectory
+from .delivery import DeliveryResult
+from .boundary import ApplicationBoundary
 
 _LEVELS = {"DEBUG": 10, "INFO": 20, "WARNING": 30, "ERROR": 40, "CRITICAL": 50, "OFF": 100}
 _DETAILS = ("MINIMAL", "STANDARD", "VERBOSE")
@@ -21,20 +23,8 @@ _BUILTINS = {
     "GP-5001": Event("Application terminated unexpectedly."),
     "GP-5002": Event("Log output unavailable."),
     "GP-5003": Event("Worker terminated unexpectedly."),
-    "GP-5004": Event("Application returned a nonzero status.", ("status",)),
+    "GP-5004": Event("Application returned a nonzero status.", (Metric("status", "int", 1, 255),)),
 }
-_RUN_HOOK_LOCK = threading.Lock()
-
-
-def _reset_run_lock():
-    global _RUN_HOOK_LOCK
-    _RUN_HOOK_LOCK = threading.Lock()
-
-
-if hasattr(os, "register_at_fork"):
-    os.register_at_fork(after_in_child=_reset_run_lock)
-
-
 class WorkerFailure(RuntimeError):
     """A worker failure with no original exception payload."""
 
@@ -76,6 +66,8 @@ class GlidePhaseLogger:
                 or any(type(n) is not int or n < 1 for n in (max_lines, max_files, recovery_max_records))
                 or any(type(n) is not int or n < 4096 for n in (max_bytes, recovery_max_bytes))):
             raise ValueError("Invalid logging configuration")
+        if self.require_critical_persistence and self.destination not in ("FILE", "BOTH"):
+            raise ValueError("Critical persistence requires a file destination")
         catalog = dict(_BUILTINS)
         for key, event in (events or {}).items():
             identifier(key)
@@ -99,6 +91,10 @@ class GlidePhaseLogger:
         self._critical_lost = False
         self._worker_failed = False
         self._degraded = False
+        self._shutdown_dropped = 0
+        self._shutdown_failed = False
+        self._schema_suppressed = 0
+        self._last_recovery_path = None
 
     @property
     def profile(self):
@@ -107,6 +103,10 @@ class GlidePhaseLogger:
     @property
     def events(self):
         return self._events
+
+    def diagnostic_schema(self):
+        """Export only trusted event definitions, never records or runtime data."""
+        return catalog_schema(self._events)
 
     def _check_owner(self):
         if os.getpid() != self._owner:
@@ -150,6 +150,7 @@ class GlidePhaseLogger:
                         self._file = None
                     self._failures += 1
                     self._degraded = True
+                    self._critical_lost |= self.require_critical_persistence
                     # Configuration failures must not expose paths or native error messages.
                     last_resort()
             self._journal = RecoveryJournal(self._directory, prefix, self.recovery_max_records,
@@ -180,6 +181,7 @@ class GlidePhaseLogger:
         try:
             path, evicted, dropped, critical = self._journal.store(tuple(self._pending))
             if path is not None:
+                self._last_recovery_path = path
                 self._recovered += len(self._pending) - dropped
                 self._retention_evicted += evicted - dropped
                 self._dropped += dropped
@@ -190,6 +192,13 @@ class GlidePhaseLogger:
             return None
 
     def log(self, level, code, *, exc=None, **measurements):
+        return self._dispatch(level, code, exc, measurements, detailed=False)
+
+    def log_result(self, level, code, *, exc=None, **measurements):
+        """Return sink-level delivery status without changing the boolean log API."""
+        return self._dispatch(level, code, exc, measurements, detailed=True)
+
+    def _dispatch(self, level, code, exc, measurements, *, detailed):
         self._check_owner()
         with self._lock:
             if level not in _LEVELS or level == "OFF":
@@ -198,14 +207,15 @@ class GlidePhaseLogger:
             # Fast path: no event lookup, sanitization, timestamp, handler or I/O.
             threshold = logging.CRITICAL if self._fatal_only else _LEVELS[self.level]
             if severity < threshold:
-                return False
+                return DeliveryResult("SUPPRESSED") if detailed else False
             if self._closed:
                 self._dropped += 1
                 self._degraded = True
                 self._critical_lost |= severity >= logging.CRITICAL
-                return False
+                return DeliveryResult("CLOSED") if detailed else False
             if not self._opened:
                 self.open()
+            schema_suppressed = False
             try:
                 event = self._events[identifier(code)]
                 fields = safe_fields(event, measurements)
@@ -216,6 +226,8 @@ class GlidePhaseLogger:
                     kind, depth = safe_exception(exc)
                     message += f" | exception={kind} frames={depth}"
             except Exception:
+                schema_suppressed = True
+                self._schema_suppressed += 1
                 message = "GP-0001: Diagnostic record suppressed for security reasons."
             try:
                 self._sequence += 1
@@ -229,7 +241,7 @@ class GlidePhaseLogger:
                 self._dropped += 1
                 self._critical_lost |= severity >= logging.CRITICAL
                 last_resort()
-                return False
+                return DeliveryResult("FAILED", schema_suppressed=schema_suppressed) if detailed else False
             file_ok = console_ok = False
             for handler in tuple(self._logger.handlers):
                 try:
@@ -243,36 +255,53 @@ class GlidePhaseLogger:
                 except Exception:
                     self._failures += 1
                     self._degraded = True
+            fallback_console = False
             if self._fatal_only:
                 # A failed stream is not permission to create log files elsewhere.
                 if not console_ok:
-                    console_ok = screen(line)
+                    console_ok = fallback_console = screen(line)
                 if not console_ok:
                     self._dropped += 1
                     self._degraded = True
                     self._critical_lost = True
                     last_resort()
+                if detailed:
+                    return DeliveryResult("RECOVERED" if fallback_console else "DELIVERED" if console_ok else "FAILED",
+                                          console_ok, console=console_ok,
+                                          schema_suppressed=schema_suppressed, fallback_console=fallback_console)
                 return console_ok
             file_requested = self.destination in ("FILE", "BOTH")
             console_requested = self.destination in ("STDOUT", "STDERR", "BOTH")
+            primary_ok = file_ok
+            recovered = pending = False
             if (file_requested and not file_ok) or (console_requested and not console_ok):
                 self._degraded = True
-                if not file_ok:
+                if not console_ok:
+                    console_ok = fallback_console = screen(line)
+                # Console-only delivery does not need a recovery file if its
+                # sanitized fallback reaches a console. File requests do.
+                if not file_ok and (file_requested or not console_ok):
                     entry = (severity, line)
                     self._queue(entry)
-                    # Record can be evicted on queue overflow; require proof that it
-                    # remains in the persisted journal before reporting durability.
-                    if not console_ok:
-                        console_ok = screen(line)
                     self._recover_pending()
-                    file_ok = self._journal is not None and any(r is entry for r in self._journal.records)
+                    recovered = self._journal is not None and any(r is entry for r in self._journal.records)
+                    pending = any(r is entry for r in self._pending)
+                    file_ok = file_ok or recovered
                 if not file_ok and not console_ok:
                     last_resort()
-            if severity >= logging.CRITICAL and file_requested and not file_ok:
+            if severity >= logging.CRITICAL and (
+                    (file_requested or self.require_critical_persistence) and not file_ok
+                    or not file_ok and not console_ok):
                 self._critical_lost = True
-            if severity >= logging.CRITICAL and not file_ok and not console_ok:
-                self._critical_lost = True
-            return file_ok if file_requested else (console_ok or file_ok)
+            accepted = file_ok if file_requested or (severity >= logging.CRITICAL and self.require_critical_persistence) else (console_ok or file_ok)
+            if not detailed:
+                return accepted
+            partial = ((file_requested and not file_ok) or
+                       (console_requested and not console_ok))
+            disposition = ("PARTIAL" if partial and (file_ok or console_ok) else
+                           "RECOVERED" if recovered or fallback_console else "DELIVERED" if accepted else "FAILED")
+            return DeliveryResult(disposition, accepted, primary_ok, console_ok,
+                                  recovered, pending, schema_suppressed, fallback_console)
 
     def debug(self, code, **fields): return self.log("DEBUG", code, **fields)
     def info(self, code, **fields): return self.log("INFO", code, **fields)
@@ -312,13 +341,17 @@ class GlidePhaseLogger:
                 raise ValueError("Unknown destination")
             if self._fatal_only and destination != "STDERR":
                 raise ValueError("FATAL_ONLY destination is fixed")
+            if self.require_critical_persistence and destination not in ("FILE", "BOTH"):
+                raise ValueError("Critical persistence requires a file destination")
             if destination == self.destination:
                 return
-            opened = self._opened
-            self.close()
-            self.destination = destination
-            if opened:
+            if self._opened:
+                self.close()
+                self.destination = destination
                 self.open()
+            else:
+                # Preserve NEW vs explicitly CLOSED; a new logger still lazily opens.
+                self.destination = destination
 
     def rotate(self):
         self._check_owner()
@@ -348,7 +381,7 @@ class GlidePhaseLogger:
     def recover(self):
         self._check_owner()
         with self._lock:
-            return self._recover_pending()
+            return self._recover_pending() or self._last_recovery_path
 
     def get_health(self):
         self._check_owner()
@@ -365,12 +398,33 @@ class GlidePhaseLogger:
                     "retention_evicted": self._retention_evicted,
                     "delivery_failures": self._failures,
                     "critical_persistence_failed": self._critical_lost,
-                    "worker_failed": self._worker_failed}
+                    "worker_failed": self._worker_failed,
+                    "shutdown_dropped_records": self._shutdown_dropped,
+                    "shutdown_failed": self._shutdown_failed,
+                    "recovery_available": self._last_recovery_path is not None,
+                    "schema_suppressed_records": self._schema_suppressed}
 
     def close(self):
         self._check_owner()
         with self._lock:
+            before_dropped = self._dropped
             self._recover_pending()
+            recovery_dropped = self._dropped - before_dropped
+            clean = not self._pending and recovery_dropped == 0
+            if recovery_dropped:
+                self._shutdown_dropped += recovery_dropped
+                self._shutdown_failed = self._degraded = True
+                last_resort()
+            if self._pending:
+                # Final disposition: never silently carry old-session records
+                # into a later session. No persistence location accepted them.
+                count = len(self._pending)
+                self._shutdown_dropped += count
+                self._dropped += count
+                self._critical_lost |= any(level >= logging.CRITICAL for level, _ in self._pending)
+                self._pending.clear()
+                self._shutdown_failed = self._degraded = True
+                last_resort()
             for handler in list(self._logger.handlers):
                 self._logger.removeHandler(handler)
                 try:
@@ -378,6 +432,8 @@ class GlidePhaseLogger:
                 except Exception:
                     self._failures += 1
                     self._degraded = True
+                    self._shutdown_failed = True
+                    clean = False
                     last_resort()
             for resource in (self._journal, self._directory):
                 if resource is not None:
@@ -386,10 +442,13 @@ class GlidePhaseLogger:
                     except Exception:
                         self._failures += 1
                         self._degraded = True
+                        self._shutdown_failed = True
+                        clean = False
                         last_resort()
             self._file = self._journal = self._directory = None
             self._opened = False
             self._closed = True
+            return clean
 
     def _safe_fatal(self, code, exc=None):
         try:
@@ -413,75 +472,9 @@ class GlidePhaseLogger:
             self._note_worker(exc)
         raise WorkerFailure("Worker terminated unexpectedly") from None
 
-    @staticmethod
-    def _exit_code(value):
-        if value is None:
-            return 0
-        if type(value) is int and 0 <= value <= 255:
-            return value
-        return None
-
     def run(self, function, *args, **kwargs):
-        """Outer CLI boundary; worker/unraisable hooks are scoped to this call."""
-        if os.getpid() != self._owner or not _RUN_HOOK_LOCK.acquire(blocking=False):
-            last_resort()
-            return 2
-        previous_thread = threading.excepthook
-        previous_unraisable = sys.unraisablehook
-        def thread_hook(args):
-            # Do not print original thread exception or traceback.
-            try:
-                if args.exc_type is SystemExit and self._exit_code(BaseException.__getattribute__(args.exc_value, "code")) == 0:
-                    return
-                self._note_worker(args.exc_value)
-            except BaseException:
-                last_resort()
-                self._worker_failed = True
-        def unraisable_hook(args):
-            try:
-                self._note_worker(args.exc_value)
-            except BaseException:
-                last_resort()
-                self._worker_failed = True
-        status = 2
-        try:
-            self._worker_failed = False
-            threading.excepthook = thread_hook
-            sys.unraisablehook = unraisable_hook
-            self.open()
-            try:
-                result = function(*args, **kwargs)
-            except SystemExit as exc:
-                result = BaseException.__getattribute__(exc, "code")
-            status = self._exit_code(result)
-            if status is None:
-                self._safe_fatal("GP-5001")
-                status = 2
-            elif status != 0:
-                try:
-                    self.critical("GP-5004", status=status)
-                except BaseException:
-                    last_resort()
-                    self._critical_lost = True
-        except BaseException as exc:
-            self._safe_fatal("GP-5001", exc)
-            status = 2
-        finally:
-            try:
-                self.close()
-            except BaseException:
-                last_resort()
-                status = 2
-            finally:
-                if threading.excepthook is thread_hook:
-                    threading.excepthook = previous_thread
-                if sys.unraisablehook is unraisable_hook:
-                    sys.unraisablehook = previous_unraisable
-                _RUN_HOOK_LOCK.release()
-        if status == 0 and (self._worker_failed or
-                           ((self.require_critical_persistence or self._fatal_only) and self._critical_lost)):
-            status = 2
-        return status
+        """Compatibility wrapper for the protected outer application boundary."""
+        return ApplicationBoundary(self).run(function, *args, **kwargs)
 
     def __enter__(self):
         return self.open()

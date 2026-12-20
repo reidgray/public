@@ -1,6 +1,6 @@
 # GlidePhase Networks — BurstDetector
 
-**GlidePhase Networks · Python reference implementation · v0.2.0**
+**GlidePhase Networks · Python reference implementation · v0.2.1**
 
 A domain-independent, adaptive time-series module for complex event processing (CEP). Based on Reid Gray's 2014 project and Augustine et al.'s 2012 SPOONS Trend Monitor research. This is a new AI-assisted implementation.
 
@@ -28,7 +28,7 @@ The comparison can also be called directly from three upstream input ports with 
 
 ## Install and run
 
-Python 3.10+, pandas, NumPy, and the sibling GlidePhaseLogger package (0.3.x). The example plotting script optionally uses Matplotlib. From the BurstDetector directory in the repository:
+Python 3.10+, pandas, NumPy, and the sibling GlidePhaseLogger package (>=0.3.1, <0.4). The example plotting script optionally uses Matplotlib. From the BurstDetector directory in the repository:
 
 ```bash
 python -m venv .venv

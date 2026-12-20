@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Require GlidePhaseLogger 0.3.1+ and use shared configuration/boundary.
+- Preserve example program return statuses; protect dependency initialization with a stdlib-only bootstrap.
+- Retain detection and aggregation behavior and sampled instrumentation; add release-audit regression tests.
+
+
 ## 0.2.0
 
 - Integrate the reusable GlidePhaseLogger 0.3.x as a separate versioned dependency.

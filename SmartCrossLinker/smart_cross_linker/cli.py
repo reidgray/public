@@ -1,6 +1,6 @@
 """Command-line entry point; protected diagnostics and atomic JSON output."""
-import argparse
-from datetime import datetime
+from glidephase_logger import ApplicationBoundary, LoggerConfiguration
+from glidephase_logger.config import SafeArgumentParser, add_logging_arguments
 import json
 import os
 from pathlib import Path
@@ -28,18 +28,8 @@ def write_json(path,payload):
         if tmp and os.path.exists(tmp): os.unlink(tmp)
 
 
-class _UsageError(ValueError):
-    pass
-
-
-class _SafeArgumentParser(argparse.ArgumentParser):
-    def error(self, message):
-        # argparse would normally print untrusted arguments, paths and values.
-        raise _UsageError("Invalid command-line options")
-
-
 def _parser():
-    p=_SafeArgumentParser(prog="smart-cross-linker",description="GlidePhase SmartCrossLinker")
+    p=SafeArgumentParser(prog="smart-cross-linker",description="GlidePhase SmartCrossLinker")
     p.add_argument("--content",required=True,type=Path)
     p.add_argument("--manifest",type=Path,help="JSON source-file to published route mapping")
     p.add_argument("--output",required=True,type=Path)
@@ -52,23 +42,7 @@ def _parser():
     p.add_argument("--ollama-model",default="nomic-embed-text")
     p.add_argument("--ollama-url",default="http://127.0.0.1:11434")
     p.add_argument("--allow-remote-ollama",action="store_true")
-    log=p.add_argument_group("GlidePhaseLogger diagnostics")
-    log.add_argument("--log-profile",type=str.upper,choices=["DEVELOPMENT","STANDARD","PRODUCTION","FATAL_ONLY"],default="STANDARD")
-    log.add_argument("--log-level",type=str.upper,choices=["DEBUG","INFO","WARNING","ERROR","CRITICAL","OFF"])
-    log.add_argument("--log-detail",type=str.upper,choices=["MINIMAL","STANDARD","VERBOSE"])
-    log.add_argument("--log-destination",type=str.upper,choices=["STDOUT","STDERR","FILE","BOTH"])
-    log.add_argument("--log-console",type=str.upper,choices=["STDOUT","STDERR"],default="STDERR",
-                     help="Console stream when destination is BOTH")
-    log.add_argument("--log-dir",type=Path,default=Path("logs"))
-    log.add_argument("--log-max-lines",type=int,default=10000)
-    log.add_argument("--log-max-files",type=int,default=10)
-    log.add_argument("--log-max-bytes",type=int,default=10*1024*1024)
-    log.add_argument("--log-recovery-max-records",type=int,default=128)
-    log.add_argument("--log-recovery-max-bytes",type=int,default=1024*1024)
-    log.add_argument("--log-durability",type=str.upper,choices=["FLUSH","SYNC"])
-    log.add_argument("--log-require-critical-persistence",action=argparse.BooleanOptionalAction,default=None)
-    log.add_argument("--log-timestamp",type=datetime.fromisoformat,
-                     help="Optional timezone-aware ISO 8601 session timestamp")
+    add_logging_arguments(p.add_argument_group("GlidePhaseLogger diagnostics"))
     return p
 
 
@@ -137,16 +111,11 @@ def _configuration_failure():
 def main(argv=None):
     try:
         a=_parser().parse_args(argv)
-        logger=create_logger(profile=a.log_profile,level=a.log_level,detail=a.log_detail,
-             destination=a.log_destination,console=a.log_console,log_dir=a.log_dir,
-             max_lines=a.log_max_lines,max_files=a.log_max_files,max_bytes=a.log_max_bytes,
-             recovery_max_records=a.log_recovery_max_records,recovery_max_bytes=a.log_recovery_max_bytes,
-             durability=a.log_durability,require_critical_persistence=a.log_require_critical_persistence)
-        if a.log_timestamp is not None:
-            logger.open(a.log_timestamp)
+        config=LoggerConfiguration.from_namespace(a)
+        logger=config.create(create_logger)
     except SystemExit as exc:
         # argparse help uses a successful, integer exit.
         return 0 if type(exc.code) is int and exc.code==0 else _configuration_failure()
     except Exception:
         return _configuration_failure()
-    return logger.run(_execute,a,logger)
+    return ApplicationBoundary(logger, timestamp=config.timestamp).run(_execute,a,logger)

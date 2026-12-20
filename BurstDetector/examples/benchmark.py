@@ -2,13 +2,12 @@
 from time import perf_counter
 import json
 import platform
-import pandas as pd
-import numpy as np
-from burst_detector import BurstDetector
-from burst_detector._example_cli import run_example
 
 
 def main(*, logger=None, log_every_n_batches=100):
+    import pandas as pd
+    import numpy as np
+    from burst_detector import BurstDetector
     rng=np.random.default_rng(28)
     history=pd.Series(rng.normal(100,3,1000),index=pd.RangeIndex(1000))
     data=pd.Series(rng.normal(100,3,100000),index=pd.RangeIndex(1000,101000))
@@ -28,4 +27,8 @@ def main(*, logger=None, log_every_n_batches=100):
 
 
 if __name__=="__main__":
-    raise SystemExit(run_example(main, default_profile="FATAL_ONLY"))
+    if __package__:
+        from ._bootstrap import run
+    else:
+        from _bootstrap import run
+    raise SystemExit(run(main, default_profile="FATAL_ONLY"))

@@ -1,15 +1,13 @@
 """Create deterministic synthetic traffic, calibrate, validate, and export results."""
 from pathlib import Path
 import json
-import numpy as np
-import pandas as pd
-from burst_detector import BurstDetector, calibrate, metrics, aggregate_events
-from burst_detector._example_cli import run_example
 
 OUT=Path(__file__).parent/"output"
 
 
 def dataset():
+    import numpy as np
+    import pandas as pd
     rng=np.random.default_rng(42)
     n=720
     signal=100+0.012*np.arange(n)+3*np.sin(np.arange(n)*2*np.pi/80)+rng.normal(0,2,n)
@@ -23,6 +21,7 @@ def dataset():
 
 
 def main(*, logger=None, log_every_n_batches=100):
+    from burst_detector import BurstDetector, calibrate, metrics, aggregate_events
     # Import the optional plotting dependency within the protected execution.
     import matplotlib
     matplotlib.use("Agg")
@@ -65,4 +64,8 @@ def main(*, logger=None, log_every_n_batches=100):
 
 
 if __name__=="__main__":
-    raise SystemExit(run_example(main))
+    if __package__:
+        from ._bootstrap import run
+    else:
+        from _bootstrap import run
+    raise SystemExit(run(main))

@@ -1,0 +1,352 @@
+{
+  "events": {
+    "GP-0001": {
+      "message": "Diagnostic record suppressed for security reasons.",
+      "fields": []
+    },
+    "GP-5001": {
+      "message": "Application terminated unexpectedly.",
+      "fields": []
+    },
+    "GP-5002": {
+      "message": "Log output unavailable.",
+      "fields": []
+    },
+    "GP-5003": {
+      "message": "Worker terminated unexpectedly.",
+      "fields": []
+    },
+    "GP-5004": {
+      "message": "Application returned a nonzero status.",
+      "fields": [
+        {
+          "name": "status",
+          "kind": "int",
+          "min": 1,
+          "max": 255
+        }
+      ]
+    },
+    "SCL-1000": {
+      "message": "Cross-linking run started.",
+      "fields": []
+    },
+    "SCL-1001": {
+      "message": "Corpus extraction started.",
+      "fields": []
+    },
+    "SCL-1002": {
+      "message": "Corpus extraction completed.",
+      "fields": [
+        {
+          "name": "topics",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "skipped",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1003": {
+      "message": "Ranking started.",
+      "fields": []
+    },
+    "SCL-1004": {
+      "message": "Ranking completed.",
+      "fields": [
+        {
+          "name": "pages",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1005": {
+      "message": "Report serialization started.",
+      "fields": []
+    },
+    "SCL-1006": {
+      "message": "Report written.",
+      "fields": [
+        {
+          "name": "pages",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "suggestions",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "skipped",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1007": {
+      "message": "Cross-linking run completed.",
+      "fields": [
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1100": {
+      "message": "Corpus candidates discovered.",
+      "fields": [
+        {
+          "name": "files",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "manifest",
+          "kind": "bool",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    "SCL-1200": {
+      "message": "TF-IDF vectorization started.",
+      "fields": [
+        {
+          "name": "documents",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-1201": {
+      "message": "TF-IDF vectorization completed.",
+      "fields": [
+        {
+          "name": "documents",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "features",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "nonzero",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1300": {
+      "message": "LSI decomposition started.",
+      "fields": [
+        {
+          "name": "dimensions",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-1301": {
+      "message": "LSI decomposition completed.",
+      "fields": [
+        {
+          "name": "dimensions",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1400": {
+      "message": "Neural embedding generation started.",
+      "fields": [
+        {
+          "name": "documents",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-1401": {
+      "message": "Neural embedding generation completed.",
+      "fields": [
+        {
+          "name": "documents",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "dimensions",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-1402": {
+      "message": "Embedding input batches prepared.",
+      "fields": [
+        {
+          "name": "chunks",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "batches",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-1500": {
+      "message": "Similarity scoring started.",
+      "fields": [
+        {
+          "name": "pages",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-1501": {
+      "message": "Similarity scoring completed.",
+      "fields": [
+        {
+          "name": "pages",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        },
+        {
+          "name": "elapsed_ms",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000
+        }
+      ]
+    },
+    "SCL-3001": {
+      "message": "Empty lexical vocabulary.",
+      "fields": []
+    },
+    "SCL-3002": {
+      "message": "Insufficient corpus dimensions for LSI; using TF-IDF.",
+      "fields": []
+    },
+    "SCL-3003": {
+      "message": "No eligible topics were found.",
+      "fields": []
+    },
+    "SCL-3004": {
+      "message": "Dependency warnings suppressed for confidentiality.",
+      "fields": [
+        {
+          "name": "warnings",
+          "kind": "int",
+          "min": 0,
+          "max": 1000000000000000
+        }
+      ]
+    },
+    "SCL-5001": {
+      "message": "Invalid command-line options or logging configuration. Use --help.",
+      "fields": []
+    },
+    "SCL-5002": {
+      "message": "Corpus extraction failed.",
+      "fields": []
+    },
+    "SCL-5003": {
+      "message": "Similarity ranking failed.",
+      "fields": []
+    },
+    "SCL-5004": {
+      "message": "Report serialization failed.",
+      "fields": []
+    },
+    "SCL-5005": {
+      "message": "Input/output validation failed.",
+      "fields": []
+    }
+  },
+  "exception_classes": [
+    "ConnectionError",
+    "Exception",
+    "FileNotFoundError",
+    "IndexError",
+    "KeyError",
+    "KeyboardInterrupt",
+    "MemoryError",
+    "OSError",
+    "PermissionError",
+    "RuntimeError",
+    "SystemExit",
+    "TimeoutError",
+    "TypeError",
+    "UnicodeDecodeError",
+    "ValueError",
+    "ZeroDivisionError"
+  ]
+}

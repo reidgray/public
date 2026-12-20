@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glidephase-burst-detector"
-version = "0.2.0"
+version = "0.2.1"
 description = "GlidePhase Networks BurstDetector: adaptive time-series burst detection for complex event pipelines"
 authors = [{name = "Reid F. Gray (GlidePhase Networks)"}]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["pandas>=1.5", "numpy>=1.23", "glidephase-logger>=0.3.0,<0.4.0"]
+dependencies = ["pandas>=1.5", "numpy>=1.23", "glidephase-logger>=0.3.1,<0.4.0"]
 
 [project.optional-dependencies]
 examples = ["matplotlib>=3.6"]

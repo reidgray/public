@@ -98,6 +98,20 @@ def safe_fields(event, values):
     return " ".join(result)
 
 
+def catalog_schema(events):
+    """Return a detached JSON-compatible projection of trusted definitions."""
+    schema = {}
+    for code, event in events.items():
+        fields = (field if type(field) is Metric else Metric(field) for field in event.fields)
+        schema[code] = {
+            "message": event.message,
+            "fields": [{"name": f.name, "kind": f.kind, "min": f.minimum, "max": f.maximum}
+                       for f in fields],
+        }
+    return {"events": schema,
+            "exception_classes": sorted({"Exception"} | {kind.__name__ for kind in _SAFE_EXCEPTIONS})}
+
+
 class SecureLogFilter(logging.Filter):
     def filter(self, record):
         return (type(record) is logging.LogRecord
