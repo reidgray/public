@@ -4,6 +4,7 @@ import math
 from .core import (series, cadence, compare, append_results, validate_config,
                    OUTPUT_COLUMNS)
 from .filters import ExponentialFilter, IFilter
+from .diagnostics import BatchSampler, error, stage, fit_count, row_count
 
 
 @dataclass
@@ -31,10 +32,16 @@ class BurstDetector:
     """One detector per signal. fit resets state; transform consumes observations."""
     def __init__(self, *, mode="augustine", alpha=0.2, beta=0.1,
                  threshold_multiplier=3, adaptation_policy="continuous",
-                 filter_factory=None):
-        validate_config(mode, threshold_multiplier, adaptation_policy)
-        # Validate coefficients even when a custom factory is supplied.
-        ExponentialFilter(alpha, beta)
+                 filter_factory=None, logger=None, log_every_n_batches=100):
+        try:
+            validate_config(mode, threshold_multiplier, adaptation_policy)
+            # Validate coefficients even when a custom factory is supplied.
+            ExponentialFilter(alpha, beta)
+            self._log_sampler = BatchSampler(log_every_n_batches)
+        except Exception as exc:
+            error(logger, "BD-4001", exc)
+            raise
+        self.logger = logger
         self.mode = mode
         self.alpha, self.beta = alpha, beta
         self.threshold_multiplier = threshold_multiplier
@@ -43,6 +50,12 @@ class BurstDetector:
         self._fitted = False
 
     def fit(self, historical_data, column=1):
+        result = stage(self.logger, "INFO", "BD-1100", "BD-1101", "BD-4002",
+                       self._fit, historical_data, column, measure=fit_count)
+        self._log_sampler.reset()
+        return result
+
+    def _fit(self, historical_data, column):
         s = series(historical_data, column)
         if len(s) < 3:
             raise ValueError("At least three historical observations are required")
@@ -65,6 +78,11 @@ class BurstDetector:
         return self
 
     def transform(self, incoming_data, column=1):
+        return stage(self.logger, "DEBUG", "BD-1200", "BD-1201", "BD-4003",
+                     self._transform, incoming_data, column, measure=row_count,
+                     sampled=self._log_sampler.sample(self.logger))
+
+    def _transform(self, incoming_data, column):
         if not self._fitted:
             raise RuntimeError("Call fit before transform")
         s = series(incoming_data, column)

@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 import numpy as np
 from sklearn.preprocessing import normalize
+from .diagnostics import enabled, emit
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -30,7 +31,7 @@ def chunks(text, size=1600, overlap=160):
 
 class OllamaEmbedder:
     def __init__(self,model="nomic-embed-text",base_url="http://127.0.0.1:11434",
-                 timeout=120,batch_size=16,allow_remote=False):
+                 timeout=120,batch_size=16,allow_remote=False,*,logger=None):
         u=urlsplit(base_url)
         if (u.scheme not in ("http","https") or not u.hostname or u.username or u.password
                 or u.path not in ("","/") or u.query or u.fragment):
@@ -43,6 +44,7 @@ class OllamaEmbedder:
             raise ValueError("Invalid embedding configuration")
         self.model,self.endpoint=model,base_url.rstrip("/")+"/api/embed"
         self.timeout,self.batch_size=timeout,batch_size
+        self._logger=logger
         # Do not let proxy environment variables or redirects leak local source text.
         self._opener=build_opener(ProxyHandler({}),_NoRedirect())
 
@@ -65,6 +67,8 @@ class OllamaEmbedder:
     def encode(self,texts):
         spans=[chunks(t) for t in texts]
         flat=[s for group in spans for s in group]
+        if enabled(self._logger,"DEBUG"):
+            emit(self._logger,"DEBUG","SCL-1402",chunks=len(flat),batches=(len(flat)+self.batch_size-1)//self.batch_size)
         batches=[self._embed(flat[i:i+self.batch_size]) for i in range(0,len(flat),self.batch_size)]
         vec=np.concatenate(batches,axis=0)
         means=[]; start=0

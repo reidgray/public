@@ -1,6 +1,6 @@
 # GlidePhase Networks — BurstDetector
 
-**GlidePhase Networks · Python reference implementation · v0.1.0**
+**GlidePhase Networks · Python reference implementation · v0.2.1**
 
 A domain-independent, adaptive time-series module for complex event processing (CEP). Based on Reid Gray's 2014 project and Augustine et al.'s 2012 SPOONS Trend Monitor research. This is a new AI-assisted implementation.
 
@@ -28,19 +28,19 @@ The comparison can also be called directly from three upstream input ports with 
 
 ## Install and run
 
-Python 3.10+, pandas and NumPy. The example plotting script optionally uses Matplotlib.
+Python 3.10+, pandas, NumPy, and the sibling GlidePhaseLogger package (>=0.3.1, <0.4). The example plotting script optionally uses Matplotlib. From the BurstDetector directory in the repository:
 
 ```bash
 python -m venv .venv
 # macOS/Linux; on Windows use .venv/Scripts/activate instead
 source .venv/bin/activate
-python -m pip install -e ".[examples]"
+python -m pip install -e ../GlidePhaseLogger -e ".[examples]"
 python -m unittest discover -s tests -v
 python -m examples.demo
 python -m examples.benchmark
 ```
 
-If dependencies are installed already, the commands also work from the extracted project root without installation. No network service or API key is required to run the detector.
+If dependencies (including GlidePhaseLogger) are installed already, the commands also work from the extracted project root without installation. No network service or API key is required to run the detector. GlidePhaseLogger does not need to be published to PyPI; install it locally from the sibling directory or a versioned wheel.
 
 ## Quick start
 
@@ -68,6 +68,35 @@ print(events)
 ```
 
 Use a realistically long, representative history for production calibration. Three historical observations is only a computational minimum, not a recommended training period.
+
+### Operational logging
+
+Logging is opt-in for library callers. Create one shared logger per application/session and inject it into the detector, calibration, three-port adapter and/or aggregator as appropriate. Only the application owns the logger lifecycle. For a production job with no log storage:
+
+```python
+from burst_detector import create_logger
+
+logger = create_logger(profile="FATAL_ONLY")
+
+def process():
+    detector = BurstDetector(mode="statistical", logger=logger).fit(history)
+    rows = detector.transform(incoming)
+    events = aggregate_events(rows, "requests", logger=logger)
+    # Send results to the application's event consumer, not to the logger.
+    return 0
+
+raise SystemExit(logger.run(process))
+```
+
+With FATAL_ONLY, successful operations create no diagnostics and fatal failures produce a minimal sanitized stderr record without log/recovery files. The demo now defaults to STANDARD (INFO/stderr), and the benchmark defaults to FATAL_ONLY. Both accept severity, detail, destination, timestamp, rotation, recovery and sampling controls:
+
+```bash
+python -m examples.demo --log-profile DEVELOPMENT --log-destination BOTH \
+  --log-dir logs --log-max-lines 1000 --log-every-n-batches 100
+python -m examples.benchmark --log-profile FATAL_ONLY
+```
+
+See [Logging integration](docs/LOGGING.md) for the full event catalog, controls and confidentiality boundary. API exceptions still propagate to callers; use the protected outer run boundary or your own secure exception handling. A detected burst is application data, **not** a logger severity or process failure.
 
 ### Detection modes
 

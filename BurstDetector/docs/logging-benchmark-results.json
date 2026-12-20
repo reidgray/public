@@ -1,0 +1,191 @@
+{
+  "baseline_commit": "bc4ae7b6b3760b2211a4ee579e40d313c6df876d",
+  "method": "Statistical mode; seed 28 normal(100,3); history 1000, contiguous range index. Time transform + consume per chunk and flush. Fit and logger open/close excluded. Batch 25000 rows in one chunk; stream 2000 rows in 500 four-row chunks. Same synthetic data; randomly interleaved profile order (seed 42+iteration); discard first round. Development uses default sampling 100, real bounded file sink in temporary directory and stderr redirected to /dev/null. Production opens file sink but emits no events on successful run. One BLAS/OMP thread. Linux Python 3.12.16, pandas 2.2.3. No warm-cache or GC control; noisy smoke benchmark, not a production guarantee.",
+  "initial_five_run_medians_and_ranges": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pandas": "2.2.3",
+    "results": {
+      "batch": {
+        "rows": 25000,
+        "batches": 1,
+        "timings": {
+          "baseline": {
+            "median_s": 0.299983177999934,
+            "min_s": 0.2759172089999993,
+            "max_s": 0.4922096849999207
+          },
+          "no_logger": {
+            "median_s": 0.3039958020000313,
+            "min_s": 0.29807464500004244,
+            "max_s": 0.6969063440000127
+          },
+          "FATAL_ONLY": {
+            "median_s": 0.30879492899998695,
+            "min_s": 0.26495946000000004,
+            "max_s": 0.42882477900002414
+          },
+          "PRODUCTION": {
+            "median_s": 0.3515432520000559,
+            "min_s": 0.2757442179999998,
+            "max_s": 0.42631848600001376
+          },
+          "DEVELOPMENT": {
+            "median_s": 0.2991358470000023,
+            "min_s": 0.2847096699999838,
+            "max_s": 0.5705480190000571
+          }
+        }
+      },
+      "stream": {
+        "rows": 2000,
+        "batches": 500,
+        "timings": {
+          "baseline": {
+            "median_s": 1.0075206320000234,
+            "min_s": 0.8688769869999078,
+            "max_s": 1.3468017809999537
+          },
+          "no_logger": {
+            "median_s": 1.0556155300000682,
+            "min_s": 0.9772550830000455,
+            "max_s": 1.1214825759999485
+          },
+          "FATAL_ONLY": {
+            "median_s": 1.076265841999998,
+            "min_s": 1.0124841869999273,
+            "max_s": 1.1917580350000208
+          },
+          "PRODUCTION": {
+            "median_s": 1.1064214870000342,
+            "min_s": 1.069318216000056,
+            "max_s": 1.1319999559999587
+          },
+          "DEVELOPMENT": {
+            "median_s": 0.9801812800000107,
+            "min_s": 0.9407520839999961,
+            "max_s": 1.2209015749999708
+          }
+        }
+      }
+    }
+  },
+  "single_cpu_seven_run_medians_and_ranges": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pandas": "2.2.3",
+    "results": {
+      "batch": {
+        "rows": 25000,
+        "batches": 1,
+        "timings": {
+          "baseline": {
+            "median_s": 0.32628258099998675,
+            "min_s": 0.29430545699995037,
+            "max_s": 0.3675155909999148,
+            "median_cpu_s": 0.3262086679999996,
+            "min_cpu_s": 0.2939833820000004,
+            "max_cpu_s": 0.3675288959999996
+          },
+          "no_logger": {
+            "median_s": 0.39122712100004264,
+            "min_s": 0.3191433430000643,
+            "max_s": 0.7922874409999849,
+            "median_cpu_s": 0.3912019840000003,
+            "min_cpu_s": 0.3141339519999997,
+            "max_cpu_s": 0.7883307710000009
+          },
+          "FATAL_ONLY": {
+            "median_s": 0.3687888890000295,
+            "min_s": 0.29247302900000705,
+            "max_s": 0.549479937000001,
+            "median_cpu_s": 0.36568458400000026,
+            "min_cpu_s": 0.2924351299999999,
+            "max_cpu_s": 0.5489885920000006
+          },
+          "PRODUCTION": {
+            "median_s": 0.34134154399998806,
+            "min_s": 0.29879199100003007,
+            "max_s": 0.5517371260000346,
+            "median_cpu_s": 0.34065594499999996,
+            "min_cpu_s": 0.2987931830000008,
+            "max_cpu_s": 0.5514503710000005
+          },
+          "DEVELOPMENT": {
+            "median_s": 0.31677164300003824,
+            "min_s": 0.28529996199995367,
+            "max_s": 0.5981519409999692,
+            "median_cpu_s": 0.316771855999999,
+            "min_cpu_s": 0.285084425,
+            "max_cpu_s": 0.5979694089999992
+          }
+        }
+      },
+      "stream": {
+        "rows": 2000,
+        "batches": 500,
+        "timings": {
+          "baseline": {
+            "median_s": 1.0337449670000751,
+            "min_s": 0.9706213959999559,
+            "max_s": 1.1417521889999307,
+            "median_cpu_s": 1.0294848379999948,
+            "min_cpu_s": 0.9706235020000022,
+            "max_cpu_s": 1.1256333330000032
+          },
+          "no_logger": {
+            "median_s": 1.1140738840000495,
+            "min_s": 0.9170868610000298,
+            "max_s": 1.283246341999984,
+            "median_cpu_s": 1.1113462889999965,
+            "min_cpu_s": 0.9172385139999975,
+            "max_cpu_s": 1.2832008830000028
+          },
+          "FATAL_ONLY": {
+            "median_s": 1.1137194010000258,
+            "min_s": 0.9474813900000072,
+            "max_s": 1.3686249360000602,
+            "median_cpu_s": 1.1136793280000035,
+            "min_cpu_s": 0.947482334,
+            "max_cpu_s": 1.3685002540000006
+          },
+          "PRODUCTION": {
+            "median_s": 1.0979774149999457,
+            "min_s": 0.9869088000000374,
+            "max_s": 1.2799356579999994,
+            "median_cpu_s": 1.0977759129999995,
+            "min_cpu_s": 0.9869286990000035,
+            "max_cpu_s": 1.2721178820000034
+          },
+          "DEVELOPMENT": {
+            "median_s": 1.1125788220000459,
+            "min_s": 1.027274143999989,
+            "max_s": 1.3831680330000609,
+            "median_cpu_s": 1.1124807039999993,
+            "min_cpu_s": 1.0244893210000043,
+            "max_cpu_s": 1.370982541
+          }
+        }
+      }
+    }
+  },
+  "isolated_stage_wrapper_microbenchmark": {
+    "method": "100000 invocations per iteration, seven iterations, pinned to one CPU. No-op operation, BatchSampler(100) plus stage(), no file writes in no_logger/FATAL_ONLY; direct case calls the noop without wrappers. Wall time per invocation in microseconds.",
+    "direct": {
+      "median_us": 0.07217234,
+      "min_us": 0.04823326,
+      "max_us": 0.11498184
+    },
+    "no_logger": {
+      "median_us": 0.30764319,
+      "min_us": 0.25958823,
+      "max_us": 0.34459348
+    },
+    "FATAL_ONLY": {
+      "median_us": 0.92150448,
+      "min_us": 0.87156011,
+      "max_us": 0.95465726
+    }
+  },
+  "interpretation": "End-to-end wall time varies substantially with overlapping ranges, including a slower no-logger median in some trials despite no per-sample instrumentation. A regression or speedup cannot be established from this smoke benchmark. The isolated sampled-stage fatal-only path measured under 1 microsecond median on this host. Real workload and sustained latency testing are still needed."
+}

@@ -8,6 +8,7 @@
 - **Relevance and explainability:** technical vocabulary matters, but related pages may use different terms. Return lexical and semantic components and important shared words to make ranking inspectable.
 - **Practical deployment:** runs once per build (or manually/in CI); Gatsby consumes static link metadata. Optional local Ollama uses the same boundary.
 - **Maintainability:** versioned JSON, pure ranking API, small Gatsby adapter, configuration flags and tests.
+- **Production diagnostics:** the standalone GlidePhaseLogger is injected per run; logging uses approved aggregate events, preserves the JSON contract and avoids work in the per-topic/per-neighbor scoring loop. FATAL_ONLY supports deployments with no logging storage. See [logging integration](logging.md).
 
 ## Term-document representation
 

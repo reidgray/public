@@ -5,6 +5,7 @@ import math
 import numpy as np
 import pandas as pd
 from .filters import Prediction
+from .diagnostics import stage, row_count
 
 OUTPUT_COLUMNS = ("smooth", "trend", "predicted", "residual_std", "threshold",
                   "residual", "severity", "excess", "burst", "mode")
@@ -126,13 +127,22 @@ def append_results(data, observations):
 
 def detect_frames(actual, smoothed, trending, *, actual_column=1,
                   smooth_column=1, trend_column=1, forecast_column=None,
-                  residual_std, mode="augustine", threshold_multiplier=3):
+                  residual_std, mode="augustine", threshold_multiplier=3, logger=None):
     """Three ports: all indexes must match; predictions already aligned to target t.
 
     Upstream filters must supply only information through t-1. If forecast_column
     is omitted, smooth + trend is used for severity and statistical prediction.
     residual_std is a nonnegative scalar or aligned Series (available before t).
     """
+    return stage(logger, "DEBUG", "BD-1300", "BD-1301", "BD-4004",
+                 _detect_frames, actual, smoothed, trending, actual_column=actual_column,
+                 smooth_column=smooth_column, trend_column=trend_column,
+                 forecast_column=forecast_column, residual_std=residual_std,
+                 mode=mode, threshold_multiplier=threshold_multiplier, measure=row_count)
+
+
+def _detect_frames(actual, smoothed, trending, *, actual_column, smooth_column,
+                   trend_column, forecast_column, residual_std, mode, threshold_multiplier):
     validate_config(mode, threshold_multiplier)
     a, s, b = (series(actual, actual_column), series(smoothed, smooth_column),
                series(trending, trend_column))
