@@ -1,0 +1,104 @@
+{
+  "baseline_commit": "e12c0fe235d958281147ec60305c1a10fd9e06e7",
+  "method": "Three interleaved runs on one CPU, Linux Python 3.12.16, using the existing benchmark harness --events 10000 --sync-events 250 --workers 8; console null device and temporary local filesystem; wall-clock microseconds per call. No production SLA.",
+  "before": {
+    "OFF / INFO suppressed": {
+      "median_us": 0.75,
+      "runs_us": [
+        0.75,
+        0.6,
+        0.77
+      ]
+    },
+    "FATAL_ONLY / DEBUG suppressed": {
+      "median_us": 0.68,
+      "runs_us": [
+        0.98,
+        0.6,
+        0.68
+      ]
+    },
+    "FATAL_ONLY / stderr (null device)": {
+      "median_us": 19.54,
+      "runs_us": [
+        19.29,
+        20.0,
+        19.54
+      ]
+    },
+    "FILE / INFO / FLUSH": {
+      "median_us": 20.5,
+      "runs_us": [
+        21.86,
+        20.5,
+        20.19
+      ]
+    },
+    "FILE / INFO / FLUSH (threads)": {
+      "median_us": 22.18,
+      "runs_us": [
+        22.32,
+        22.18,
+        20.79
+      ]
+    },
+    "PRODUCTION / CRITICAL / SYNC": {
+      "median_us": 30.28,
+      "runs_us": [
+        30.28,
+        40.54,
+        30.04
+      ]
+    }
+  },
+  "after": {
+    "OFF / INFO suppressed": {
+      "median_us": 0.87,
+      "runs_us": [
+        0.87,
+        0.7,
+        0.95
+      ]
+    },
+    "FATAL_ONLY / DEBUG suppressed": {
+      "median_us": 0.69,
+      "runs_us": [
+        0.69,
+        0.67,
+        0.76
+      ]
+    },
+    "FATAL_ONLY / stderr (null device)": {
+      "median_us": 19.11,
+      "runs_us": [
+        21.0,
+        19.05,
+        19.11
+      ]
+    },
+    "FILE / INFO / FLUSH": {
+      "median_us": 23.06,
+      "runs_us": [
+        20.95,
+        23.06,
+        26.78
+      ]
+    },
+    "FILE / INFO / FLUSH (threads)": {
+      "median_us": 21.79,
+      "runs_us": [
+        22.41,
+        21.79,
+        21.26
+      ]
+    },
+    "PRODUCTION / CRITICAL / SYNC": {
+      "median_us": 31.98,
+      "runs_us": [
+        29.11,
+        31.98,
+        42.94
+      ]
+    }
+  }
+}

@@ -15,10 +15,13 @@
 | DD-011 | Historical forecast-error SD plus online Welford updates | Extension interpreting requirement 6; zero scale produces missing severity. |
 | DD-012 | Chronological train/calibration/holdout, labeled F0.5 or normal-only FPR | Proposed calibration strategy adopted; sample-level, not paper's event-level evaluation. |
 | DD-013 | Strict cadence and finite numeric-only inputs | Fail fast; leave missing-data repair and signal extraction to upstream modules. |
-| DD-014 | Python exceptions, no implicit logging | Deliberate migration from original DLL runner conventions. |
+| DD-014 | Python exceptions, no implicit logging | Deliberate migration from original DLL runner conventions; opt-in logging in v0.2.0 preserves this exception contract. |
 | DD-015 | Sequential one-instance-per-signal, bounded state | No async runtime or thread safety; external orchestration required. |
 | DD-016 | Initial defaults alpha=.2, beta=.1, k=3 | Engineering starting point; not validated general-purpose optima. |
 | DD-017 | Research attribution and original spec inclusion | User confirmed permission to include spec. Cite, do not redistribute, conference paper. |
+| DD-018 | Reuse GlidePhaseLogger through injection | One independently versioned package; logger ownership remains at the application boundary. |
+| DD-019 | Sample DEBUG batches, not observations | Constant-space per-instance counters; no diagnostic work in the sample loop; no per-candidate calibration logging. |
+| DD-020 | Separate detector output from diagnostic severity | A burst is data, not an application fault. Log safe workload counts only; recoverable API errors remain ERROR and terminal failures are CRITICAL. |
 
 ## Functional requirements traceability
 
@@ -35,7 +38,7 @@
 | IsBlocking=False | Incremental chunks, no wait for future samples | test_batch_stream_equivalence_both_modes_and_policies; calls synchronous, no async engine |
 | Error conditions | ValueError, KeyError, RuntimeError, TypeError | test_invalid, test_invalid_input_does_not_advance |
 | Single table output | transform and detect_frames return one augmented table | test_three_ports |
-| Logging / standard error | Caller-directed Python exceptions; no direct tracing output | Deliberate deviation, see DD-014 |
+| Logging / standard error | Caller-directed exceptions plus optional shared diagnostics and protected example entry points | See DD-014 and DD-018–020; test_logging_integration.py |
 | Scaling and performance | O(n) built-in processing; benchmark script | Local throughput benchmark, not deployment guarantee |
 
 ## Future work

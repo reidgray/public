@@ -7,6 +7,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
 from sklearn.preprocessing import normalize
 from .corpus import Topic, canonical_route, existing_targets
 from .embeddings import OllamaEmbedder
+from .diagnostics import emit, timer, elapsed
 
 TOKENS=re.compile(r"(?u)\w[\w.+#:/-]*")
 
@@ -28,7 +29,7 @@ def tokenize(text):
 
 def suggest(topics, *, mode="hybrid", top_k=5, min_score=.20, lsi_dimensions=64,
             semantic_weight=.4, include_existing=False, embedder=None,
-            max_features=50000):
+            max_features=50000, logger=None):
     """Rank exact eligible neighbors; scores are similarities, not probabilities."""
     if mode not in ("tfidf","lsi","hybrid","ollama"):
         raise ValueError("Unknown retrieval mode")
@@ -43,10 +44,14 @@ def suggest(topics, *, mode="hybrid", top_k=5, min_score=.20, lsi_dimensions=64,
             "config":{"top_k":top_k,"min_score":min_score,"lsi_dimensions":lsi_dimensions,
                       "semantic_weight":semantic_weight,"include_existing":include_existing,
                       "max_features":max_features},"pages":{},"warnings":[]}
-    if not topics: return result
+    if not topics:
+        emit(logger,"WARNING","SCL-3003")
+        return result
     texts=[t.text for t in topics]
     vec=TfidfVectorizer(tokenizer=tokenize,token_pattern=None,lowercase=False,
         ngram_range=(1,2),sublinear_tf=True,max_features=max_features)
+    vector_start=timer(logger,"DEBUG")
+    if vector_start is not None: emit(logger,"DEBUG","SCL-1200",documents=len(topics))
     try:
         X=vec.fit_transform(texts)
         names=vec.get_feature_names_out()
@@ -55,11 +60,16 @@ def suggest(topics, *, mode="hybrid", top_k=5, min_score=.20, lsi_dimensions=64,
         from scipy.sparse import csr_matrix
         X=csr_matrix((len(topics),0),dtype=float); names=np.asarray([])
         result["warnings"].append("Empty lexical vocabulary")
+        emit(logger,"WARNING","SCL-3001")
+    if vector_start is not None:
+        emit(logger,"DEBUG","SCL-1201",documents=len(topics),features=int(X.shape[1]),nonzero=int(X.nnz),elapsed_ms=elapsed(vector_start))
     Z=None
     if mode in ("lsi","hybrid"):
         # Avoid underdetermined tiny-corpus LSI and disclose fallback.
         rank=min(lsi_dimensions, X.shape[0]-1,X.shape[1]-1)
         if rank>=2 and X.nnz:
+            lsi_start=timer(logger,"DEBUG")
+            if lsi_start is not None: emit(logger,"DEBUG","SCL-1300",dimensions=rank)
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore",message="invalid value encountered in divide",category=RuntimeWarning)
                 svd=TruncatedSVD(n_components=rank,random_state=42)
@@ -67,16 +77,23 @@ def suggest(topics, *, mode="hybrid", top_k=5, min_score=.20, lsi_dimensions=64,
             if np.isfinite(raw).all():
                 Z=normalize(raw)
                 result["config"]["actual_lsi_dimensions"]=rank
+                if lsi_start is not None: emit(logger,"DEBUG","SCL-1301",dimensions=rank,elapsed_ms=elapsed(lsi_start))
         if Z is None:
             result["effective_method"]="tfidf"
             result["warnings"].append("Insufficient corpus dimensions for LSI; using TF-IDF")
+            emit(logger,"WARNING","SCL-3002")
     elif mode=="ollama":
-        backend=embedder if embedder is not None else OllamaEmbedder()
+        backend=embedder if embedder is not None else OllamaEmbedder(logger=logger)
+        embed_start=timer(logger,"DEBUG")
+        if embed_start is not None: emit(logger,"DEBUG","SCL-1400",documents=len(topics))
         raw=np.asarray(backend.encode(texts),dtype=float)
         if raw.ndim!=2 or raw.shape[0]!=len(topics) or raw.shape[1]<1 or not np.isfinite(raw).all() or np.any(np.linalg.norm(raw,axis=1)==0):
             raise ValueError("Invalid document embedding matrix")
         Z=normalize(raw)
         result["config"]["embedding_model"]=getattr(backend,"model","custom")
+        if embed_start is not None: emit(logger,"DEBUG","SCL-1401",documents=len(topics),dimensions=int(Z.shape[1]),elapsed_ms=elapsed(embed_start))
+    scoring_start=timer(logger,"DEBUG")
+    if scoring_start is not None: emit(logger,"DEBUG","SCL-1500",pages=len(topics))
     routes={t.source:t.route for t in topics}
     for i,t in enumerate(topics):
         # One row at a time: no quadratic similarity matrix stored.
@@ -101,4 +118,5 @@ def suggest(topics, *, mode="hybrid", top_k=5, min_score=.20, lsi_dimensions=64,
                           "shared_terms":[str(names[k]) for k,_ in top]})
         result["pages"][keys[i]]={"source":t.source,"url":t.route,"title":t.title,
                              "version":t.version,"locale":t.locale,"related":links}
+    if scoring_start is not None: emit(logger,"DEBUG","SCL-1501",pages=len(topics),elapsed_ms=elapsed(scoring_start))
     return result

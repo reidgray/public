@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import yaml
+from .diagnostics import enabled, emit
 
 FRONT = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -92,13 +93,15 @@ def _metadata_string(meta,key,default=""):
     return str(value).strip()
 
 
-def load_topics(content_dir: Path, manifest: Path|None=None):
+def load_topics(content_dir: Path, manifest: Path|None=None, *, logger=None):
     """Manifest, if supplied, is the authoritative set of published files and URLs."""
     root=Path(content_dir).resolve()
     if not root.is_dir(): raise ValueError(f"Not a directory: {root}")
     files={p.relative_to(root).as_posix():p for p in sorted(root.rglob("*"))
            if p.is_file() and p.suffix.lower() in (".md",".mdx")
            and not any(part.startswith(".") for part in p.relative_to(root).parts)}
+    if enabled(logger,"DEBUG"):
+        emit(logger,"DEBUG","SCL-1100",files=len(files),manifest=manifest is not None)
     routes=None
     if manifest is not None:
         def no_duplicates(pairs):
