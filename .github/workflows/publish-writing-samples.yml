@@ -1,0 +1,81 @@
+name: Publish writing samples
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'WritingSamples/**'
+      - '.github/workflows/publish-writing-samples.yml'
+  workflow_dispatch:
+
+# Grant deployment permissions only to the deployment job.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stage only writing samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f WritingSamples/MuleSoftConnector/index.html
+          # Prevent links from pulling in files outside the writing portfolio.
+          test -z "$(find WritingSamples -type l -print -quit)"
+          mkdir -p "$RUNNER_TEMP/writing-pages"
+          cp -R WritingSamples "$RUNNER_TEMP/writing-pages/"
+          # A minimal entry page for the Pages site; preserve sample URLs.
+          cat > "$RUNNER_TEMP/writing-pages/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>GlidePhase Networks — Writing Samples</title>
+            <style>
+              body { font: 1rem/1.6 system-ui, sans-serif; max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: #242424; }
+              a { color: #2156a5; }
+            </style>
+          </head>
+          <body>
+            <main>
+              <h1>Technical Writing Samples</h1>
+              <p>Reid F. Gray | GlidePhase Networks</p>
+              <ul>
+                <li><a href="WritingSamples/MuleSoftConnector/">MOVEit Transfer Connector for Mule 4</a></li>
+              </ul>
+              <p><a href="https://github.com/reidgray/public/tree/main/WritingSamples">Browse the writing sample repository</a></p>
+            </main>
+          </body>
+          </html>
+          HTML
+      - name: Upload writing portfolio artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/writing-pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy writing samples
+        id: deployment
+        uses: actions/deploy-pages@v5
