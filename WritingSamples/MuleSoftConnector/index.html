@@ -456,6 +456,9 @@ table.tableblock tr:nth-child(even){background:#fafafa}
 img {max-width:100%;height:auto}
 @media(max-width:767px){body.toc2 {padding-left:0}#header,#content{padding-left:1rem;padding-right:1rem}#header h1{font-size:1.8rem} #toc.toc2{width:auto;height:auto;position:static;border:0;padding:1rem}table.tableblock{font-size:.9rem}}
 </style><style>
+/* Match the numbered callouts in the section 2 transfer-context diagram. */
+.context-callout-number{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#858585;color:#fff;font:700 1.1875rem/1 Arial,sans-serif;vertical-align:middle;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
 /* The full-size viewer uses only the original embedded PNGs. */
 .reducefile-steps{width:100%;table-layout:fixed}
 .reducefile-steps td,.reducefile-steps th{overflow-wrap:anywhere}
@@ -662,29 +665,29 @@ The MOVEit Transfer Connector available through Anypoint Exchange expects to be 
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1.</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong class="context-callout-number">1</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_sessionToken">Auth Token</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">After you launch a Mule Flow, MOVEit Connector uses valid user credentials to retrieve an access token from MOVEit.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2.</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong class="context-callout-number">2</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_manageUsers">User Management</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Create and manage users and groups, roles, home folders, and other properties.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3.</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong class="context-callout-number">3</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_manageFolders">Folder Management</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Create folders, manage folder actions, folder contents, and folder properties.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4.</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong class="context-callout-number">4</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_manageFiles">File Management</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">• Upload payload from the Mule Integration platform.<br>
 • Download managed files and data from MOVEit.<br>
 • Manage MOVEit files.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>5.</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong class="context-callout-number">5</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_mule_flow">MuleSoft Flow</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A <em>Flow</em> defines the sequence of operations that Mule runs. One or more nodes in that sequence can call MOVEit Transfer.<br>
 • <strong>Trigger</strong>. A schedule, HTTP request, FTP event, or database transaction can start the Flow.<br>
