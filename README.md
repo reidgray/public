@@ -1,21 +1,49 @@
-# GlidePhase Networks — Engineering Portfolio
+# Reid F. Gray
 
-A collection of software projects, reference implementations, and engineering utilities by Reid F. Gray, spanning information retrieval, time-series analysis, developer enablement, and systems programming.
+**Principal content engineer: developer documentation, distributed computing, and AI/ML**
 
-## Projects
+I document complex systems for the developers who build on them, and I build tools that make documentation easier to find and use. My background spans network protocols, search engines, parallel computing, and machine learning platforms.
 
-| Project | Description | Technologies |
+[LinkedIn](https://www.linkedin.com/in/about-reid-gray/) | [GlidePhase Networks](https://www.glidephase.com/)
+
+## Start here
+
+| If you have a few minutes for... | Read | What it shows |
 | --- | --- | --- |
-| [SmartCrossLinker](./SmartCrossLinker/) | Semantic cross-linking for documentation pipelines using classical information retrieval and optional neural embeddings. | Python, TF-IDF, LSI, Ollama, Gatsby |
-| [BurstDetector](./BurstDetector/) | Adaptive time-series burst detection and event aggregation for complex event processing. | Python, NumPy, pandas |
-| [GlidePhaseLogger](./GlidePhaseLogger/) | Reusable production-oriented logging with severity and detail controls, bounded file rotation, recovery and diskless fatal-only mode. | Python standard library |
-| [ContextHelpResolver](./ContextHelpResolver/) | Framework-independent contextual help resolution and integration for web applications. | JavaScript, Gatsby |
-| [KeyWordHash](./KeyWordHash/) | Historical demonstration of hash-table indexing and collision resolution. | C |
-| [FileHandling](./Utilities/FileHandling/) | Historical file-tail utility using a doubly linked FIFO queue. | C |
-| [MATLAB Utilities](./Utilities/MATLAB/) | File-system and project-discovery utilities for numerical computing toolchains. | MATLAB |
+| A documentation tool | [SmartCrossLinker](./SmartCrossLinker/) | Related-topic links for docs-as-code sites, using classical information retrieval and optional neural embeddings. See the [design notes](./SmartCrossLinker/docs/design.md) for the tradeoffs. |
+| A developer guide | [MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) | An integration guide that goes from a first flow to file transfer, access tokens, and user management. |
 
-Individual project directories contain implementation details, usage instructions, and applicable design notes, tests, and licensing information. Historical implementations are retained for reference; see their project documentation for limitations.
+## Writing samples
 
-SmartCrossLinker and BurstDetector integrate GlidePhaseLogger. See the shared [production deployment controls and operational responsibilities](./GlidePhaseLogger/OPERATIONS.md) before deployment.
+| Sample | Audience | Covers |
+| --- | --- | --- |
+| [MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) ([source](./WritingSamples/MuleSoftConnector/)) | Integration developers | Quick start, flow configuration, streaming, OAuth 2.0 tokens, and worked examples. Originally written at Ipswitch. |
+| [Microsoft Codename "Cloud Numerics"](./WritingSamples/CloudNumerics/) | C# developers, data scientists, and quantitative analysts | Architecture, setup, local development, and deployment of distributed numerical applications to Windows Azure. Originally published on the Microsoft TechNet Wiki. |
 
-**Reid F. Gray** | [GlidePhase Networks](https://www.glidephase.com/)
+Both samples are archival. They describe the products as they were at the time, not as they are today.
+
+## Documentation tools
+
+| Project | What it does | Technologies |
+| --- | --- | --- |
+| [SmartCrossLinker](./SmartCrossLinker/) | Finds related topics across a documentation set and adds links to them at build time. | Python, TF-IDF, LSI, Ollama, Gatsby |
+| [ContextHelpResolver](./ContextHelpResolver/) | Connects help links and form fields in a web application to the right documentation topic. | JavaScript, Gatsby |
+
+## Other engineering projects
+
+| Project | What it does | Technologies |
+| --- | --- | --- |
+| [BurstDetector](./BurstDetector/) | Detects bursts in time-series data and groups them into events. | Python, NumPy, pandas |
+| [GlidePhaseLogger](./GlidePhaseLogger/) | Provides secure, bounded logging for Python applications, including a mode that writes nothing to disk. | Python standard library |
+
+SmartCrossLinker and BurstDetector use GlidePhaseLogger. Before you deploy either one, read the [operations guide](./GlidePhaseLogger/OPERATIONS.md).
+
+Earlier work, kept for reference: [KeyWordHash](./KeyWordHash/) (C), [FileHandling](./Utilities/FileHandling/) (C), and [MATLAB utilities](./Utilities/MATLAB/).
+
+## Background
+
+- **Machine learning platforms:** founding team member, Azure Machine Learning Studio.
+- **Parallel computing:** Interactive Supercomputing, which ran Python and MATLAB interactively on clusters and supercomputers.
+- **Search:** API writer and solutions engineer for Engineering Village.
+- **Systems and networking:** documentation for ATM and Frame Relay protocol stacks and high-performance streaming media servers.
+- **Education:** BS in Information Technology; BA in English (writing) and Philosophy; graduate certificate in Security Studies; certificate in Linux Administration.
