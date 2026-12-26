@@ -1,6 +1,6 @@
 # Microsoft Codename "Cloud Numerics"
 
-**Original author:** R. Gray, Microsoft Codename "Cloud Numerics" Lab
+**Original author:** Reid Gray, Microsoft Codename "Cloud Numerics" Lab
 
 **Original publication:** [Microsoft TechNet Wiki — Microsoft Codename "Cloud Numerics" (Microsoft Learn archive)](https://learn.microsoft.com/en-us/archive/technet-wiki/5993.microsoft-codename-cloud-numerics)
 
