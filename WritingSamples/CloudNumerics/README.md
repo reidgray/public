@@ -4,7 +4,7 @@
 
 **Original publication:** [Microsoft TechNet Wiki — Microsoft Codename "Cloud Numerics" (Microsoft Learn archive)](https://learn.microsoft.com/en-us/archive/technet-wiki/5993.microsoft-codename-cloud-numerics)
 
-*Historical writing sample. My original work. Microsoft and other applicable rights holders retain their respective rights. The original illustrations are credited to Microsoft Codename "Cloud Numerics" Lab.*
+*My original work. Microsoft and other applicable rights holders retain their respective rights. The original illustrations are credited to Microsoft Codename "Cloud Numerics" Lab.*
 
 [Microsoft codename “Cloud Numerics” lab](http://www.microsoft.com/en-us/sqlazurelabs/labs/numerics.aspx) (also referred to as “Cloud Numerics”) was a numerical and data analytics library for data scientists, quantitative analysts, and others who write C# applications in Visual Studio. It was a pilot project that adapted StarP's technology into what would become Azure Machine Learning Studio. It enables HPC (High-performance Computing) applications to be scaled out, deployed, and run on Windows Azure.
 
