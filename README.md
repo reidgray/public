@@ -19,8 +19,9 @@ I document complex systems for the developers who build on them, and I build too
 | --- | --- | --- |
 | [MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) ([source](./WritingSamples/MuleSoftConnector/)) | Integration developers | Quick start, flow configuration, streaming, OAuth 2.0 tokens, and worked examples. Originally written at Ipswitch. |
 | [Microsoft Codename "Cloud Numerics"](./WritingSamples/CloudNumerics/) | C# developers, data scientists, and quantitative analysts | Architecture, setup, local development, and deployment of distributed numerical applications to Windows Azure. Originally published on the Microsoft TechNet Wiki. |
+| [Vividon Load Tester — User Guide](./WritingSamples/VividonLoadTester/) | Systems engineers, performance testers, and administrators | Load generation, distributed streaming infrastructure, test configuration, networking, and performance analysis. Originally written at Vividon. |
 
-Both samples are archival. They describe the products as they were at the time, not as they are today.
+These samples are archival. They describe the products as they were at the time, not as they are today.
 
 ## Documentation tools
 
