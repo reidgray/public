@@ -67,6 +67,8 @@ Regenerate the logger thumbnail using the checked-in sample and Inkscape:
 python Portfolio/tools/render_logger_card.py
 ```
 
+The top-level project grid uses equal-width, top-aligned HTML table cells and 400-pixel image widths. BurstDetector's light and dark PNGs render identical saved observations, flags and threshold values; the README selects the image with GitHub's theme-aware picture element. The dark image is also the fallback and full-resolution click target. The other three project visuals use a high-contrast dark palette.
+
 The Vividon cover can be reproduced with Poppler's `pdftoppm`:
 
 ```sh

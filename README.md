@@ -14,11 +14,54 @@ I document complex systems for developers, build tools that make technical infor
 
 ## Engineering projects
 
-| Documentation automation | Predictive analytics |
-| :--- | :--- |
-| [<img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)">](./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true)<br>**[SmartCrossLinker](./SmartCrossLinker/)**<br>Finds and ranks related topics for docs-as-code sites. Visual: 49 guide sections, 16-dimensional LSI, terminology affinities (not verified synonyms).<br>Python · TF-IDF · LSI · optional Ollama · Gatsby<br>[Architecture & Tradeoffs](./SmartCrossLinker/docs/design.md) · [Explore example semantic map](https://reidgray.github.io/public/Portfolio/#search) | [<img src="./Portfolio/assets/burst-detector.png" width="440" alt="Detect Peak Traffic Activity: measured synthetic holdout observations, threshold and flagged samples (click for full resolution)">](./Portfolio/assets/burst-detector.png?raw=true)<br>**[BurstDetector](./BurstDetector/)**<br>Detects unusual bursts in time-series data and aggregates events.<br>Python · NumPy · pandas<br>[Architecture & Tradeoffs](./BurstDetector/README.md#architecture-and-tradeoffs) · [Validation](./BurstDetector/docs/VALIDATION.md) · [Adjust threshold](https://reidgray.github.io/public/Portfolio/#bursts) |
-| **Performance engineering** | **Observability & reliability** |
-| [<img src="./Portfolio/assets/stream-workload-profiles.png" width="400" alt="Concurrent virtual clients versus total measured client payload throughput for light, mixed and heavy workloads, marked by the 500 ms startup and playback screen (click for full resolution)">](./Portfolio/assets/stream-workload-profiles.png?raw=true)<br>**[GlidePhaseStreamTester](./GlidePhaseStreamTester/)**<br>Playback-aware HTTP/S load generation and repeatable benchmarks. Visual: aggregate measured client throughput versus concurrency, with a 500 ms startup target.<br>Python · aiohttp · asyncio · YAML<br>[Architecture & Tradeoffs](./GlidePhaseStreamTester/README.md#architecture-and-tradeoffs) · [Workload-profile screen](./Portfolio/stream-profile-screen.md) · [Prior benchmark](./GlidePhaseStreamTester/docs/phase5-benchmark-results.md) · [16-scenario cookbook](./GlidePhaseStreamTester/docs/cookbook/) · [Explore benchmark](https://reidgray.github.io/public/Portfolio/#stream) | [<img src="./Portfolio/assets/logger-anatomy.png" width="440" alt="Single sample log file record with timestamp, severity and message callouts, plus nested severity sets for development, standard and production (click for full resolution)">](./Portfolio/assets/logger-anatomy.png?raw=true)<br>**[GlidePhaseLogger](./GlidePhaseLogger/)**<br>Secure, bounded, extensible application diagnostics, including diskless fatal-only operation.<br>Python standard library<br>[Architecture & Tradeoffs](./GlidePhaseLogger/README.md#architecture-and-tradeoffs) · [Operations guide](./GlidePhaseLogger/OPERATIONS.md) · [Sample record](./Portfolio/logger-sample.log) · [Compare profiles](https://reidgray.github.io/public/Portfolio/#logging) |
+<table width="100%">
+  <tr>
+    <th width="50%" align="left">Documentation automation</th>
+    <th width="50%" align="left">Predictive analytics</th>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true"><img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)"></a><br>
+      <strong><a href="./SmartCrossLinker/">SmartCrossLinker</a></strong><br>
+      Finds and ranks related topics for docs-as-code sites. Visual: 49 guide sections, 16-dimensional LSI, terminology affinities (not verified synonyms).<br>
+      Python · TF-IDF · LSI · optional Ollama · Gatsby<br>
+      <a href="./SmartCrossLinker/docs/design.md">Architecture &amp; Tradeoffs</a> · <a href="https://reidgray.github.io/public/Portfolio/#search">Explore example semantic map</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./Portfolio/assets/burst-detector-dark.png?raw=true">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./Portfolio/assets/burst-detector-dark.png">
+          <source media="(prefers-color-scheme: light)" srcset="./Portfolio/assets/burst-detector.png">
+          <img src="./Portfolio/assets/burst-detector-dark.png" width="400" alt="Detect Peak Traffic Activity: synthetic holdout observations, threshold and flagged samples (click for full resolution)">
+        </picture>
+      </a><br>
+      <strong><a href="./BurstDetector/">BurstDetector</a></strong><br>
+      Detects unusual bursts in time-series data and aggregates events.<br>
+      Python · NumPy · pandas<br>
+      <a href="./BurstDetector/README.md#architecture-and-tradeoffs">Architecture &amp; Tradeoffs</a> · <a href="./BurstDetector/docs/VALIDATION.md">Validation</a> · <a href="https://reidgray.github.io/public/Portfolio/#bursts">Adjust threshold</a>
+    </td>
+  </tr>
+  <tr>
+    <th width="50%" align="left">Performance engineering</th>
+    <th width="50%" align="left">Observability &amp; reliability</th>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./Portfolio/assets/stream-workload-profiles.png?raw=true"><img src="./Portfolio/assets/stream-workload-profiles.png" width="400" alt="Concurrent virtual clients versus total measured client payload throughput for light, mixed and heavy workloads, marked by the 500 ms startup and playback screen (click for full resolution)"></a><br>
+      <strong><a href="./GlidePhaseStreamTester/">GlidePhaseStreamTester</a></strong><br>
+      Playback-aware HTTP/S load generation and repeatable benchmarks. Visual: aggregate measured client throughput versus concurrency, with a 500 ms startup target.<br>
+      Python · aiohttp · asyncio · YAML<br>
+      <a href="./GlidePhaseStreamTester/README.md#architecture-and-tradeoffs">Architecture &amp; Tradeoffs</a> · <a href="./Portfolio/stream-profile-screen.md">Workload-profile screen</a> · <a href="./GlidePhaseStreamTester/docs/phase5-benchmark-results.md">Prior benchmark</a> · <a href="./GlidePhaseStreamTester/docs/cookbook/">16-scenario cookbook</a> · <a href="https://reidgray.github.io/public/Portfolio/#stream">Explore benchmark</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./Portfolio/assets/logger-anatomy.png?raw=true"><img src="./Portfolio/assets/logger-anatomy.png" width="400" alt="Single sample log file record with timestamp, severity and message callouts, plus nested severity sets for development, standard and production (click for full resolution)"></a><br>
+      <strong><a href="./GlidePhaseLogger/">GlidePhaseLogger</a></strong><br>
+      Secure, bounded, extensible application diagnostics, including diskless fatal-only operation.<br>
+      Python standard library<br>
+      <a href="./GlidePhaseLogger/README.md#architecture-and-tradeoffs">Architecture &amp; Tradeoffs</a> · <a href="./GlidePhaseLogger/OPERATIONS.md">Operations guide</a> · <a href="./Portfolio/logger-sample.log">Sample record</a> · <a href="https://reidgray.github.io/public/Portfolio/#logging">Compare profiles</a>
+    </td>
+  </tr>
+</table>
 
 **[ContextHelpResolver](./ContextHelpResolver/)** — JavaScript/Gatsby component that connects application fields and Help links to the right documentation topic. [Architecture](./ContextHelpResolver/ARCHITECTURE.md) · [Try the field-to-topic demo](https://reidgray.github.io/public/Portfolio/#help)
 
