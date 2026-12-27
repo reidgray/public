@@ -13,23 +13,56 @@ def base(title,sub):
     fig.text(.065,.9,title,fontsize=19,weight='bold')
     fig.text(.065,.81,sub,fontsize=10,color=MUTED)
     return fig
-def save(fig,name): fig.savefig(out/name,facecolor=BG,dpi=120);plt.close(fig)
+def save(fig,name): fig.savefig(out/name,facecolor=fig.get_facecolor(),dpi=120);plt.close(fig)
 def chart(fig):
     ax=fig.add_axes([.11,.17,.84,.56],facecolor=BG)
     ax.spines[['top','right']].set_visible(False);ax.spines[['bottom','left']].set_color('#a0b4c4')
     ax.grid(axis='y',color='#d4dfe7',linewidth=.7); ax.set_axisbelow(True)
     return ax
-s=data['cross']['/docs/v1/reverse-proxy']
-fig=base('Find related documentation','Actual hybrid rankings · SSH reverse proxy')
-ax=fig.add_axes([.065,.12,.88,.62],facecolor=BG)
-ax.set_xlim(0,1);ax.set_ylim(-.15,3);ax.axis('off')
-for i,d in enumerate(s['related']):
-    y=2.55-i
-    ax.text(0,y,d['title'],fontsize=12,weight='medium',va='center')
-    ax.barh(y-.38,1,height=.18,color='#dee7ee')
-    ax.barh(y-.38,d['score'],height=.18,color=TEAL)
-    ax.text(.98,y,f"{d['score']:.3f}",ha='right',va='center',fontsize=12,weight='bold')
-save(fig,'smartcrosslinker.png')
+# Dark semantic web from the same projection used by the browser demo.
+from matplotlib.patches import Ellipse, Circle
+from matplotlib.lines import Line2D
+g=data["crossGraph"]; lookup={n["id"]:n for n in g["nodes"]}
+space="#0c192b"
+fig=plt.figure(figsize=(7.2,3.7),facecolor=space,dpi=120)
+fig.text(.065,.91,"Semantic neighborhoods",color="#f1f7ff",fontsize=19,weight="bold")
+fig.text(.065,.825,"2-D PCA of actual LSI vectors · 9 topics · 4 hotspots",color="#a9c0d4",fontsize=10)
+ax=fig.add_axes([.02,.09,.96,.705],facecolor=space)
+ax.set_xlim(0,760);ax.set_ylim(380,0);ax.axis("off")
+for x in range(40,721,40): ax.plot([x,x],[24,357],color="#294056",alpha=.5,lw=.55,zorder=0)
+for y in range(37,358,40): ax.plot([40,720],[y,y],color="#294056",alpha=.5,lw=.55,zorder=0)
+ax.plot([296.7,296.7],[24,357],color="#45627a",alpha=.65,lw=.65,zorder=0)
+ax.plot([40,720],[192,192],color="#45627a",alpha=.65,lw=.65,zorder=0)
+for h in g["hotspots"]:
+    # Layer translucent ellipses for an illustrative local concentration glow.
+    for scale in np.linspace(1,.18,24):
+        ax.add_patch(Ellipse((h["x"],h["y"]),2*h["rx"]*scale,2*h["ry"]*scale,
+                             color=h["color"],alpha=.018,zorder=1))
+    ax.add_patch(Ellipse((h["x"],h["y"]),1.44*h["rx"],1.44*h["ry"],fill=False,
+                         edgecolor=h["color"],alpha=.40,lw=.85,linestyle=(0,(1,4)),zorder=2))
+    ax.text(h["x"],h["labelY"],h["name"],color=h["color"],ha="center",va="center",
+            fontsize=10,weight="bold",zorder=6)
+for e in sorted(g["edges"],key=lambda e:e["kind"]!="scope"):
+    a,b=lookup[e["a"]],lookup[e["b"]]
+    color={"scope":"#91a6ba","bridge":"#f2cd84","within":a["color"]}[e["kind"]]
+    ls={"scope":(0,(5,4)),"bridge":(0,(1,4)),"within":"solid"}[e["kind"]]
+    ax.plot([a["x"],b["x"]],[a["y"],b["y"]],color=color,alpha=.54 if e["kind"]=="scope" else .90,
+            lw=1 if e["kind"]=="scope" else 1.65,ls=ls,dash_capstyle="round",zorder=3)
+for n in g["nodes"]:
+    scoped=data["cross"][n["id"]]["version"]!="1" or data["cross"][n["id"]]["locale"]!="en"
+    ax.scatter([n["x"]],[n["y"]],s=155,color=n["color"],alpha=.15,linewidths=0,zorder=4)
+    ax.scatter([n["x"]],[n["y"]],s=32,facecolor=space if scoped else n["color"],edgecolor=n["color"],lw=1.2,zorder=5)
+    ax.text(n["x"]+n["lx"], n["y"]+n["ly"], n["short"],
+            ha={"start":"left","middle":"center","end":"right"}[n["anchor"]],va="center",
+            color="#e1edf6",fontsize=8.4,zorder=6)
+ax.text(717,368,"PC1 →",color="#8099af",ha="right",fontsize=7.5)
+ax.text(42,18,"↑ PC2",color="#8099af",fontsize=7.5)
+handles=[Line2D([0],[0],color="#53d9e5",lw=1.8,label="Recommended"),
+         Line2D([0],[0],color="#f2cd84",lw=2,ls=(0,(1,3)),label="Between hotspots"),
+         Line2D([0],[0],color="#91a6ba",lw=1.2,ls=(0,(5,4)),label="Scope-excluded affinity")]
+fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.008),ncol=3,fontsize=8.4,
+           labelcolor="#c6d6e5",frameon=False)
+save(fig,"smartcrosslinker.png")
 b=np.array(data['burst']);x=np.arange(len(b))
 fig=base('Detect unusually high activity','Actual statistical-mode synthetic holdout · 280 samples')
 ax=chart(fig);ax.plot(x,b[:,0],color=BLUE,lw=1.2,label='Signal')

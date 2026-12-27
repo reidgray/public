@@ -10,15 +10,34 @@ On GitHub, open the file and use **Download raw file** (or download the branch Z
 
 | Demo | Source | Behavior |
 |---|---|---|
-| SmartCrossLinker | [Saved hybrid report](../SmartCrossLinker/examples/crosslinks.json) | Browse saved ranks and shared terms; no recomputation. |
+| SmartCrossLinker | [Saved hybrid report](../SmartCrossLinker/examples/crosslinks.json) | Explore a precomputed semantic map and saved ranks; no browser-side recomputation. |
 | BurstDetector | [Statistical observations](../BurstDetector/examples/output/statistical_observations.csv), [summary](../BurstDetector/examples/output/summary.json) | Reclassify the 280 saved holdout observations using the fixed prior forecast plus k times the prior residual SD. At k=5, the default 42 detected samples match the saved run. This does not rerun adaptation or retrain the model; results are synthetic. |
 | StreamTester | [Phase 5 benchmark results](../GlidePhaseStreamTester/docs/phase5-benchmark-results.md) | Two-run ranges and strict pass counts for five measured concurrency levels. Charts show the midpoint of each reported range. No traffic is generated. |
 | ContextHelpResolver | [Pure URL resolver](../ContextHelpResolver/src/index.js), [manifest](../ContextHelpResolver/examples/demo/topics.json), [sample help](../ContextHelpResolver/examples/demo/help/network.html) | The copied pure resolver maps fields to topics with a demo-only origin; the inline display omits independent help window handling. |
 | GlidePhaseLogger | [Configuration and profile defaults](../GlidePhaseLogger/README.md) | Illustrative events filtered using documented defaults; no Python or actual file output. |
 
-The root README's four project thumbnails are visualizations of these same ranked results, synthetic observations, measured throughput or documented profile defaults. The Vividon writing thumbnail is the first page rendered from the [archival user guide](../WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf); the other writing previews reuse existing source images. No original documentation images were modified.
+The root README's four project thumbnails are visualizations of the semantic map, synthetic observations, measured throughput or documented profile defaults. The Vividon writing thumbnail is the first page rendered from the [archival user guide](../WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf); the other writing previews reuse existing source images. No original documentation images were modified.
 
 The demo embeds a snapshot of the checked-in datasets in its `project-data` JSON script and embeds the pure resolver functions (through `createHelpResolver`, before `defaultSelector`). When the upstream projects change, review these snapshots and the associated chart assets before updating; the displayed evidence is not dynamically fetched or refreshed.
+
+### SmartCrossLinker semantic map
+
+The graph generator uses the original corpus loader, tokenizer and retrieval configuration to reproduce the checked-in recommendation lists before drawing the map. The displayed axes are the first two principal components of the normalized four-dimensional LSI vectors (a visualization projection, not the original full similarity space). Hotspots are connected components at an LSI cosine threshold of 0.90; the component names are human-readable labels. Slight marker offsets separate near-coincident points while their original projected coordinates are preserved in the embedded graph data.
+
+- Solid lines are saved within-hotspot recommendations.
+- Dotted lines are saved recommendations bridging different hotspots.
+- Gray dashed lines are recomputed hybrid affinities at or above the report threshold but excluded by its version/locale policy. They are **not** generated recommendations.
+- Isolated neighborhoods remain unconnected if the evidence does not support a link.
+
+The page's node selection updates the saved rank list; the scope-affinity toggle only changes visualization, never eligibility. To regenerate the projection after reviewing the source corpus, install the SmartCrossLinker and GlidePhaseLogger dependencies and run from the repository root:
+
+```sh
+python Portfolio/tools/build_semantic_map.py
+python Portfolio/tools/render_project_cards.py
+node Portfolio/tests/verify.cjs
+```
+
+Regeneration verifies exact saved recommendation lists and fails if hotspot membership changes, so new cluster labels or marker offsets can be reviewed explicitly before publishing.
 
 ## Deployment boundary
 
