@@ -152,7 +152,7 @@ Flush finalizes an open event at the last flagged timestamp and closes the aggre
 
 ### Optional transport abstraction
 
-The optional `burst_detector.streaming` module supplies input/output adapter protocols, per-signal pipelines and a synchronous batch runner for future Kafka and Redpanda integration. Existing direct execution is unchanged. See [Streaming integration](docs/STREAMING.md) for an executable example, delivery boundaries and broker adapter requirements. Live broker adapters and durable state recovery are not included in this change.
+The optional `burst_detector.streaming` module supplies input/output adapter protocols, per-signal pipelines and a synchronous batch runner for Kafka-compatible integration. Existing direct execution is unchanged. See [Streaming integration](docs/STREAMING.md) for the transport contract and [Apache Kafka integration](docs/KAFKA.md) for the optional real-broker adapter, setup, validation and recovery limits. Apache Kafka 4.1.1 is validated; Redpanda and durable state recovery remain future work.
 
 ### Calibration
 
