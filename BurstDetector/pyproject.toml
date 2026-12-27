@@ -15,6 +15,7 @@ dependencies = ["pandas>=1.5", "numpy>=1.23", "glidephase-logger>=0.3.1,<0.4.0"]
 
 [project.optional-dependencies]
 examples = ["matplotlib>=3.6"]
+kafka = ["confluent-kafka>=2.16.2,<3"]
 
 [tool.setuptools.packages.find]
 include = ["burst_detector*"]
