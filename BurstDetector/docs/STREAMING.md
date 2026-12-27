@@ -32,8 +32,8 @@ flowchart LR
 - `EventSource.acknowledge()` confirms progress for that exact input batch
   synchronously, after successful publication. Do not silently swallow errors.
 - Adapters own connection setup, authentication, polling, serialization,
-  timeouts, shutdown and any receipts. No concrete broker adapter is included
-  yet. A Kafka-protocol adapter can target either Kafka or Redpanda.
+  timeouts, shutdown and any receipts. The optional [Kafka adapter](KAFKA.md) implements this contract and has been
+  validated against Apache Kafka; Redpanda is not yet validated.
 - The runner owns one preconfigured pipeline per signal; each pipeline owns
   a distinct, already-fitted detector and its own aggregator. Unknown signals
   fail rather than silently allocating unbounded state.
@@ -79,7 +79,10 @@ adapter lifetimes outside the runner, for example with context managers.
 
 ## Kafka and Redpanda integration requirements
 
-A future adapter should:
+The following are requirements for full production broker integration. The
+initial [Kafka adapter](KAFKA.md) intentionally uses explicit partition assignment
+and bounded per-record delivery confirmation; dynamic group ownership and durable
+recovery remain future work. A production adapter should:
 
 1. Use the same Kafka-compatible client contracts for both brokers.
 2. Disable automatic offset commits; group bounded batches by signal key, retain
@@ -120,8 +123,8 @@ partition.
 The tests compare interleaved chunk processing with the direct detector and
 aggregator for both algorithms and both adaptation policies. They also cover
 acknowledgement order, delivery/commit/source failure, invalid signal/cadence,
-independent state, and explicit final flush. These are in-memory contract tests,
-not live Kafka/Redpanda system tests.
+independent state, and explicit final flush. These are in-memory contract tests. An additional [live Kafka test](KAFKA.md)
+validates the initial concrete adapter; Redpanda has not been system tested.
 
 This change intentionally does not modify detection mathematics, introduce
 compiled backends, or tune throughput. No streaming speedup is claimed. Future
