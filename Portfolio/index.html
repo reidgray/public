@@ -82,7 +82,46 @@ label,legend{font-weight:650;font-size:.94rem}select,input[type=range]{max-width
 </section>
 <section id="logging">
 <div class="secthead"><h2>GlidePhaseLogger</h2><a class="source" href="https://github.com/reidgray/public/tree/main/GlidePhaseLogger">Project source</a></div>
-<p class="lede">Switch diagnostic profiles and see how default severity and output settings affect a small illustrative event stream.</p>
+<p class="lede">Read a single synthetic log file record captured from the actual logger, then compare which severity levels are emitted by each default profile.</p>
+<svg class="semantic-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 656" width="1152" height="656" role="img" aria-labelledby="logger-diagram-title logger-diagram-desc">
+<title id="logger-diagram-title">Log anatomy and severity thresholds</title>
+<desc id="logger-diagram-desc">Actual synthetic log record: 2026-12-27T07:35:44Z CRITICAL [Index] IDX-500: Index failed. | seq=1. The timestamp, severity and message have labeled callouts. Nested sets show that development accepts DEBUG and above; standard accepts INFO and above; production accepts CRITICAL only. Fatal-only shares production's threshold but writes stderr only.</desc>
+<defs><marker id="arrow-timestamp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#82e6ff"/></marker><marker id="arrow-severity" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffc66d"/></marker><marker id="arrow-message" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f9abba"/></marker></defs>
+<rect width="1152" height="656" rx="0" fill="#182d43"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f4f8ff">
+<text x="41" y="59" font-size="38" font-weight="700">Log anatomy &amp; severity thresholds</text>
+<rect x="34" y="137" width="1084" height="66" rx="10" fill="#0c192a" stroke="#3b526b" stroke-width="2"/>
+<rect x="44.0" y="147" width="312.0" height="40" rx="5" fill="#82e6ff" opacity=".13"/><text x="200.0" y="115" text-anchor="middle" fill="#82e6ff" font-size="25" font-weight="700">Timestamp (UTC)</text><path d="M200.0 122 V143" fill="none" stroke="#82e6ff" stroke-width="2.5" marker-end="url(#arrow-timestamp)"/><rect x="361.1" y="147" width="130.8" height="40" rx="5" fill="#ffc66d" opacity=".13"/><text x="426.5" y="115" text-anchor="middle" fill="#ffc66d" font-size="25" font-weight="700">Severity tag</text><path d="M426.5 122 V143" fill="none" stroke="#ffc66d" stroke-width="2.5" marker-end="url(#arrow-severity)"/><rect x="753.7" y="147" width="206.3" height="40" rx="5" fill="#f9abba" opacity=".13"/><text x="856.8" y="115" text-anchor="middle" fill="#f9abba" font-size="25" font-weight="700">Message</text><path d="M856.8 122 V143" fill="none" stroke="#f9abba" stroke-width="2.5" marker-end="url(#arrow-message)"/>
+<text x="49.00" y="176" fill="#82e6ff" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve">2026-12-27T07:35:44Z</text><text x="351.00" y="176" fill="#dce8f2" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve"> </text><text x="366.10" y="176" fill="#ffc66d" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve">CRITICAL</text><text x="486.90" y="176" fill="#dce8f2" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve"> [Index] IDX-500: </text><text x="758.70" y="176" fill="#f9abba" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve">Index failed.</text><text x="955.00" y="176" fill="#dce8f2" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve"> | seq=1</text>
+<text x="44" y="247" font-size="25" font-weight="700" fill="#e5effa">Which records are emitted?</text>
+<!-- The areas represent inclusive threshold sets, not record volume. -->
+<ellipse cx="576" cy="418" rx="530" ry="145" fill="#254a61" stroke="#82e6ff" stroke-width="3"/>
+<ellipse cx="701" cy="418" rx="365" ry="118" fill="#345467" stroke="#a4d9e7" stroke-width="2.5"/>
+<ellipse cx="924" cy="418" rx="124" ry="81" fill="#624557" stroke="#f9abba" stroke-width="3"/>
+<text x="181" y="425" text-anchor="middle" font-size="31" font-weight="700" fill="#82e6ff">DEBUG</text>
+<g text-anchor="middle" font-size="29" font-weight="700" fill="#e5effa">
+<text x="578" y="373">INFO</text>
+<text x="578" y="429">WARNING</text>
+<text x="578" y="485">ERROR</text>
+</g>
+<text x="924" y="426" text-anchor="middle" font-size="29" font-weight="700" fill="#f9abba">CRITICAL</text>
+<!-- Leaders point to the actual threshold level rather than a generic profile region. -->
+<path d="M181 575 V441" stroke="#82e6ff" stroke-width="3" fill="none" marker-end="url(#arrow-timestamp)"/>
+<path d="M924 575 V441" stroke="#f9abba" stroke-width="3" fill="none" marker-end="url(#arrow-message)"/>
+<g text-anchor="middle" font-size="26" font-weight="700">
+<text x="182" y="605" fill="#82e6ff">DEVELOPMENT</text>
+<text x="578" y="605" fill="#dce8f2">STANDARD</text>
+<text x="924" y="605" fill="#f9abba">PRODUCTION</text>
+</g>
+<g text-anchor="middle" font-size="22" fill="#dce8f2">
+<text x="182" y="634">DEBUG and above</text>
+<text x="578" y="634">INFO and above</text>
+<text x="924" y="634">CRITICAL only</text>
+</g>
+</g>
+</svg>
+<p class="note">Severity thresholds are inclusive. The nested areas show set membership, not record counts. DEVELOPMENT accepts DEBUG and above; STANDARD accepts INFO and above; PRODUCTION accepts only CRITICAL by default. FATAL_ONLY has the same severity threshold as PRODUCTION, but is stderr-only with no disk persistence. Severity and detail are independent settings.</p>
+<p class="lede" style="margin-top:20px">Switch profiles to see the default filtering and destinations in an illustrative event stream.</p>
 <label for="profile">Logging profile</label><select id="profile"><option>DEVELOPMENT</option><option selected>STANDARD</option><option>PRODUCTION</option><option>FATAL_ONLY</option></select>
 <div class="metrics" aria-live="polite"><div class="metric"><strong id="logcount"></strong><span>Emitted events</span></div><div class="metric"><strong id="logsink"></strong><span>Default destination</span></div><div class="metric"><strong id="logdetail"></strong><span>Default detail</span></div></div>
 <div class="logs" id="loglines" aria-live="polite"></div>

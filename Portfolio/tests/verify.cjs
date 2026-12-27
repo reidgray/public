@@ -61,6 +61,11 @@ for(const r of measured.results){
 for(const [i,title,hash] of [[0,'Host name','#hostname'],[1,'IP addresses','#address'],[2,'IP addresses','#address'],[3,'DNS server','#dns']]){
  fields[i].events.click();chk('help-title',title);assert(elements['help-route'].textContent.endsWith(hash));assert.equal(fields[i].attributes['aria-pressed'],'true');
 }
+const sample=fs.readFileSync('Portfolio/logger-sample.log','utf8').trim();
+assert.equal(sample.split('\n').length,1);
+assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ CRITICAL \[Index\] IDX-500: Index failed\. \| seq=1$/.test(sample));
+assert(html.includes('Actual synthetic log record: '+sample));
+assert(html.includes('Severity tag')&&html.includes('Timestamp (UTC)')&&html.includes('CRITICAL only'));
 for(const [profile,count,sink] of [['DEVELOPMENT','5 / 5','Console + file'],['STANDARD','4 / 5','stderr'],['PRODUCTION','1 / 5','Console + file'],['FATAL_ONLY','1 / 5','stderr · no disk']]){
  change('profile',profile);chk('logcount',count);chk('logsink',sink);
 }

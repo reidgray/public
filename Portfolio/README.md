@@ -14,9 +14,9 @@ On GitHub, open the file and use **Download raw file** (or download the branch Z
 | BurstDetector | [Statistical observations](../BurstDetector/examples/output/statistical_observations.csv), [summary](../BurstDetector/examples/output/summary.json) | Reclassify the 280 saved holdout observations using the fixed prior forecast plus k times the prior residual SD. At k=5, the default 42 detected samples match the saved run. This does not rerun adaptation or retrain the model; results are synthetic. |
 | StreamTester | [Three-profile screen](stream-profile-screen.md), [Phase 5 benchmark results](../GlidePhaseStreamTester/docs/phase5-benchmark-results.md) | Explore measured maximum startup latency, nominal demand and playback screening for three workloads at eight sampled concurrency tiers. The separate earlier benchmark retains its two-run throughput ranges and strict pass counts. No traffic is generated. |
 | ContextHelpResolver | [Pure URL resolver](../ContextHelpResolver/src/index.js), [manifest](../ContextHelpResolver/examples/demo/topics.json), [sample help](../ContextHelpResolver/examples/demo/help/network.html) | The copied pure resolver maps fields to topics with a demo-only origin; the inline display omits independent help window handling. |
-| GlidePhaseLogger | [Configuration and profile defaults](../GlidePhaseLogger/README.md) | Illustrative events filtered using documented defaults; no Python or actual file output. |
+| GlidePhaseLogger | [Captured synthetic log record](logger-sample.log), [configuration and profile defaults](../GlidePhaseLogger/README.md) | Annotated actual file record; nested inclusive severity sets and illustrative profile filtering. The browser does not run Python or write logs. |
 
-The root README's SmartCrossLinker thumbnail is a separate corpus-derived terminology association visual (49 sections from the main chapters of Sebastian Raschka's *Build a Large Language Model (From Scratch)*; 16-dimensional LSI, cosine similarity of weighted term vectors). The graph layout is illustrative, and similarity is evidence of contextual affinity, not verified synonymy. The high-contrast compact thumbnail shows eight selected terms; clicking it opens the full 16-term map. Both graphics use the measured term scores and illustrative layouts. Only these PNGs are included; the licensed guide, extracted text, and private corpus explorer are not in this repository. The other project thumbnails show synthetic observations, measured startup latency and playback results, or documented profile defaults. The Vividon writing thumbnail is the first page rendered from the [archival user guide](../WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf); the other writing previews reuse existing source images. No original documentation images were modified.
+The root README's SmartCrossLinker thumbnail is a separate corpus-derived terminology association visual (49 sections from the main chapters of Sebastian Raschka's *Build a Large Language Model (From Scratch)*; 16-dimensional LSI, cosine similarity of weighted term vectors). The graph layout is illustrative, and similarity is evidence of contextual affinity, not verified synonymy. The high-contrast compact thumbnail shows eight selected terms; clicking it opens the full 16-term map. Both graphics use the measured term scores and illustrative layouts. Only these PNGs are included; the licensed guide, extracted text, and private corpus explorer are not in this repository. The other project thumbnails show synthetic observations, measured startup latency and playback results, or the captured synthetic log record and documented profile defaults. The Vividon writing thumbnail is the first page rendered from the [archival user guide](../WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf); the other writing previews reuse existing source images. No original documentation images were modified.
 
 The demo embeds a snapshot of the checked-in datasets in its `project-data` JSON script and embeds the pure resolver functions (through `createHelpResolver`, before `defaultSelector`). When the upstream projects change, review these snapshots and the associated chart assets before updating; the displayed evidence is not dynamically fetched or refreshed.
 
@@ -51,12 +51,20 @@ From the repository root:
 node Portfolio/tests/verify.cjs
 ```
 
-This dependency-free Node test exercises the actual inline JavaScript with a small DOM stub; it checks all five demos, including all ten benchmark combinations. It is not a substitute for a real-browser layout or accessibility test.
+This dependency-free Node test exercises the actual inline JavaScript with a small DOM stub; it checks all five demos, including the ten earlier benchmark combinations, 24 workload-profile combinations, and four logger profiles. It is not a substitute for a real-browser layout or accessibility test.
 
 The example-corpus SmartCrossLinker graphic and the other engineering project thumbnails can be regenerated from the embedded snapshot with Python, NumPy and Matplotlib. The separate corpus-derived README graphics are approved static images and is intentionally not regenerated from the licensed guide in this repo:
 
 ```sh
 python Portfolio/tools/render_project_cards.py
+```
+
+The logger anatomy graphic is a captured, synthetic record from GlidePhaseLogger 0.3.1, not a production log. It was generated by creating a logger named `Index` with the trusted event `IDX-500: Index failed.` in the PRODUCTION profile, explicitly selecting FILE output, and calling `critical("IDX-500")` once. The record contains a UTC timestamp, severity, application name, event ID, message, and sequence. The nested sets show inclusive **severity** thresholds (not emitted event volumes or detail levels): DEVELOPMENT includes DEBUG and higher, STANDARD includes INFO and higher, PRODUCTION and FATAL_ONLY include CRITICAL only. FATAL_ONLY uses stderr rather than disk; severity and detail are independent and normal profile defaults can be overridden.
+
+Regenerate the logger thumbnail using the checked-in sample and Inkscape:
+
+```sh
+python Portfolio/tools/render_logger_card.py
 ```
 
 The Vividon cover can be reproduced with Poppler's `pdftoppm`:
