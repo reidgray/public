@@ -150,6 +150,10 @@ remaining = agg.flush()  # call once when the input stream ends
 
 Flush finalizes an open event at the last flagged timestamp and closes the aggregator. A new instance is needed for a new stream.
 
+### Optional transport abstraction
+
+The optional `burst_detector.streaming` module supplies input/output adapter protocols, per-signal pipelines and a synchronous batch runner for future Kafka and Redpanda integration. Existing direct execution is unchanged. See [Streaming integration](docs/STREAMING.md) for an executable example, delivery boundaries and broker adapter requirements. Live broker adapters and durable state recovery are not included in this change.
+
 ### Calibration
 
 Use separate chronologically ordered history, calibration and holdout sets, preserving the original sample index (do not reset indexes per split).
