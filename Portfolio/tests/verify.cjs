@@ -53,10 +53,19 @@ const measured=JSON.parse(fs.readFileSync('Portfolio/stream-profile-results.json
 assert.equal(data.workloads.rows.length,24);
 for(const r of measured.results){
  const row=data.workloads.rows.find(x=>x[0]===r.profile&&x[1]===r.clients);
- assert.deepEqual(row,[r.profile,r.clients,r.nominal_mbps,r.max_startup_ms,r.startup_playback_target_met,r.all_started]);
+ assert.deepEqual(row,[r.profile,r.clients,r.nominal_mbps,r.max_startup_ms,r.startup_playback_target_met,r.all_started,r.groups.reduce((sum,g)=>sum+g.mean_payload_mbps,0)]);
  change('workload-clients',String(r.clients));change('workload-profile',r.profile);
- chk('workload-demand',String(r.nominal_mbps));chk('workload-startup',r.max_startup_ms.toFixed(1));chk('workload-status',r.startup_playback_target_met?'Met':'Not met');
- assert.equal(elements['workload-chart'].children.filter(e=>e.tag==='polyline').length,3);
+ chk('workload-throughput',row[6].toFixed(1));chk('workload-demand',String(r.nominal_mbps));chk('workload-startup',r.max_startup_ms.toFixed(1));chk('workload-status',r.startup_playback_target_met?'Met':'Not met');
+ const segments=elements['workload-chart'].children.filter(e=>e.tag==='polyline');
+ assert.equal(segments.length,21);
+ for(const profile of ['light','mixed','heavy'])assert.equal(segments.filter(e=>e.attributes['data-profile']===profile).length,7);
+ assert(elements['workload-chart'].attributes['aria-label'].includes(row[6].toFixed(1)+' Mbps'));
+ assert(elements['workload-chart'].children.some(e=>e.textContent==='Total client payload throughput (Mbps)'));
+ const selected=elements['workload-chart'].children.find(e=>e.tag==='circle'&&e.attributes.r==='9');
+ const maxThroughput=Math.max(data.workloads.cap,...data.workloads.rows.map(r=>r[6]))*1.1;
+ const yMin=Math.log2(data.workloads.tiers[0]/1.2),yMax=Math.log2(data.workloads.tiers.at(-1)*1.23);
+ assert(Math.abs(Number(selected.attributes.cx)-(65+row[6]/maxThroughput*(724-65)))<1e-8);
+ assert(Math.abs(Number(selected.attributes.cy)-(253-(Math.log2(r.clients)-yMin)/(yMax-yMin)*(253-51)))<1e-8);
 }
 for(const [i,title,hash] of [[0,'Host name','#hostname'],[1,'IP addresses','#address'],[2,'IP addresses','#address'],[3,'DNS server','#dns']]){
  fields[i].events.click();chk('help-title',title);assert(elements['help-route'].textContent.endsWith(hash));assert.equal(fields[i].attributes['aria-pressed'],'true');

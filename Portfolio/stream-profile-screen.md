@@ -1,18 +1,18 @@
-# StreamTester: latency by workload profile
+# StreamTester: throughput and concurrency by workload profile
 
-[![Measured startup latency and playback targets across three workload profiles](assets/stream-workload-profiles.png)](assets/stream-workload-profiles.png?raw=true)
+[![Measured aggregate payload throughput and concurrency across three workload profiles, marked by startup and playback targets](assets/stream-workload-profiles.png)](assets/stream-workload-profiles.png?raw=true)
 
-The 24-run exploratory screen compares deterministic low-bit-rate streams, an equal-client mix, and high-bit-rate streams under the same synthetic 80 Mbps shared bandwidth budget. The chart plots the **maximum observed playback-start latency** across groups, against a 500 ms target (logarithmic axes). A circle indicates that the startup and playback screen was met; a cross indicates that it was not, even if observed startup latency is below 500 ms.
+The 24-run exploratory screen compares deterministic low-bit-rate streams, an equal-client mix, and high-bit-rate streams under the same synthetic 80 Mbps shared bandwidth budget. The horizontal axis is **total measured client payload throughput** in Mbps (the sum of group mean payload rates, with a common elapsed-time denominator). The vertical axis is concurrent virtual clients on a base-2 logarithmic scale; all 24 requested concurrency tiers were reached. The dashed vertical reference marks the 80 Mbps fixture budget. A circle indicates that the 500 ms maximum startup and playback screen was met; a cross indicates that it was not, even when observed startup latency is below 500 ms. Dotted segments connect samples where either endpoint missed the target. Saturated samples overlap near the budget because their measured throughputs are similar; no jitter or offset is applied.
 
 ## Highest sampled tier meeting the startup and playback screen
 
-| Profile | Per-client bitrate | Concurrent virtual clients | Nominal demand | Max startup |
-|---|---:|---:|---:|---:|
-| Light | 0.5 Mbps | 128 | 64 Mbps | 388.7 ms |
-| Mixed | 50% 0.5 / 50% 8 Mbps | 16 | 68 Mbps | 192.4 ms |
-| Heavy | 8 Mbps | 8 | 64 Mbps | 155.6 ms |
+| Profile | Per-client bitrate | Concurrent virtual clients | Measured total payload | Nominal demand | Max startup |
+|---|---:|---:|---:|---:|---:|
+| Light | 0.5 Mbps | 128 | 72.0 Mbps | 64 Mbps | 388.7 ms |
+| Mixed | 50% 0.5 / 50% 8 Mbps | 16 | 71.5 Mbps | 68 Mbps | 192.4 ms |
+| Heavy | 8 Mbps | 8 | 67.2 Mbps | 64 Mbps | 155.6 ms |
 
-These are **observations at sampled tiers**, not hard capacity boundaries or guaranteed latency. The light profile reached 128 virtual clients under this limited playback screen, but its generator lag exceeded the strict 50 ms limit. At 32 mixed clients and 16 heavy clients, startup was below 500 ms but ongoing playback missed its range-deadline and rebuffering targets. Some runs were non-monotonic. At 256 clients in the mixed and heavy profiles, not all sessions started playback; the plotted maxima only represent observed startups.
+These are **observations at sampled tiers**, not hard capacity boundaries or guaranteed latency. The light profile reached 128 virtual clients under this limited playback screen, but its generator lag exceeded the strict 50 ms limit. At 32 mixed clients and 16 heavy clients, startup was below 500 ms but ongoing playback missed its range-deadline and rebuffering targets. Some runs were non-monotonic. At 256 clients in the mixed and heavy profiles, not all sessions started playback; the reported maximum startup latencies only represent observed startups.
 
 ## Setup and criteria
 
@@ -37,4 +37,4 @@ PYTHONPATH=GlidePhaseStreamTester/src python Portfolio/tools/stream_profile_scre
 python Portfolio/tools/render_stream_profiles.py --results /tmp/stream-profile-screen/results.json --output /tmp/stream-workload-profiles.png
 ```
 
-The chart renderer requires matplotlib and NumPy.
+The chart renderer requires matplotlib.
