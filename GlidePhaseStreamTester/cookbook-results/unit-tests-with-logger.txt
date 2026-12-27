@@ -1,0 +1,132 @@
+test_cli_budget_limited_exit (test_phase1.HttpSecurityTests.test_cli_budget_limited_exit) ... ok
+test_duplicate_range_header_is_rejected (test_phase1.HttpSecurityTests.test_duplicate_range_header_is_rejected) ... ok
+test_failure_threshold_and_backoff (test_phase1.HttpSecurityTests.test_failure_threshold_and_backoff) ... ok
+test_malformed_large_integer_is_isolated (test_phase1.HttpSecurityTests.test_malformed_large_integer_is_isolated) ... ok
+test_overlong_chunked_range_fails_at_exact_session_limit (test_phase1.HttpSecurityTests.test_overlong_chunked_range_fails_at_exact_session_limit) ... ok
+test_request_limit_is_shared_across_groups (test_phase1.HttpSecurityTests.test_request_limit_is_shared_across_groups) ... ok
+test_shared_read_limit_under_concurrency (test_phase1.HttpSecurityTests.test_shared_read_limit_under_concurrency) ... ok
+test_shared_request_limit (test_phase1.HttpSecurityTests.test_shared_request_limit) ... ok
+test_valid_chunked_range_completes (test_phase1.HttpSecurityTests.test_valid_chunked_range_completes) ... ok
+test_admission_rate_and_request_cap (test_phase1.PolicyAndBudgetTests.test_admission_rate_and_request_cap) ... ok
+test_byte_reservation_releases_on_short_read (test_phase1.PolicyAndBudgetTests.test_byte_reservation_releases_on_short_read) ... ok
+test_dataclass_input_is_revalidated (test_phase1.PolicyAndBudgetTests.test_dataclass_input_is_revalidated) ... ok
+test_dns_resolution_must_stay_loopback (test_phase1.PolicyAndBudgetTests.test_dns_resolution_must_stay_loopback) ... ok
+test_execution_boundary_rejects_remote (test_phase1.PolicyAndBudgetTests.test_execution_boundary_rejects_remote) ... ok
+test_ambiguous_origins_rejected (test_phase1.StrictConfigTests.test_ambiguous_origins_rejected) ... ok
+test_budget_validation (test_phase1.StrictConfigTests.test_budget_validation) ... ok
+test_duplicate_and_unsafe_yaml (test_phase1.StrictConfigTests.test_duplicate_and_unsafe_yaml) ... ok
+test_group_ceiling (test_phase1.StrictConfigTests.test_group_ceiling) ... ok
+test_admission_delay_consumes_playback_deadline (test_phase2.MeasurementTests.test_admission_delay_consumes_playback_deadline) ... ok
+test_all_cancelled_cli_exits_incomplete (test_phase2.MeasurementTests.test_all_cancelled_cli_exits_incomplete) ... ok
+test_blocking_telemetry_is_isolated_from_workload_deadline (test_phase2.MeasurementTests.test_blocking_telemetry_is_isolated_from_workload_deadline) ... ok
+test_broken_sink_is_not_retried (test_phase2.MeasurementTests.test_broken_sink_is_not_retried) ... ok
+test_cancelled_hash_is_unverified_not_pass (test_phase2.MeasurementTests.test_cancelled_hash_is_unverified_not_pass) ... ok
+test_cancelled_range_after_deadline_is_miss (test_phase2.MeasurementTests.test_cancelled_range_after_deadline_is_miss) ... ok
+test_cancelled_range_before_deadline_is_visible_censored (test_phase2.MeasurementTests.test_cancelled_range_before_deadline_is_visible_censored) ... ok
+test_cli_sigint_reports_partial_final (test_phase2.MeasurementTests.test_cli_sigint_reports_partial_final) ... ok
+test_completed_late_range_fails_configured_sla (test_phase2.MeasurementTests.test_completed_late_range_fails_configured_sla) ... ok
+test_continuous_duration_cancellation_can_be_explicitly_accepted (test_phase2.MeasurementTests.test_continuous_duration_cancellation_can_be_explicitly_accepted) ... ok
+test_duration_during_drain_keeps_transfer_success_distinct (test_phase2.MeasurementTests.test_duration_during_drain_keeps_transfer_success_distinct) ... ok
+test_failed_post_startup_range_counts_as_miss (test_phase2.MeasurementTests.test_failed_post_startup_range_counts_as_miss) ... ok
+test_group_failures_are_not_masked_by_other_groups (test_phase2.MeasurementTests.test_group_failures_are_not_masked_by_other_groups) ... ok
+test_hash_verification_across_ranges (test_phase2.MeasurementTests.test_hash_verification_across_ranges) ... ok
+test_missing_samples_cannot_pass_configured_range_sla (test_phase2.MeasurementTests.test_missing_samples_cannot_pass_configured_range_sla) ... ok
+test_per_group_startup_threshold_checks_exact_maximum (test_phase2.MeasurementTests.test_per_group_startup_threshold_checks_exact_maximum) ... ok
+test_real_time_end_of_media (test_phase2.MeasurementTests.test_real_time_end_of_media) ... ok
+test_same_size_changed_range_fails_digest (test_phase2.MeasurementTests.test_same_size_changed_range_fails_digest) ... ok
+test_short_media_eof_starts_and_projects (test_phase2.MeasurementTests.test_short_media_eof_starts_and_projects) ... ok
+test_task_interruption_emits_partial_final_and_reraises (test_phase2.MeasurementTests.test_task_interruption_emits_partial_final_and_reraises) ... ok
+test_unexpected_fault_emits_final_error_summary (test_phase2.MeasurementTests.test_unexpected_fault_emits_final_error_summary) ... ok
+test_deadline_outcomes_cover_all_eligible_requests (test_phase2.PlaybackAndDeadlineTests.test_deadline_outcomes_cover_all_eligible_requests) ... ok
+test_eof_drain_does_not_stall_after_end (test_phase2.PlaybackAndDeadlineTests.test_eof_drain_does_not_stall_after_end) ... ok
+test_no_projection_for_unvalidated_transfer (test_phase2.PlaybackAndDeadlineTests.test_no_projection_for_unvalidated_transfer) ... ok
+test_projection_excludes_tail_from_observed_play_time (test_phase2.PlaybackAndDeadlineTests.test_projection_excludes_tail_from_observed_play_time) ... ok
+test_reject_invalid_acceptance_and_digest (test_phase2.PlaybackAndDeadlineTests.test_reject_invalid_acceptance_and_digest) ... ok
+test_short_valid_eof_fallback (test_phase2.PlaybackAndDeadlineTests.test_short_valid_eof_fallback) ... ok
+test_detached_snapshot_and_interval_latency (test_phase3.AdapterTests.test_detached_snapshot_and_interval_latency) ... ok
+test_health_observation_of_due_tick_at_stop (test_phase3.AdapterTests.test_health_observation_of_due_tick_at_stop) ... ok
+test_progressive_plan_and_identity_validation (test_phase3.AdapterTests.test_progressive_plan_and_identity_validation) ... ok
+test_range_plan_cursor_and_short_tail (test_phase3.AdapterTests.test_range_plan_cursor_and_short_tail) ... ok
+test_range_rejects_changed_object_and_duplicate_headers (test_phase3.AdapterTests.test_range_rejects_changed_object_and_duplicate_headers) ... ok
+test_final_callback_failure_is_not_retried (test_phase3.ReportingTests.test_final_callback_failure_is_not_retried) ... ok
+test_generator_loop_stall_is_visible_and_fails_criterion (test_phase3.ReportingTests.test_generator_loop_stall_is_visible_and_fails_criterion) ... ok
+test_hung_periodic_callback_has_bounded_flush (test_phase3.ReportingTests.test_hung_periodic_callback_has_bounded_flush) ... ok
+test_invalid_phase3_config (test_phase3.ReportingTests.test_invalid_phase3_config) ... ok
+test_missing_lag_evidence_is_incomplete (test_phase3.ReportingTests.test_missing_lag_evidence_is_incomplete) ... ok
+test_slow_sink_queue_is_bounded_final_reconciles (test_phase3.ReportingTests.test_slow_sink_queue_is_bounded_final_reconciles) ... ok
+test_off_rejects_log_options_instead_of_silently_ignoring (test_phase4.LoggingOptionsTests.test_off_rejects_log_options_instead_of_silently_ignoring) ... ok
+test_reject_stdout_and_invalid_limits_or_profiles (test_phase4.LoggingOptionsTests.test_reject_stdout_and_invalid_limits_or_profiles) ... ok
+test_disabled_does_not_import_optional_logger (test_phase4.OptionalDependencyTests.test_disabled_does_not_import_optional_logger) ... ok
+test_missing_logger_fails_before_network_or_report (test_phase4.OptionalDependencyTests.test_missing_logger_fails_before_network_or_report) ... ok
+test_cancel_preserves_partial_report_and_warning (test_phase4.RealLoggerTests.test_cancel_preserves_partial_report_and_warning) ... ok
+test_cli_development_file_rotation_and_json_stdout (test_phase4.RealLoggerTests.test_cli_development_file_rotation_and_json_stdout) ... ok
+test_fatal_only_reports_internal_fault_without_secrets_or_disk (test_phase4.RealLoggerTests.test_fatal_only_reports_internal_fault_without_secrets_or_disk) ... ok
+test_fatal_only_silent_on_success_and_no_disk (test_phase4.RealLoggerTests.test_fatal_only_silent_on_success_and_no_disk) ... ok
+test_fatal_terminal_has_priority_over_queued_periodic (test_phase4.RealLoggerTests.test_fatal_terminal_has_priority_over_queued_periodic) ... ok
+test_hung_diagnostics_timeout_does_not_erase_final_report (test_phase4.RealLoggerTests.test_hung_diagnostics_timeout_does_not_erase_final_report) ... ok
+test_initialize_timeout_refuses_workload (test_phase4.RealLoggerTests.test_initialize_timeout_refuses_workload) ... ok
+test_report_failure_original_exception_and_fatal_record (test_phase4.RealLoggerTests.test_report_failure_original_exception_and_fatal_record) ... ok
+test_slow_diagnostics_drops_only_diagnostic_periodic_records (test_phase4.RealLoggerTests.test_slow_diagnostics_drops_only_diagnostic_periodic_records) ... ok
+test_standard_logs_fixed_catalog_and_final_delivery (test_phase4.RealLoggerTests.test_standard_logs_fixed_catalog_and_final_delivery) ... ok
+test_terminal_delivery_failure_keeps_primary_report (test_phase4.RealLoggerTests.test_terminal_delivery_failure_keeps_primary_report) ... ok
+test_unsafe_logging_directory_refused_before_workload (test_phase4.RealLoggerTests.test_unsafe_logging_directory_refused_before_workload) ... CRITICAL GP-5002: Diagnostic output unavailable.
+ok
+test_worker_exception_does_not_invalidate_measurements (test_phase4.RealLoggerTests.test_worker_exception_does_not_invalidate_measurements) ... ok
+test_workload_error_takes_precedence_over_logger_failure (test_phase4.RealLoggerTests.test_workload_error_takes_precedence_over_logger_failure) ... ok
+test_plan_is_bounded_valid_and_loopback_only (test_phase5.BenchmarkPlanTests.test_plan_is_bounded_valid_and_loopback_only) ... ok
+test_plan_rejects_out_of_bounds_values (test_phase5.BenchmarkPlanTests.test_plan_rejects_out_of_bounds_values) ... ok
+test_cpu_headroom_is_separate_from_workload_acceptance (test_phase5.BenchmarkSummaryTests.test_cpu_headroom_is_separate_from_workload_acceptance) ... ok
+test_missing_final_and_unreconciled_bytes_fail (test_phase5.BenchmarkSummaryTests.test_missing_final_and_unreconciled_bytes_fail) ... ok
+test_observer_missing_samples_not_treated_as_zero (test_phase5.BenchmarkSummaryTests.test_observer_missing_samples_not_treated_as_zero) ... ok
+test_steady_payload_and_reconciliation (test_phase5.BenchmarkSummaryTests.test_steady_payload_and_reconciliation) ... ok
+test_comparison_pass_and_regression (test_phase6.CookbookTests.test_comparison_pass_and_regression) ... ok
+test_comparison_rejects_incompatible_evidence (test_phase6.CookbookTests.test_comparison_rejects_incompatible_evidence) ... ok
+test_complete_yaml_files (test_phase6.CookbookTests.test_complete_yaml_files) ... ok
+test_final_contract (test_phase6.CookbookTests.test_final_contract) ... ok
+test_recipe_index_complete (test_phase6.CookbookTests.test_recipe_index_complete) ... ok
+test_duration_cancels (test_streamtester.IntegrationTests.test_duration_cancels) ... ok
+test_etag_change (test_streamtester.IntegrationTests.test_etag_change) ... ok
+test_invalid_content_range (test_streamtester.IntegrationTests.test_invalid_content_range) ... ok
+test_progressive (test_streamtester.IntegrationTests.test_progressive) ... ok
+test_range (test_streamtester.IntegrationTests.test_range) ... ok
+test_range_ignored (test_streamtester.IntegrationTests.test_range_ignored) ... ok
+test_redirect_is_not_followed (test_streamtester.IntegrationTests.test_redirect_is_not_followed) ... ok
+test_session_byte_limit (test_streamtester.IntegrationTests.test_session_byte_limit) ... ok
+test_timeout (test_streamtester.IntegrationTests.test_timeout) ... ok
+test_bounded_latency (test_streamtester.UnitTests.test_bounded_latency) ... ok
+test_config_valid (test_streamtester.UnitTests.test_config_valid) ... ok
+test_loopback_guards (test_streamtester.UnitTests.test_loopback_guards) ... ok
+test_playback_timing (test_streamtester.UnitTests.test_playback_timing) ... ok
+test_reject_config (test_streamtester.UnitTests.test_reject_config) ... ok
+test_tls_verification (test_tls.TLSTest.test_tls_verification) ... Error on transport creation for incoming connection
+handle_traceback: Handle created at (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 1991, in _run_once
+    handle._run()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py", line 970, in _read_ready
+    self._read_ready_cb()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py", line 998, in _read_ready__get_buffer
+    self._read_ready__on_eof()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py", line 1039, in _read_ready__on_eof
+    keep_open = self._protocol.eof_received()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/sslproto.py", line 467, in eof_received
+    self._on_handshake_complete(ConnectionResetError)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/sslproto.py", line 592, in _on_handshake_complete
+    self._wakeup_waiter(exc)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/sslproto.py", line 369, in _wakeup_waiter
+    self._waiter.set_exception(exc)
+protocol: <RequestHandler disconnected>
+transport: <asyncio.sslproto._SSLProtocolTransport object at 0x7f94be6dab70>
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py", line 235, in _accept_connection2
+    await waiter
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/sslproto.py", line 581, in _on_handshake_complete
+    raise handshake_exc
+ConnectionResetError
+ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 8.721s
+
+OK

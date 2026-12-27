@@ -1,0 +1,25 @@
+test:
+  duration: 5
+  statistics_interval: 0.25
+  request_timeout: 0.15
+  seed: 42
+  max_clients: 64
+  max_requests: 500
+  max_payload_bytes: 134217728
+  max_inflight_read_bytes: 1048576
+  request_rate_per_second: 100
+  request_burst: 16
+  max_failures: 10
+server:
+  url: http://127.0.0.1:33511
+groups:
+- id: media
+  clients: 1
+  paths:
+  - /slow.bin
+  media_bitrate_bps: 4000000
+  startup_buffer_seconds: 0.1
+  max_buffer_seconds: 2
+  max_session_bytes: 524288
+  iterations: 1
+  session_delay: 0.05

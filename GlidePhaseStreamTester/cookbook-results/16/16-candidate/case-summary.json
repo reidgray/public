@@ -1,0 +1,69 @@
+{
+  "exit_code": 0,
+  "run_state": "completed",
+  "verdict": "pass",
+  "elapsed_seconds": 2.0649695140000404,
+  "groups": {
+    "media": {
+      "sessions_completed": 3,
+      "sessions_failed": 0,
+      "requests_completed": 3,
+      "requests_failed": 0,
+      "bytes_received": 1572864,
+      "peak_active_clients": 1,
+      "stalled_seconds": 0.0,
+      "rebuffering_ratio": 0.0,
+      "errors": {},
+      "http_statuses": {
+        "200": 3
+      },
+      "latency": {
+        "first_body": {
+          "count": 3,
+          "sample_size": 3,
+          "approximate_percentiles": false,
+          "mean_ms": 653.045,
+          "max_ms": 653.6565789997439,
+          "p50_ms": 652.935,
+          "p95_ms": 653.657,
+          "p99_ms": 653.657
+        },
+        "request": {
+          "count": 3,
+          "sample_size": 3,
+          "approximate_percentiles": false,
+          "mean_ms": 653.566,
+          "max_ms": 654.3345649997718,
+          "p50_ms": 653.36,
+          "p95_ms": 654.335,
+          "p99_ms": 654.335
+        },
+        "startup": {
+          "count": 3,
+          "sample_size": 3,
+          "approximate_percentiles": false,
+          "mean_ms": 653.093,
+          "max_ms": 653.6899149996316,
+          "p50_ms": 653.0,
+          "p95_ms": 653.69,
+          "p99_ms": 653.69
+        }
+      }
+    }
+  },
+  "budget": {
+    "requests_admitted": 3,
+    "application_bytes_read": 1572864,
+    "failed_requests": 0,
+    "peak_inflight_read_bytes": 65536,
+    "stop_reasons": [],
+    "limits": {
+      "max_requests": 500,
+      "max_payload_bytes": 134217728,
+      "max_failures": 10,
+      "max_inflight_read_bytes": 1048576,
+      "request_rate_per_second": 100,
+      "request_burst": 16
+    }
+  }
+}

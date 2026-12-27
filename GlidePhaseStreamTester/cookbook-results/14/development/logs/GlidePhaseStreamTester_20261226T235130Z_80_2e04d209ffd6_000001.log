@@ -1,0 +1,16 @@
+2026-12-26T23:51:30Z INFO [GlidePhaseStreamTester] ST-100: Authorized workload starting. | clients=1 groups=1 | seq=1
+2026-12-26T23:51:30Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=1 payload_bytes=524288 requests_completed=1 requests_failed=0 deadline_misses=0 report_drops=0 | seq=2
+2026-12-26T23:51:31Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=2 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=3
+2026-12-26T23:51:31Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=3 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=4
+2026-12-26T23:51:31Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=4 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=5
+2026-12-26T23:51:31Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=5 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=6
+2026-12-26T23:51:31Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=6 payload_bytes=524288 requests_completed=1 requests_failed=0 deadline_misses=0 report_drops=0 | seq=7
+2026-12-26T23:51:32Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=7 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=8
+2026-12-26T23:51:32Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=8 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=9
+2026-12-26T23:51:32Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=9 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=10
+2026-12-26T23:51:32Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=10 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=11
+2026-12-26T23:51:32Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=11 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=12
+2026-12-26T23:51:33Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=12 payload_bytes=524288 requests_completed=1 requests_failed=0 deadline_misses=0 report_drops=0 | seq=13
+2026-12-26T23:51:33Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=13 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=14
+2026-12-26T23:51:33Z DEBUG [GlidePhaseStreamTester] ST-110: Workload interval observed. | sequence=14 payload_bytes=0 requests_completed=0 requests_failed=0 deadline_misses=0 report_drops=0 | seq=15
+2026-12-26T23:51:33Z INFO [GlidePhaseStreamTester] ST-190: Workload passed acceptance criteria. | payload_bytes=1572864 requests_completed=3 requests_failed=0 sessions_completed=3 deadline_misses=0 report_drops=0 diagnostic_drops=0 | seq=16

@@ -1,0 +1,102 @@
+[
+  {
+    "recipe": 1,
+    "name": "First HTTP test",
+    "verified": true,
+    "wall_seconds": 0.797
+  },
+  {
+    "recipe": 2,
+    "name": "HTTPS verification",
+    "verified": true,
+    "wall_seconds": 1.503
+  },
+  {
+    "recipe": 3,
+    "name": "Progressive streaming",
+    "verified": true,
+    "wall_seconds": 1.721
+  },
+  {
+    "recipe": 4,
+    "name": "Byte ranges",
+    "verified": true,
+    "wall_seconds": 0.772
+  },
+  {
+    "recipe": 5,
+    "name": "Mixed workloads",
+    "verified": true,
+    "wall_seconds": 0.631
+  },
+  {
+    "recipe": 6,
+    "name": "Gradual ramp",
+    "verified": true,
+    "wall_seconds": 4.615
+  },
+  {
+    "recipe": 7,
+    "name": "Peak concurrency",
+    "verified": true,
+    "wall_seconds": 1.961
+  },
+  {
+    "recipe": 8,
+    "name": "Sustained workload",
+    "verified": true,
+    "wall_seconds": 12.7
+  },
+  {
+    "recipe": 9,
+    "name": "Playback starvation",
+    "verified": true,
+    "wall_seconds": 2.39
+  },
+  {
+    "recipe": 10,
+    "name": "Acceptance testing",
+    "verified": true,
+    "wall_seconds": 2.047
+  },
+  {
+    "recipe": 11,
+    "name": "Generator calibration",
+    "screen_pass": true,
+    "screen_reasons": [],
+    "steady_payload_mbps": 31.312780021098188,
+    "verified": true,
+    "wall_seconds": 9.219
+  },
+  {
+    "recipe": 12,
+    "name": "Failure and recovery",
+    "verified": true,
+    "wall_seconds": 5.575
+  },
+  {
+    "recipe": 13,
+    "name": "Resource protection",
+    "verified": true,
+    "wall_seconds": 3.634
+  },
+  {
+    "recipe": 14,
+    "name": "Production diagnostics",
+    "verified": true,
+    "wall_seconds": 11.029
+  },
+  {
+    "recipe": 15,
+    "name": "Fatal-only diagnostics",
+    "verified": true,
+    "wall_seconds": 1.458
+  },
+  {
+    "recipe": 16,
+    "name": "Regression comparison",
+    "startup_increase_ms": 649.7583259997555,
+    "verified": true,
+    "wall_seconds": 3.583
+  }
+]

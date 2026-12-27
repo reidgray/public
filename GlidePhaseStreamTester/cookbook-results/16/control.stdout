@@ -1,0 +1,12 @@
+{
+  "verdict": "pass",
+  "max_startup_increase_ms": 200.0,
+  "groups": {
+    "media": {
+      "baseline_max_ms": 3.931588999876112,
+      "candidate_max_ms": 3.931588999876112,
+      "increase_ms": 0.0,
+      "regression": false
+    }
+  }
+}

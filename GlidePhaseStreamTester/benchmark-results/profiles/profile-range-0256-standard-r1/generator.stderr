@@ -1,0 +1,2 @@
+2026-12-26T23:26:11Z INFO [GlidePhaseStreamTester] ST-100: Authorized workload starting. | clients=256 groups=1 | seq=1
+2026-12-26T23:26:21Z INFO [GlidePhaseStreamTester] ST-190: Workload passed acceptance criteria. | payload_bytes=607453184 requests_completed=9269 requests_failed=0 sessions_completed=1065 deadline_misses=0 report_drops=0 diagnostic_drops=0 | seq=2

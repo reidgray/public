@@ -1,0 +1,53 @@
+name: Verify GlidePhaseStreamTester
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c constraints-tested.txt .
+      - run: python -m pip install -r benchmarks/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip check
+  logger-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: reidgray/public
+          ref: 707df6f520940ab19fd8e8e983061aa2ac3b8766
+          path: .ci-logger-source
+          sparse-checkout: GlidePhaseLogger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c constraints-tested.txt . ./.ci-logger-source/GlidePhaseLogger
+      - run: python -c "import glidephase_logger; assert glidephase_logger.__version__ == '0.3.1'"
+      - run: python -m pip install -r benchmarks/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python examples/scenarios/run_cookbook.py --output cookbook-ci-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cookbook-evidence
+          path: cookbook-ci-evidence
+      - run: python -m pip check
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit
+      - run: python -m pip_audit -r constraints-tested.txt
+      - run: python -m pip_audit -r benchmarks/requirements.txt

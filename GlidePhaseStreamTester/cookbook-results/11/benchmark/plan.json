@@ -1,0 +1,10 @@
+[
+  {
+    "suite": "smoke",
+    "mode": "range",
+    "clients": 16,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 8
+  }
+]

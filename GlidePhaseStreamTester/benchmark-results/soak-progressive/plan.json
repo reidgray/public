@@ -1,0 +1,10 @@
+[
+  {
+    "suite": "soak",
+    "mode": "progressive",
+    "clients": 256,
+    "profile": "STANDARD",
+    "repeat": 1,
+    "duration": 60
+  }
+]

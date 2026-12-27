@@ -1,0 +1,2 @@
+# Optional measurement observer, not a StreamTester runtime dependency.
+psutil==7.2.2

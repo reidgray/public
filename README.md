@@ -36,6 +36,7 @@ These samples are archival. They describe the products as they were at the time,
 | --- | --- | --- |
 | [BurstDetector](./BurstDetector/) | Detects bursts in time-series data and groups them into events. | Python, NumPy, pandas |
 | [GlidePhaseLogger](./GlidePhaseLogger/) | Provides secure, bounded logging for Python applications, including a mode that writes nothing to disk. | Python standard library |
+| [GlidePhaseStreamTester](./GlidePhaseStreamTester/) | Playback-aware HTTP/HTTPS load testing, repeatable performance benchmarks, and an [executable operational cookbook](./GlidePhaseStreamTester/docs/cookbook/). | Python, aiohttp, asyncio, YAML |
 
 SmartCrossLinker and BurstDetector use GlidePhaseLogger. Before you deploy either one, read the [operations guide](./GlidePhaseLogger/OPERATIONS.md).
 

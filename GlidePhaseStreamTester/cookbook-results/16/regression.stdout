@@ -1,0 +1,12 @@
+{
+  "verdict": "regression",
+  "max_startup_increase_ms": 200.0,
+  "groups": {
+    "media": {
+      "baseline_max_ms": 3.931588999876112,
+      "candidate_max_ms": 653.6899149996316,
+      "increase_ms": 649.7583259997555,
+      "regression": true
+    }
+  }
+}

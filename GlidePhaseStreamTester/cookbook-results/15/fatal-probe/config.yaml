@@ -1,0 +1,25 @@
+groups:
+- clients: 1
+  id: media
+  iterations: 1
+  max_buffer_seconds: 2
+  max_session_bytes: 524288
+  media_bitrate_bps: 4000000
+  paths:
+  - /media.bin
+  session_delay: 0.05
+  startup_buffer_seconds: 0.1
+server:
+  url: http://127.0.0.1:43697
+test:
+  duration: 5
+  max_clients: 64
+  max_failures: 10
+  max_inflight_read_bytes: 1048576
+  max_payload_bytes: 134217728
+  max_requests: 500
+  request_burst: 16
+  request_rate_per_second: 100
+  request_timeout: 2
+  seed: 42
+  statistics_interval: 0.25

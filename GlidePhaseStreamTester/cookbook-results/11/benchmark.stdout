@@ -1,0 +1,2 @@
+START smoke-range-0016-off-r1 duration=8s
+END smoke-range-0016-off-r1 screen=True Mbps=31.312780021098188 lag_max_ms=11.03046700654886 reason=

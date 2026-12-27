@@ -1,0 +1,162 @@
+[
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 16,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 16,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 16,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 16,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 64,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 64,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 64,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 64,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 256,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 256,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 256,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 256,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 512,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 512,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 512,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 512,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 1024,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 1024,
+    "profile": "OFF",
+    "repeat": 1,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "range",
+    "clients": 1024,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  },
+  {
+    "suite": "sweep",
+    "mode": "progressive",
+    "clients": 1024,
+    "profile": "OFF",
+    "repeat": 2,
+    "duration": 10
+  }
+]

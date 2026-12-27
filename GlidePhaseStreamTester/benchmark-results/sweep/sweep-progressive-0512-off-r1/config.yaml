@@ -1,0 +1,43 @@
+test:
+  duration: 10
+  ramp_up: 2
+  statistics_interval: 0.5
+  request_timeout: 3
+  seed: 42
+  max_clients: 512
+  max_requests: 94510
+  max_payload_bytes: 3096870912
+  max_inflight_read_bytes: 67108864
+  request_rate_per_second: 10000
+  request_burst: 2048
+  max_failures: 100
+  health_sample_interval: 0.02
+  report_queue_capacity: 4
+  report_flush_timeout: 5
+server:
+  url: http://127.0.0.1:37065
+groups:
+- id: media
+  clients: 512
+  paths:
+  - /media.bin
+  mode: progressive
+  media_bitrate_bps: 2000000
+  range_bytes: 65536
+  startup_buffer_seconds: 0.25
+  max_buffer_seconds: 0.75
+  max_session_bytes: 524288
+  iterations: 0
+  session_delay: 0.05
+  playback_completion: realtime
+acceptance:
+  allow_duration_cancellations: true
+  min_completed_sessions: 512
+  max_session_failure_ratio: 0
+  max_request_failure_ratio: 0
+  max_range_deadline_miss_ratio: 0.01
+  max_rebuffering_ratio: 0.01
+  max_startup_latency_ms: 500.0
+  max_event_loop_lag_ms: 50.0
+  max_run_overrun_seconds: 0.5
+  max_dropped_periodic_reports: 0

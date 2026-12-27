@@ -1,0 +1,23 @@
+{
+  "configured_duration_seconds": 30,
+  "elapsed_seconds": 30.000677602999986,
+  "screen_lag_limit_ms": 50.0,
+  "health": {
+    "process_cpu_seconds": 0.317574093,
+    "process_cpu_percent": 1.058556400633576,
+    "process_lifetime_peak_rss_bytes": 17432576,
+    "event_loop_lag": {
+      "count": 1492,
+      "sample_size": 1492,
+      "approximate_percentiles": false,
+      "mean_ms": 0.949,
+      "max_ms": 73.49376002662211,
+      "p50_ms": 0.754,
+      "p95_ms": 1.434,
+      "p99_ms": 3.94
+    },
+    "probe_interval_seconds": 0.02,
+    "probe_ticks_skipped": 8
+  },
+  "lag_screen_pass": false
+}

@@ -1,0 +1,33 @@
+START 01 First HTTP test
+END 01 VERIFIED
+START 02 HTTPS verification
+END 02 VERIFIED
+START 03 Progressive streaming
+END 03 VERIFIED
+START 04 Byte ranges
+END 04 VERIFIED
+START 05 Mixed workloads
+END 05 VERIFIED
+START 06 Gradual ramp
+END 06 VERIFIED
+START 07 Peak concurrency
+END 07 VERIFIED
+START 08 Sustained workload
+END 08 VERIFIED
+START 09 Playback starvation
+END 09 VERIFIED
+START 10 Acceptance testing
+END 10 VERIFIED
+START 11 Generator calibration
+END 11 VERIFIED
+START 12 Failure and recovery
+END 12 VERIFIED
+START 13 Resource protection
+END 13 VERIFIED
+START 14 Production diagnostics
+END 14 VERIFIED
+START 15 Fatal-only diagnostics
+END 15 VERIFIED
+START 16 Regression comparison
+END 16 VERIFIED
+Verified 16/16 recipes

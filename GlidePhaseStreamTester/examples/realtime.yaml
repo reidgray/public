@@ -1,0 +1,27 @@
+# A small authorized loopback workload with real-time virtual drain.
+test:
+  duration: 10
+  ramp_up: 0.5
+  statistics_interval: 1
+  request_timeout: 2
+  max_clients: 4
+server:
+  url: http://127.0.0.1:8765
+groups:
+  - id: finite_media
+    clients: 2
+    paths: [/media.bin]
+    media_bitrate_bps: 2000000
+    mode: range
+    range_bytes: 65536
+    startup_buffer_seconds: 0.25
+    max_buffer_seconds: 1.5
+    max_session_bytes: 1048576
+    iterations: 1
+    playback_completion: realtime
+acceptance:
+  max_range_deadline_miss_ratio: 0.1
+  max_rebuffering_ratio: 0.1
+  max_startup_latency_ms: 2000
+  max_run_overrun_seconds: 0.25
+  min_completed_sessions: 2

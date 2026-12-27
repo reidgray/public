@@ -1,0 +1,33 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpus": 9,
+  "affinity_cpus": 9,
+  "visible_memory_bytes": 10451398656,
+  "file_descriptor_limits": [
+    16384,
+    16384
+  ],
+  "python": "3.12.16",
+  "streamtester": "0.1.6",
+  "dependencies": {
+    "aiohttp": "3.14.5",
+    "PyYAML": "6.0.3",
+    "psutil": "7.2.2",
+    "glidephase-logger": "0.3.1"
+  },
+  "observer_sample_interval_seconds": 0.25,
+  "screen": {
+    "minimum_steady_payload_fraction": 0.8,
+    "maximum_generator_cpu_percent_one_core": 90.0,
+    "maximum_fixture_cpu_percent_one_core": 90.0,
+    "maximum_event_loop_lag_ms": 50.0,
+    "maximum_run_overrun_seconds": 0.5,
+    "maximum_range_deadline_miss_ratio": 0.01,
+    "maximum_rebuffering_ratio": 0.01,
+    "maximum_startup_latency_ms": 500.0,
+    "maximum_primary_report_drops": 0
+  },
+  "loopback_only": true
+}
