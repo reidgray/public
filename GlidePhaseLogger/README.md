@@ -2,6 +2,22 @@
 
 Version 0.3.1. A standalone, dependency-free Python 3.10+ package for application diagnostics, intended for reuse by SmartCrossLinker, BurstDetector and other projects. Uses native Python logging levels, records and handlers with an explicit secure formatter and isolated dispatch. Does not configure the root logger or use the global record factory.
 
+## Architecture and tradeoffs
+
+**Guiding principle:** keep the logging library small, deterministic, secure, independently reusable, dependency-free at runtime and inexpensive in production. The ranked drivers are security and confidentiality; production performance and resource predictability; extensibility; reliability; and deployability. Security is a non-negotiable boundary, not a performance optimization to be relaxed.
+
+| Architectural driver | Design decision | Accepted tradeoff or constraint |
+|---|---|---|
+| Confidentiality and controlled diagnostics | Use native Python logging levels and isolated record creation with trusted immutable event catalogs, bounded typed metrics and explicit safe formatting; omit arbitrary extras, raw exceptions and stack contents. | Consumers must register and review safe event definitions. Free-form logging and full tracebacks are deliberately unavailable, and protection does not sandbox other code in the interpreter. |
+| Production performance | Filter severity before event lookup, formatting, timestamp creation or I/O; keep severity, detail and destination independent. Production defaults to CRITICAL/MINIMAL. | Suppressed-event cost is minimized, not eliminated. Callers should guard expensive diagnostic preparation with `is_enabled`; less detail sacrifices routine forensic context. Deployment-specific benchmarks are still required. |
+| Delivery reliability versus latency | Keep delivery synchronous, check writes/flushes, synchronize critical records, and report primary, fallback, partial and recovery outcomes through `DeliveryResult` and health. | Synchronous sinks and disk synchronization can block the application; there is no transparent background queue or hard I/O deadline. An external draining collector and supervisor are needed. Recovery is best effort and may duplicate records. |
+| Bounded resource consumption | Use lazy, private session files, line/byte rotation, per-session file caps, bounded priority recovery/journals and explicit loss accounting. | Retention may evict older records; per-session caps do not impose a global disk quota. Operators own cross-session retention, permissions and storage qualification. No guaranteed persistence across power loss or forced termination. |
+| Extensibility and independent deployment | Separate policy, trusted catalog/formatter, handlers, storage/recovery and lifecycle; expose `ApplicationBoundary`, `LoggerConfiguration` and `DeliveryResult` while preserving the legacy boolean API. Use only the Python standard library. | New destinations must preserve sanctioned sanitized-record and delivery contracts. Custom sink registration, a public versioned structured/JSONL schema and third-party adapters remain future work, not current features. |
+| Restricted infrastructure | Lock FATAL_ONLY to CRITICAL/MINIMAL on stderr with no file or recovery storage; distinguish it from OFF, which suppresses all records. | No durable recovery when stderr cannot deliver. Attempt a fixed emergency diagnostic and report terminal loss through health and applicable exit status; external stderr capture is outside the library. |
+| Lifecycle and fault containment | Serialize dispatch/lifecycle with a per-instance lock and PID ownership guard; explicit protected entry-point and worker boundaries normalize terminal failures. | One run boundary per process, no shared logger across forked processes, and hooks are scoped rather than universal. Thread contention and platform-specific filesystem behavior require validation. |
+
+The v0.2.0 security/reliability audit, v0.3.0 production/FATAL_ONLY work and v0.3.1 boundary and delivery-result refinements established these decisions. See [architectural drivers and extension contract](ARCHITECTURE.md), [development and hardening history](CHANGELOG.md) and [operational responsibilities](OPERATIONS.md) for the detailed rationale and deployment constraints.
+
 ## Install and use
 
 From the repository root:
