@@ -49,6 +49,15 @@ change('threshold','5','input');chk('detected',42);
 for(const r of data.bench) for(const mode of ['range','progressive']){
  change('clients',String(r[0]));change('mode',mode);const range=mode==='range';chk('payload',r[range?4:2].toFixed(1)+'–'+r[range?5:3].toFixed(1));chk('passed',r[range?7:6]+'/2');
 }
+const measured=JSON.parse(fs.readFileSync('Portfolio/stream-profile-results.json','utf8'));
+assert.equal(data.workloads.rows.length,24);
+for(const r of measured.results){
+ const row=data.workloads.rows.find(x=>x[0]===r.profile&&x[1]===r.clients);
+ assert.deepEqual(row,[r.profile,r.clients,r.nominal_mbps,r.max_startup_ms,r.startup_playback_target_met,r.all_started]);
+ change('workload-clients',String(r.clients));change('workload-profile',r.profile);
+ chk('workload-demand',String(r.nominal_mbps));chk('workload-startup',r.max_startup_ms.toFixed(1));chk('workload-status',r.startup_playback_target_met?'Met':'Not met');
+ assert.equal(elements['workload-chart'].children.filter(e=>e.tag==='polyline').length,3);
+}
 for(const [i,title,hash] of [[0,'Host name','#hostname'],[1,'IP addresses','#address'],[2,'IP addresses','#address'],[3,'DNS server','#dns']]){
  fields[i].events.click();chk('help-title',title);assert(elements['help-route'].textContent.endsWith(hash));assert.equal(fields[i].attributes['aria-pressed'],'true');
 }
@@ -57,4 +66,4 @@ for(const [profile,count,sink] of [['DEVELOPMENT','5 / 5','Console + file'],['ST
 }
 assert.equal((data.burst.filter(r=>r[4])).length,42);
 assert.equal(data.burst.length,280);
-console.log('All five demos passed programmatic interaction tests against a DOM stub; 10 benchmark combinations, four help fields, all logging profiles, and threshold/rank changes, semantic-map selection, and excluded-affinity toggling.');
+console.log('All five demos passed programmatic interaction tests against a DOM stub; 10 earlier benchmark combinations, 24 three-profile combinations, four help fields, all logging profiles, and threshold/rank changes, semantic-map selection, and excluded-affinity toggling.');

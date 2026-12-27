@@ -1,0 +1,1968 @@
+{
+  "experiment": {
+    "scope": "exploratory same-host serialized byte-range fixture, not production capacity",
+    "source_version": "0.1.6",
+    "profiles": {
+      "light_bps": 500000,
+      "heavy_bps": 8000000,
+      "mixed": "50/50 client count"
+    },
+    "shaped_mbps": 80.0,
+    "duration_s": 5,
+    "ramp_s": 1,
+    "range_bytes": 65536,
+    "startup_buffer_s": 0.25,
+    "startup_limit_ms": 500,
+    "loop_max_limit_ms": 50,
+    "tiers": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "repetitions": 1,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "results": [
+    {
+      "profile": "light",
+      "clients": 2,
+      "nominal_mbps": 1.0,
+      "max_startup_ms": 9.802454000237049,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 31.37981598774786,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 2,
+          "started": 2,
+          "playback_started": 2,
+          "startup_max_ms": 9.802454000237049,
+          "startup_p95_ms": 9.802,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 1.152965666578242,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 2,
+      "nominal_mbps": 8.5,
+      "max_startup_ms": 38.968961000136915,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 15.858891938478337,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 1,
+          "started": 1,
+          "playback_started": 1,
+          "startup_max_ms": 10.873589000766515,
+          "startup_p95_ms": 10.874,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 0.6289861784212771,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 1,
+          "started": 1,
+          "playback_started": 1,
+          "startup_max_ms": 38.968961000136915,
+          "startup_p95_ms": 38.969,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 9.12029958710852,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 2,
+      "nominal_mbps": 16.0,
+      "max_startup_ms": 100.36484800002654,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 61.413634999553324,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 2,
+          "started": 2,
+          "playback_started": 2,
+          "startup_max_ms": 100.36484800002654,
+          "startup_p95_ms": 100.365,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 17.50589778519739,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 61.413634999553324,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 4,
+      "nominal_mbps": 32.0,
+      "max_startup_ms": 39.18529799921089,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 44.55355997379229,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 4,
+          "started": 4,
+          "playback_started": 4,
+          "startup_max_ms": 39.18529799921089,
+          "startup_p95_ms": 39.185,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 34.3876447531392,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 4,
+      "nominal_mbps": 17.0,
+      "max_startup_ms": 48.327533000701806,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 68.42336091722245,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 2,
+          "started": 2,
+          "playback_started": 2,
+          "startup_max_ms": 18.983277999723214,
+          "startup_p95_ms": 18.983,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 1.1530557429413402,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 2,
+          "started": 2,
+          "playback_started": 2,
+          "startup_max_ms": 48.327533000701806,
+          "startup_p95_ms": 48.328,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 17.505482642836707,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 68.42336091722245,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 4,
+      "nominal_mbps": 2.0,
+      "max_startup_ms": 26.323758000216912,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 56.59954598377226,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 4,
+          "started": 4,
+          "playback_started": 4,
+          "startup_max_ms": 26.323758000216912,
+          "startup_p95_ms": 26.324,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 2.306032658772646,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 56.59954598377226,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 8,
+      "nominal_mbps": 4.0,
+      "max_startup_ms": 9.864170999208,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 49.46544295671629,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 8,
+          "started": 8,
+          "playback_started": 8,
+          "startup_max_ms": 9.864170999208,
+          "startup_p95_ms": 9.864,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 4.606579504016429,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 8,
+      "nominal_mbps": 34.0,
+      "max_startup_ms": 74.9314400000003,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 76.16756497554888,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 4,
+          "started": 4,
+          "playback_started": 4,
+          "startup_max_ms": 14.726659999723779,
+          "startup_p95_ms": 14.727,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 2.3059491204853626,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 4,
+          "started": 4,
+          "playback_started": 4,
+          "startup_max_ms": 74.9314400000003,
+          "startup_p95_ms": 74.931,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 34.169973330828554,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 76.16756497554888,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 8,
+      "nominal_mbps": 64.0,
+      "max_startup_ms": 155.6105399995431,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 26.742255971839768,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 8,
+          "started": 8,
+          "playback_started": 8,
+          "startup_max_ms": 155.6105399995431,
+          "startup_p95_ms": 155.611,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 67.19619728867178,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 16,
+      "nominal_mbps": 128.0,
+      "max_startup_ms": 418.0482129995653,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 46.181262954632984,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 16,
+          "started": 16,
+          "playback_started": 16,
+          "startup_max_ms": 418.0482129995653,
+          "startup_p95_ms": 418.048,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.28302205929047125,
+          "range_deadline_miss_ratio": 0.721030042918455,
+          "mean_payload_mbps": 79.33826869041427,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.721030042918455,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.28302205929047125,
+                "limit": 0.01
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 16,
+      "nominal_mbps": 68.0,
+      "max_startup_ms": 192.40765500035195,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 16.024544938773033,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 8,
+          "started": 8,
+          "playback_started": 8,
+          "startup_max_ms": 48.42010799984564,
+          "startup_p95_ms": 48.42,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 4.6125722559639115,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 8,
+          "started": 8,
+          "playback_started": 8,
+          "startup_max_ms": 192.40765500035195,
+          "startup_p95_ms": 192.408,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 66.88229771147672,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 16,
+      "nominal_mbps": 8.0,
+      "max_startup_ms": 15.38454100045783,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 4.097951908988762,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 16,
+          "started": 16,
+          "playback_started": 16,
+          "startup_max_ms": 15.38454100045783,
+          "startup_p95_ms": 15.385,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 9.224370736051176,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 32,
+      "nominal_mbps": 16.0,
+      "max_startup_ms": 14.87217499925464,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "incomplete",
+      "loop_max_ms": 3.608238901506411,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 32,
+          "started": 32,
+          "playback_started": 32,
+          "startup_max_ms": 14.87217499925464,
+          "startup_p95_ms": 14.373,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 18.446781359316685,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "incomplete",
+        "exit_code": 3,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 32,
+      "nominal_mbps": 136.0,
+      "max_startup_ms": 479.21613300059107,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 4.270475912562688,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 16,
+          "started": 16,
+          "playback_started": 16,
+          "startup_max_ms": 122.28544299978239,
+          "startup_p95_ms": 122.285,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 9.012327848784215,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 16,
+          "started": 16,
+          "playback_started": 16,
+          "startup_max_ms": 479.21613300059107,
+          "startup_p95_ms": 479.216,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.35372904391663884,
+          "range_deadline_miss_ratio": 0.7847896440129449,
+          "mean_payload_mbps": 70.73629416196914,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.7847896440129449,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.35372904391663884,
+                "limit": 0.01
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 32,
+      "nominal_mbps": 256.0,
+      "max_startup_ms": 836.1798699988867,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 10.124941896719974,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 32,
+          "started": 32,
+          "playback_started": 32,
+          "startup_max_ms": 836.1798699988867,
+          "startup_p95_ms": 828.88,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.6127056174430698,
+          "range_deadline_miss_ratio": 0.8687022900763359,
+          "mean_payload_mbps": 79.74923088044203,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.8687022900763359,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.6127056174430698,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 836.1798699988867,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 64,
+      "nominal_mbps": 512.0,
+      "max_startup_ms": 1679.2720069988718,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 73.48248499147303,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 64,
+          "started": 64,
+          "playback_started": 64,
+          "startup_max_ms": 1679.2720069988718,
+          "startup_p95_ms": 1652.939,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.7705918826503642,
+          "range_deadline_miss_ratio": 0.9622302158273381,
+          "mean_payload_mbps": 79.28218779501931,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 73.48248499147303,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.9622302158273381,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.7705918826503642,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 1679.2720069988718,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 64,
+      "nominal_mbps": 272.0,
+      "max_startup_ms": 1098.3067699999083,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 2.573086974734906,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 32,
+          "started": 32,
+          "playback_started": 32,
+          "startup_max_ms": 291.3331290001224,
+          "startup_p95_ms": 284.146,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 17.177463258340584,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 32,
+          "started": 32,
+          "playback_started": 32,
+          "startup_max_ms": 1098.3067699999083,
+          "startup_p95_ms": 1096.688,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.6805571505680745,
+          "range_deadline_miss_ratio": 0.9026369168356998,
+          "mean_payload_mbps": 62.215933996672604,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.9026369168356998,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.6805571505680745,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 1098.3067699999083,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 64,
+      "nominal_mbps": 32.0,
+      "max_startup_ms": 135.48263600023347,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 90.46333197875356,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 64,
+          "started": 64,
+          "playback_started": 64,
+          "startup_max_ms": 135.48263600023347,
+          "startup_p95_ms": 13.406,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0,
+          "mean_payload_mbps": 36.8743500160784,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 90.46333197875356,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 128,
+      "nominal_mbps": 64.0,
+      "max_startup_ms": 388.6618989999988,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": true,
+      "startup_playback_target_met": true,
+      "verdict": "fail",
+      "loop_max_ms": 64.90483795096225,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 128,
+          "started": 128,
+          "playback_started": 128,
+          "startup_max_ms": 388.6618989999988,
+          "startup_p95_ms": 352.467,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0,
+          "range_deadline_miss_ratio": 0.0017921146953405018,
+          "mean_payload_mbps": 71.96449618727397,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 64.90483795096225,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "incomplete",
+            "violations": [],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 128,
+      "nominal_mbps": 544.0,
+      "max_startup_ms": 2759.8483849997137,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 49.66351891198428,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 64,
+          "started": 64,
+          "playback_started": 64,
+          "startup_max_ms": 682.7177119994303,
+          "startup_p95_ms": 645.489,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.0003856373628792841,
+          "range_deadline_miss_ratio": 0.03111111111111111,
+          "mean_payload_mbps": 30.107348352292362,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 64,
+          "started": 64,
+          "playback_started": 64,
+          "startup_max_ms": 2759.8483849997137,
+          "startup_p95_ms": 2729.996,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.8130841631205946,
+          "range_deadline_miss_ratio": 0.9710144927536232,
+          "mean_payload_mbps": 49.27604072883836,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.03111111111111111,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 682.7177119994303,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.9710144927536232,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.8130841631205946,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 2759.8483849997137,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 128,
+      "nominal_mbps": 1024.0,
+      "max_startup_ms": 3382.309714999792,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 88.42431696939457,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 128,
+          "started": 128,
+          "playback_started": 128,
+          "startup_max_ms": 3382.309714999792,
+          "startup_p95_ms": 3320.813,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.8046891681636424,
+          "range_deadline_miss_ratio": 0.986449864498645,
+          "mean_payload_mbps": 79.5117961074454,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 88.42431696939457,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.986449864498645,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.8046891681636424,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 3382.309714999792,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "heavy",
+      "clients": 256,
+      "nominal_mbps": 2048.0,
+      "max_startup_ms": 4760.923018999165,
+      "all_started": false,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 96.27603896296932,
+      "groups": [
+        {
+          "id": "heavy",
+          "peak": 256,
+          "started": 256,
+          "playback_started": 59,
+          "startup_max_ms": 4760.923018999165,
+          "startup_p95_ms": 4723.301,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.8173712834512611,
+          "range_deadline_miss_ratio": 1.0,
+          "mean_payload_mbps": 79.39225330207933,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 96.27603896296932,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 1.0,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.8173712834512611,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 4760.923018999165,
+                "limit": 500
+              },
+              {
+                "metric": "playback_started_ratio",
+                "observed": 0.23046875,
+                "minimum": 1
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "mixed",
+      "clients": 256,
+      "nominal_mbps": 1088.0,
+      "max_startup_ms": 4674.448761999884,
+      "all_started": false,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 29.73558096527995,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 128,
+          "started": 128,
+          "playback_started": 128,
+          "startup_max_ms": 1532.009434999054,
+          "startup_p95_ms": 1450.635,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.34715076187440874,
+          "range_deadline_miss_ratio": 0.9586466165413534,
+          "mean_payload_mbps": 35.0705644871295,
+          "accounted": true
+        },
+        {
+          "id": "heavy",
+          "peak": 128,
+          "started": 128,
+          "playback_started": 42,
+          "startup_max_ms": 4674.448761999884,
+          "startup_p95_ms": 4584.735,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.8230335727348609,
+          "range_deadline_miss_ratio": 1.0,
+          "mean_payload_mbps": 44.36008900901797,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.9586466165413534,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.34715076187440874,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 1532.009434999054,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          },
+          "heavy": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 1.0,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.8230335727348609,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 4674.448761999884,
+                "limit": 500
+              },
+              {
+                "metric": "playback_started_ratio",
+                "observed": 0.328125,
+                "minimum": 1
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    },
+    {
+      "profile": "light",
+      "clients": 256,
+      "nominal_mbps": 128.0,
+      "max_startup_ms": 1308.0559819991322,
+      "all_started": true,
+      "target_concurrency_reached": true,
+      "latency_target_met": false,
+      "startup_playback_target_met": false,
+      "verdict": "fail",
+      "loop_max_ms": 77.21024795500853,
+      "groups": [
+        {
+          "id": "light",
+          "peak": 256,
+          "started": 256,
+          "playback_started": 256,
+          "startup_max_ms": 1308.0559819991322,
+          "startup_p95_ms": 1281.866,
+          "request_failures": 0,
+          "session_failures": 0,
+          "rebuffering_ratio": 0.2870276701978253,
+          "range_deadline_miss_ratio": 0.9220563847429519,
+          "mean_payload_mbps": 79.6262413111531,
+          "accounted": true
+        }
+      ],
+      "acceptance": {
+        "verdict": "fail",
+        "exit_code": 1,
+        "criteria": {
+          "max_session_failure_ratio": 0,
+          "max_request_failure_ratio": 0,
+          "max_range_deadline_miss_ratio": 0.01,
+          "max_rebuffering_ratio": 0.01,
+          "max_startup_latency_ms": 500,
+          "max_run_overrun_seconds": 0.5,
+          "max_event_loop_lag_ms": 50,
+          "max_dropped_periodic_reports": 0,
+          "min_playback_started_ratio": 1,
+          "min_completed_sessions": 0,
+          "allow_byte_limited": false,
+          "allow_duration_cancellations": true
+        },
+        "global_violations": [
+          {
+            "metric": "event_loop_lag_max_ms",
+            "observed": 77.21024795500853,
+            "limit": 50
+          }
+        ],
+        "global_insufficient_evidence": [],
+        "groups": {
+          "light": {
+            "verdict": "fail",
+            "violations": [
+              {
+                "metric": "range_deadline_miss_ratio",
+                "observed": 0.9220563847429519,
+                "limit": 0.01
+              },
+              {
+                "metric": "rebuffering_ratio",
+                "observed": 0.2870276701978253,
+                "limit": 0.01
+              },
+              {
+                "metric": "startup_latency_max_ms",
+                "observed": 1308.0559819991322,
+                "limit": 500
+              }
+            ],
+            "insufficient_evidence": [
+              {
+                "metric": "session_failure_ratio",
+                "observed": null,
+                "limit": 0
+              }
+            ]
+          }
+        }
+      },
+      "run_state": "duration_elapsed"
+    }
+  ]
+}
