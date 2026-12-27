@@ -1,51 +1,81 @@
 # Reid F. Gray
 
-**Principal content engineer: developer documentation, distributed computing, and AI/ML**
+**Principal content engineer · Developer documentation · AI/ML and distributed computing**
 
-I document complex systems for the developers who build on them, and I build tools that make documentation easier to find and use. My background spans network protocols, search engines, parallel computing, and machine learning platforms.
+I document complex systems for developers, build tools that make technical information easier to find and use, and help bring technology to market.
 
-[LinkedIn](https://www.linkedin.com/in/about-reid-gray/) | [GlidePhase Networks](https://www.glidephase.com/)
+[**Interactive engineering demos**](https://reidgray.github.io/public/Portfolio/) · [**Writing portfolio**](#writing-samples) · [**Engineering projects**](#engineering-projects) · [LinkedIn](https://www.linkedin.com/in/about-reid-gray/) · [GlidePhase Networks](https://www.glidephase.com/)
 
-## Start here
+| Machine learning & search | Distributed systems | Developer enablement |
+| :--- | :--- | :--- |
+| Founding team member, Azure Machine Learning Studio; information retrieval and search | Parallel computing, high-performance streaming, and networking | Developer guides, docs-as-code automation, and context-sensitive help |
 
-| If you have a few minutes for... | Read | What it shows |
-| --- | --- | --- |
-| A documentation tool | [SmartCrossLinker](./SmartCrossLinker/) | Related-topic links for docs-as-code sites, using classical information retrieval and optional neural embeddings. See the [design notes](./SmartCrossLinker/docs/design.md) for the tradeoffs. |
-| A developer guide | [MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) | An integration guide that goes from a first flow to file transfer, access tokens, and user management. |
+**Short on time?** Explore a project below or open the [standalone demo HTML](./Portfolio/index.html) (download the raw file and open it in a browser). The live demo link above tracks the published main branch and becomes available when this portfolio is deployed.
+
+## Engineering projects
+
+| Documentation automation | Predictive analytics |
+| :--- | :--- |
+| [![Actual saved SmartCrossLinker hybrid recommendations for SSH reverse proxy](./Portfolio/assets/smartcrosslinker.png)](./SmartCrossLinker/)<br>**[SmartCrossLinker](./SmartCrossLinker/)**<br>Finds and ranks related topics for docs-as-code sites.<br>Python · TF-IDF · LSI · optional Ollama · Gatsby<br>[Architecture & tradeoffs](./SmartCrossLinker/docs/design.md) · [Explore rankings](https://reidgray.github.io/public/Portfolio/#search) | [![Actual saved synthetic holdout observations, threshold and flagged samples](./Portfolio/assets/burst-detector.png)](./BurstDetector/)<br>**[BurstDetector](./BurstDetector/)**<br>Detects unusual bursts in time-series data and aggregates events.<br>Python · NumPy · pandas<br>[Validation](./BurstDetector/docs/VALIDATION.md) · [Adjust threshold](https://reidgray.github.io/public/Portfolio/#bursts) |
+| **Performance engineering** | **Observability & reliability** |
+| [![Measured StreamTester loopback application payload throughput vs concurrent virtual clients](./Portfolio/assets/stream-tester.png)](./GlidePhaseStreamTester/)<br>**[GlidePhaseStreamTester](./GlidePhaseStreamTester/)**<br>Playback-aware HTTP/S load generation and repeatable benchmarks.<br>Python · aiohttp · asyncio · YAML<br>[Measured results](./GlidePhaseStreamTester/docs/phase5-benchmark-results.md) · [16-scenario cookbook](./GlidePhaseStreamTester/docs/cookbook/) · [Explore benchmark](https://reidgray.github.io/public/Portfolio/#stream) | [![GlidePhaseLogger default diagnostic profile behavior](./Portfolio/assets/logger.png)](./GlidePhaseLogger/)<br>**[GlidePhaseLogger](./GlidePhaseLogger/)**<br>Secure, bounded, extensible application diagnostics, including diskless fatal-only operation.<br>Python standard library<br>[Operations guide](./GlidePhaseLogger/OPERATIONS.md) · [Compare profiles](https://reidgray.github.io/public/Portfolio/#logging) |
+
+**[ContextHelpResolver](./ContextHelpResolver/)** — JavaScript/Gatsby component that connects application fields and Help links to the right documentation topic. [Architecture](./ContextHelpResolver/ARCHITECTURE.md) · [Try the field-to-topic demo](https://reidgray.github.io/public/Portfolio/#help)
+
+### Engineering evidence
+
+| 228,464 | 26.10 GB | 33 |
+| :---: | :---: | :---: |
+| Completed HTTP requests | Application payload | Measured HTTP workloads |
+
+StreamTester synthetic same-host benchmark: zero failed requests, failed sessions or primary report drops across the 33 retained workloads. **16/33 passed the complete timing and headroom screen.** These measured results characterize the test environment; they do not establish production capacity. [Methodology and measured results](./GlidePhaseStreamTester/docs/phase5-benchmark-results.md).
+
+The BurstDetector preview uses saved synthetic holdout results, not production data. SmartCrossLinker and BurstDetector integrate [GlidePhaseLogger](./GlidePhaseLogger/); review its [operations guide](./GlidePhaseLogger/OPERATIONS.md) before deployment.
 
 ## Writing samples
 
-| Sample | Audience | Covers |
-| --- | --- | --- |
-| [MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) ([source](./WritingSamples/MuleSoftConnector/)) | Integration developers | Quick start, flow configuration, streaming, OAuth 2.0 tokens, and worked examples. Originally written at Ipswitch. |
-| [Microsoft Codename "Cloud Numerics"](./WritingSamples/CloudNumerics/) | C# developers, data scientists, and quantitative analysts | Architecture, setup, local development, and deployment of distributed numerical applications to Windows Azure. Originally published on the Microsoft TechNet Wiki. |
-| [Vividon Load Tester — User Guide](./WritingSamples/VividonLoadTester/) | Systems engineers, performance testers, and administrators | Load generation, distributed streaming infrastructure, test configuration, networking, and performance analysis. Originally written at Vividon. |
+| Enterprise integration | Cloud HPC | High-performance networking |
+| :---: | :---: | :---: |
+| [<img src="./WritingSamples/MuleSoftConnector/social-preview.png" width="235" alt="MOVEit Transfer Connector guide social preview">](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/) | [<img src="./WritingSamples/CloudNumerics/images/numerics-azure.jpg" width="235" alt="Original Microsoft Cloud Numerics illustration for Azure">](./WritingSamples/CloudNumerics/) | [<img src="./Portfolio/assets/vividon-cover.png" width="150" alt="Cover page from the original Vividon Swamper user guide">](./WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf) |
+| **[MOVEit Transfer Connector for Mule 4](https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/)**<br>Developer integration guide<br>Flow configuration, streaming, OAuth 2.0 and worked examples.<br>[Source](./WritingSamples/MuleSoftConnector/) | **[Microsoft Codename "Cloud Numerics"](./WritingSamples/CloudNumerics/)**<br>Developer guide<br>C#, distributed numerical applications and Windows Azure deployment. | **[Vividon Load Tester — User Guide](./WritingSamples/VividonLoadTester/)**<br>Engineering and operations guide<br>Load generation, distributed streaming infrastructure and performance analysis.<br>[Open PDF](./WritingSamples/VividonLoadTester/Vividon-Swamper-User-Guide.pdf) |
 
-These samples are archival. They describe the products as they were at the time, not as they are today.
+These are archival examples originally authored at Ipswitch, Microsoft and Vividon, respectively. They describe the products as they were at the time. [Browse the complete writing portfolio](./WritingSamples/).
 
-## Documentation tools
+## More about my work
 
-| Project | What it does | Technologies |
-| --- | --- | --- |
-| [SmartCrossLinker](./SmartCrossLinker/) | Finds related topics across a documentation set and adds links to them at build time. | Python, TF-IDF, LSI, Ollama, Gatsby |
-| [ContextHelpResolver](./ContextHelpResolver/) | Connects help links and form fields in a web application to the right documentation topic. | JavaScript, Gatsby |
-
-## Other engineering projects
-
-| Project | What it does | Technologies |
-| --- | --- | --- |
-| [BurstDetector](./BurstDetector/) | Detects bursts in time-series data and groups them into events. | Python, NumPy, pandas |
-| [GlidePhaseLogger](./GlidePhaseLogger/) | Provides secure, bounded logging for Python applications, including a mode that writes nothing to disk. | Python standard library |
-| [GlidePhaseStreamTester](./GlidePhaseStreamTester/) | Playback-aware HTTP/HTTPS load testing, repeatable performance benchmarks, and an [executable operational cookbook](./GlidePhaseStreamTester/docs/cookbook/). | Python, aiohttp, asyncio, YAML |
-
-SmartCrossLinker and BurstDetector use GlidePhaseLogger. Before you deploy either one, read the [operations guide](./GlidePhaseLogger/OPERATIONS.md).
-
-Earlier work, kept for reference: [KeyWordHash](./KeyWordHash/) (C), [FileHandling](./Utilities/FileHandling/) (C), and [MATLAB utilities](./Utilities/MATLAB/).
-
-## Background
+<details>
+<summary><strong>Professional background and education</strong></summary>
 
 - **Machine learning platforms:** founding team member, Azure Machine Learning Studio.
 - **Parallel computing:** Interactive Supercomputing, which ran Python and MATLAB interactively on clusters and supercomputers.
 - **Search:** API writer and solutions engineer for Engineering Village.
 - **Systems and networking:** documentation for ATM and Frame Relay protocol stacks and high-performance streaming media servers.
 - **Education:** BS in Information Technology; BA in English (writing) and Philosophy; graduate certificate in Security Studies; certificate in Linux Administration.
+
+</details>
+
+<details>
+<summary><strong>Earlier engineering work and utilities</strong></summary>
+
+- [KeyWordHash](./KeyWordHash/) — C
+- [FileHandling](./Utilities/FileHandling/) — C
+- [MATLAB utilities](./Utilities/MATLAB/)
+
+Kept for reference.
+
+</details>
+
+<details>
+<summary><strong>Demo data and preview instructions</strong></summary>
+
+The [interactive demonstration page](./Portfolio/index.html) is one self-contained HTML file. During branch review, download its raw contents and open the file in a browser; it needs neither a local server nor a backend. On the published GitHub Pages site, use the live links above.
+
+- SmartCrossLinker: checked-in hybrid ranking output, not live embedding inference.
+- BurstDetector: saved synthetic holdout forecasts with adjustable reclassification, not adaptive model retraining.
+- StreamTester: previously measured loopback results, not live network load generation.
+- ContextHelpResolver: the project's pure URL resolver and example mapping, displayed inline.
+- GlidePhaseLogger: illustrative filtering based on the documented default profiles, not a live Python logger.
+
+[Data provenance and maintenance notes](./Portfolio/README.md)
+
+</details>

@@ -1,4 +1,4 @@
-name: Publish writing samples
+name: Publish portfolio
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'WritingSamples/**'
+      - 'Portfolio/**'
       - '.github/workflows/publish-writing-samples.yml'
   workflow_dispatch:
 
@@ -26,15 +27,19 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Stage only writing samples
+      - name: Stage writing samples and static demo
         shell: bash
         run: |
           set -euo pipefail
           test -f WritingSamples/MuleSoftConnector/index.html
           # Prevent links from pulling in files outside the writing portfolio.
           test -z "$(find WritingSamples -type l -print -quit)"
-          mkdir -p "$RUNNER_TEMP/writing-pages"
+          test -f Portfolio/index.html
+          test -z "$(find Portfolio -type l -print -quit)"
+          mkdir -p "$RUNNER_TEMP/writing-pages/Portfolio"
           cp -R WritingSamples "$RUNNER_TEMP/writing-pages/"
+          # Publish only the standalone public demo, never the project source or test artifacts.
+          cp Portfolio/index.html "$RUNNER_TEMP/writing-pages/Portfolio/index.html"
           # A minimal entry page for the Pages site; preserve sample URLs.
           cat > "$RUNNER_TEMP/writing-pages/index.html" <<'HTML'
           <!doctype html>
@@ -42,7 +47,7 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>GlidePhase Networks — Writing Samples</title>
+            <title>GlidePhase Networks — Engineering Portfolio</title>
             <style>
               body { font: 1rem/1.6 system-ui, sans-serif; max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: #242424; }
               a { color: #2156a5; }
@@ -50,9 +55,10 @@ jobs:
           </head>
           <body>
             <main>
-              <h1>Technical Writing Samples</h1>
+              <h1>Engineering and Writing Portfolio</h1>
               <p>Reid F. Gray | GlidePhase Networks</p>
               <ul>
+                <li><a href="Portfolio/">Interactive engineering demonstrations</a></li>
                 <li><a href="WritingSamples/MuleSoftConnector/">MOVEit Transfer Connector for Mule 4</a></li>
               </ul>
               <p><a href="https://github.com/reidgray/public/tree/main/WritingSamples">Browse the writing sample repository</a></p>
@@ -60,7 +66,7 @@ jobs:
           </body>
           </html>
           HTML
-      - name: Upload writing portfolio artifact
+      - name: Upload portfolio artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/writing-pages
@@ -76,6 +82,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy writing samples
+      - name: Deploy portfolio
         id: deployment
         uses: actions/deploy-pages@v5
+

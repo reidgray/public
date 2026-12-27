@@ -1,0 +1,37 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('Portfolio/index.html','utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+class El {
+ constructor(tag='div'){this.tag=tag;this.children=[];this.attributes={};this.style={};this.dataset={};this.value='';this.textContent='';this.events={}}
+ append(...xs){this.children.push(...xs)}
+ replaceChildren(...xs){this.children=[...xs]}
+ setAttribute(k,v){this.attributes[k]=String(v)}
+ addEventListener(k,f){this.events[k]=f}
+}
+const elements=Object.fromEntries(ids.map(id=>[id,new El()]));const fields=['hostName','primaryAddress','secondaryAddress','dnsServer'].map(f=>{const el=new El('button');el.dataset.field=f;return el});
+elements.threshold.value='5';elements.mode.value='progressive';elements.profile.value='STANDARD';
+elements['project-data'].textContent=html.match(/<script id="project-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const data=JSON.parse(elements['project-data'].textContent);
+const doc={getElementById:id=>{assert(elements[id],id);return elements[id]},createElement:t=>new El(t),createTextNode:t=>t,createElementNS:(_,t)=>new El(t),querySelectorAll:s=>{assert.equal(s,'[data-field]');return fields}};
+const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];assert(code);assert(!/\b(fetch|XMLHttpRequest|WebSocket)\s*\(/.test(code));
+vm.runInNewContext(code,{document:doc,URL,URLSearchParams,console},{timeout:5000});
+const chk=(id,val)=>assert.equal(elements[id].textContent,String(val),id);
+function change(id,val,event='change'){elements[id].value=val;elements[id].events[event]()}
+assert.equal(elements.ranked.children.length,3);
+change('topic','/docs/v1/database-backup');assert.equal(elements.ranked.children.length,1);
+change('topic','/de/docs/v1/ssh');assert.equal(elements.ranked.children.length,0);assert(elements['rank-summary'].textContent.startsWith('No eligible'));
+chk('detected',42);chk('false-alerts',0);chk('recall','100.0%');
+change('threshold','0.5','input');assert(Number(elements['false-alerts'].textContent)>0);
+change('threshold','5','input');chk('detected',42);
+for(const r of data.bench) for(const mode of ['range','progressive']){
+ change('clients',String(r[0]));change('mode',mode);const range=mode==='range';chk('payload',r[range?4:2].toFixed(1)+'–'+r[range?5:3].toFixed(1));chk('passed',r[range?7:6]+'/2');
+}
+for(const [i,title,hash] of [[0,'Host name','#hostname'],[1,'IP addresses','#address'],[2,'IP addresses','#address'],[3,'DNS server','#dns']]){
+ fields[i].events.click();chk('help-title',title);assert(elements['help-route'].textContent.endsWith(hash));assert.equal(fields[i].attributes['aria-pressed'],'true');
+}
+for(const [profile,count,sink] of [['DEVELOPMENT','5 / 5','Console + file'],['STANDARD','4 / 5','stderr'],['PRODUCTION','1 / 5','Console + file'],['FATAL_ONLY','1 / 5','stderr · no disk']]){
+ change('profile',profile);chk('logcount',count);chk('logsink',sink);
+}
+assert.equal((data.burst.filter(r=>r[4])).length,42);
+assert.equal(data.burst.length,280);
+console.log('All five demos passed programmatic interaction tests against a DOM stub; 10 benchmark combinations, four help fields, all logging profiles, and threshold/rank changes.');
