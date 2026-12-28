@@ -21,7 +21,7 @@ I document complex systems for developers, build tools that make technical infor
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true"><img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Detecting Alternate Paths Through Content: two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)"></a><br>
+      <a href="./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true"><img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Find Paths Through Content with Machine Learning: two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)"></a><br>
       <strong><a href="./SmartCrossLinker/">SmartCrossLinker</a></strong><br>
       Finds and ranks related topics for docs-as-code sites. Visual: 49 guide sections, 16-dimensional LSI, terminology affinities (not verified synonyms).<br>
       Python · TF-IDF · LSI · optional Ollama · Gatsby<br>
