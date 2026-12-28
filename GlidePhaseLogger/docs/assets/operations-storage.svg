@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="title description">
+  <title id="title">Per-session storage budget and rotation</title>
+  <desc id="description">Default nominal allocation: 100 MiB normal files, 1 MiB configured recovery, and potentially 1 MiB private temporary recovery. Rotation closes the current file and evicts the oldest file in the same session before opening a new one at the file-count cap.</desc>
+  <rect x="1" y="1" width="998" height="538" rx="16" fill="#13263a" stroke="#7295ad" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f8fd">
+    <text x="30" y="42" font-size="28" font-weight="700">Storage budget and rotation</text>
+    <text x="30" y="70" font-size="17" fill="#c5d7e6">Default nominal configured limits per file-backed session (MiB)</text>
+    <g font-size="16">
+      <rect x="30" y="93" width="448" height="112" rx="10" fill="#203e50" stroke="#63d7d9"/>
+      <text x="48" y="119" font-weight="700" fill="#92eef1">NORMAL FILES</text>
+      <text x="48" y="156" font-size="30" font-weight="700">100 MiB</text>
+      <text x="48" y="183" fill="#c5d7e6">10 files × 10 MiB</text>
+      <text x="493" y="153" font-size="24" fill="#c5d7e6">+</text>
+      <rect x="518" y="93" width="202" height="112" rx="10" fill="#203e50" stroke="#f2c97f"/>
+      <text x="534" y="119" font-weight="700" fill="#ffe0a1">RECOVERY</text>
+      <text x="534" y="156" font-size="30" font-weight="700">1 MiB</text>
+      <text x="534" y="183" fill="#c5d7e6">Configured directory</text>
+      <text x="730" y="153" font-size="24" fill="#c5d7e6">+</text>
+      <rect x="755" y="93" width="215" height="112" rx="10" fill="#203e50" stroke="#f1a5bb"/>
+      <text x="771" y="119" font-weight="700" fill="#ffc4d4">TEMP FALLBACK</text>
+      <text x="771" y="156" font-size="30" font-weight="700">1 MiB</text>
+      <text x="771" y="183" fill="#c5d7e6">Potential private OS temp</text>
+      <text x="30" y="238" font-size="23" font-weight="700" fill="#92eef1">102 MiB nominal combined limits</text>
+      <text x="30" y="263" fill="#c5d7e6">Not a disk quota; excludes transient artifacts, other sessions and collector storage.</text>
+      <path d="M30 285 H970" stroke="#537189"/>
+      <text x="30" y="317" font-size="21" font-weight="700">Rotation example: max_files = 3, cap reached</text>
+      <text x="30" y="342" fill="#c5d7e6">Before the next record crosses the line or byte limit:</text>
+      <text x="30" y="373" font-weight="700">Before</text>
+      <g font-size="16" text-anchor="middle">
+        <rect x="124" y="354" width="132" height="56" rx="8" fill="#472c42" stroke="#f1a5bb"/><text x="190" y="377">File 1</text><text x="190" y="397" fill="#ffc4d4" font-size="14">oldest</text>
+        <rect x="269" y="354" width="132" height="56" rx="8" fill="#203e50" stroke="#7295ad"/><text x="335" y="386">File 2</text>
+        <rect x="414" y="354" width="132" height="56" rx="8" fill="#203e50" stroke="#63d7d9"/><text x="480" y="377">File 3</text><text x="480" y="397" fill="#92eef1" font-size="14">active</text>
+        <text x="762" y="385" fill="#c5d7e6" font-size="15">Close 3 → evict 1 → open 4</text>
+      </g>
+      <text x="30" y="447" font-weight="700">After</text>
+      <g font-size="16" text-anchor="middle">
+        <rect x="124" y="426" width="132" height="56" rx="8" fill="#203e50" stroke="#7295ad"/><text x="190" y="459">File 2</text>
+        <rect x="269" y="426" width="132" height="56" rx="8" fill="#203e50" stroke="#7295ad"/><text x="335" y="459">File 3</text>
+        <rect x="414" y="426" width="132" height="56" rx="8" fill="#203e50" stroke="#63d7d9"/><text x="480" y="450">File 4</text><text x="480" y="470" fill="#92eef1" font-size="14">active</text>
+      </g>
+      <text x="568" y="448" fill="#f4f8fd" font-weight="700">Other sessions are untouched.</text>
+      <text x="568" y="472" fill="#c5d7e6">Host owns quotas and history retention.</text>
+      <text x="30" y="515" font-size="15" fill="#c5d7e6">FATAL_ONLY: no logger-managed storage, even on sink failure. External collectors may store stderr.</text>
+    </g>
+  </g>
+</svg>

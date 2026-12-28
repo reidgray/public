@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" role="img" aria-labelledby="title description">
+  <title id="title">Choose a logging profile</title>
+  <desc id="description">Four profiles by operator goal: development, standard, production and fatal-only. OFF is a separate severity override, not a profile.</desc>
+  <rect x="1" y="1" width="998" height="460" rx="16" fill="#13263a" stroke="#7295ad" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f8fd">
+    <text x="30" y="42" font-size="28" font-weight="700">Choose a logging profile</text>
+    <text x="30" y="72" font-size="17" fill="#c5d7e6">Select by operational goal; severity, detail and delivery are independent controls.</text>
+    <g font-size="16">
+      <rect x="30" y="94" width="455" height="126" rx="12" fill="#203e50" stroke="#63d7d9"/>
+      <text x="48" y="122" font-size="17" font-weight="700" fill="#92eef1">DEVELOPMENT</text>
+      <text x="48" y="148" font-size="19" font-weight="700">Investigate a problem</text>
+      <text x="48" y="176">DEBUG+  ·  VERBOSE  ·  file + stderr</text>
+      <text x="48" y="199" fill="#c5d7e6">More diagnostic context; more I/O</text>
+
+      <rect x="515" y="94" width="455" height="126" rx="12" fill="#203e50" stroke="#a9c7ef"/>
+      <text x="533" y="122" font-size="17" font-weight="700" fill="#bbd8ff">STANDARD</text>
+      <text x="533" y="148" font-size="19" font-weight="700">Monitor routine execution</text>
+      <text x="533" y="176">INFO+  ·  STANDARD  ·  stderr</text>
+      <text x="533" y="199" fill="#c5d7e6">Allowed measurements; disk fallback possible</text>
+
+      <rect x="30" y="238" width="455" height="126" rx="12" fill="#203e50" stroke="#f2c97f"/>
+      <text x="48" y="266" font-size="17" font-weight="700" fill="#ffe0a1">PRODUCTION</text>
+      <text x="48" y="292" font-size="19" font-weight="700">Prioritize critical persistence</text>
+      <text x="48" y="320">CRITICAL  ·  MINIMAL  ·  file + stderr</text>
+      <text x="48" y="343" fill="#c5d7e6">SYNC by default; required critical persistence</text>
+
+      <rect x="515" y="238" width="455" height="126" rx="12" fill="#203e50" stroke="#f1a5bb"/>
+      <text x="533" y="266" font-size="17" font-weight="700" fill="#ffc4d4">FATAL_ONLY</text>
+      <text x="533" y="292" font-size="19" font-weight="700">Operate without log storage</text>
+      <text x="533" y="320">CRITICAL  ·  MINIMAL  ·  stderr</text>
+      <text x="533" y="343" fill="#c5d7e6">No logger-managed files or recovery journal</text>
+
+      <rect x="30" y="382" width="940" height="54" rx="8" fill="#0b1b2c" stroke="#6c879e"/>
+      <text x="48" y="404" font-weight="700" fill="#f4f8fd">OFF is a severity override, not a profile.</text>
+      <text x="48" y="425" fill="#c5d7e6">All configured diagnostics are suppressed, including CRITICAL. It is not fatal-only.</text>
+    </g>
+  </g>
+</svg>
