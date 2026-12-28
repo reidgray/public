@@ -6,6 +6,22 @@ A domain-independent, adaptive time-series module for complex event processing (
 
 The module answers **when did the signal become unusually high?** It does not determine why. A downstream event engine can correlate burst periods from query traffic, media complaints, service metrics, or any suitably sampled numerical signal.
 
+## Architecture and tradeoffs
+
+**Architectural drivers:** temporal causality and explainability; domain independence and composability; extensibility; adaptation to changing traffic; deterministic validation; predictable processing cost. The detector is a numerical component in a complex event-processing pipeline, not a data-ingestion service or an anomaly-response engine.
+
+| Architectural driver | Design decision | Accepted tradeoff or constraint |
+|---|---|---|
+| Causal, explainable detection | Predict from previously assimilated samples, compare the current observation, then update. Expose the forecast, signed trend, residual scale, threshold, severity and flag separately. | No future-aware smoothing; initialization and forecast lag affect detection. Severity is a standardized residual, not an anomaly probability. |
+| Research fidelity versus sensitivity control | Retain the original Augustine comparison as the default, including its signed-trend interpretation, and offer an explicitly separate Holt forecast plus prior residual-SD mode. | The original mode can flag equality on flat signals and has non-monotonic sensitivity when trend is negative; the statistical extension deliberately uses a different predicate, not a claimed reproduction of SPOONS. |
+| Adaptability | Initialize on ordered historical data; offer continuous adaptation and exclusion of flagged samples, with incremental residual variance. | Continuous learning can absorb sustained peaks; exclusion freezes forecast and scale and may miss adaptation to permanent changes. Cumulative variance reacts slowly after long histories. |
+| Extensibility and interoperability | Separate forecasting behind the structural `IFilter` protocol, stateless comparison (including the three-port interface), adaptive orchestration and optional event aggregation. | Upstream code owns extraction, resampling and causal alignment; downstream code owns event correlation and response. No broker adapter, checkpoint/replay protocol or asynchronous scheduler is implemented in this release. |
+| Throughput and bounded state | Use linear-time processing with constant-size built-in model and event state per signal. Support incremental chunks; aggregate intervals separately from immediate observation flags. | Batch validation and tabular output still require memory proportional to chunk size. Instances are mutable and not thread safe; parallelize independent signals externally. A configurable aggregation gap can delay event closure. |
+| Reproducibility and input integrity | Enforce finite numeric, regularly sampled input and chronological history/calibration/holdout partitions; calibrate against explicit labeled or normal-only objectives. | Invalid cadence or missing data must be repaired upstream; parameter search costs grow with the grid. Synthetic sample-level scores are not production or event-level accuracy guarantees. |
+| Operational performance and confidentiality | Inject the shared GlidePhaseLogger at the application boundary; sample high-frequency DEBUG batch events and log only aggregate operational metrics, not observations. | Diagnostics intentionally omit per-sample detail and cannot serve as an anomaly-alert transport or checkpoint. Application callers retain exception handling and lifecycle responsibility. |
+
+These decisions preserve the original comparison interface while supporting independent extensions and causal incremental processing. See [architecture and mathematics](docs/ARCHITECTURE.md), [design decision log and requirements traceability](docs/DESIGN_DECISIONS.md), [logging design](docs/LOGGING.md) and [validation results](docs/VALIDATION.md) for the underlying records.
+
 ## Pipeline
 
 ```mermaid
