@@ -21,7 +21,7 @@ I document complex systems for developers, build tools that make technical infor
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true"><img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)"></a><br>
+      <a href="./Portfolio/assets/smartcrosslinker-lsi-clusters.png?raw=true"><img src="./Portfolio/assets/smartcrosslinker-lsi-thumbnail.png" width="400" alt="Detecting Alternate Paths Through Content: two corpus-derived LSI neighborhoods with candidate terminology relationships and dotted cosine-affinity bridges (click for full resolution)"></a><br>
       <strong><a href="./SmartCrossLinker/">SmartCrossLinker</a></strong><br>
       Finds and ranks related topics for docs-as-code sites. Visual: 49 guide sections, 16-dimensional LSI, terminology affinities (not verified synonyms).<br>
       Python · TF-IDF · LSI · optional Ollama · Gatsby<br>
@@ -47,14 +47,14 @@ I document complex systems for developers, build tools that make technical infor
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="./Portfolio/assets/stream-workload-profiles.png?raw=true"><img src="./Portfolio/assets/stream-workload-profiles.png" width="400" alt="Concurrent virtual clients versus total measured client payload throughput for light, mixed and heavy workloads, marked by the 500 ms startup and playback screen (click for full resolution)"></a><br>
+      <a href="./Portfolio/assets/stream-workload-profiles.png?raw=true"><img src="./Portfolio/assets/stream-workload-profiles.png" width="400" alt="Concurrent Clients, Different Bitrates: virtual clients versus total measured client payload throughput for light, mixed and heavy workloads, marked by the 500 ms startup and playback screen (click for full resolution)"></a><br>
       <strong><a href="./GlidePhaseStreamTester/">GlidePhaseStreamTester</a></strong><br>
-      Playback-aware HTTP/S load generation and repeatable benchmarks. Visual: aggregate measured client throughput versus concurrency, with a 500 ms startup target.<br>
+      Playback-aware HTTP/S load generation and repeatable benchmarks. Visual: measured throughput versus concurrent clients, with a historical Akamai-informed three-rate mix and a 500 ms startup target.<br>
       Python · aiohttp · asyncio · YAML<br>
       <a href="./GlidePhaseStreamTester/README.md#architecture-and-tradeoffs">Architecture &amp; Tradeoffs</a> · <a href="./Portfolio/stream-profile-screen.md">Workload-profile screen</a> · <a href="./GlidePhaseStreamTester/docs/phase5-benchmark-results.md">Prior benchmark</a> · <a href="./GlidePhaseStreamTester/docs/cookbook/">16-scenario cookbook</a> · <a href="https://reidgray.github.io/public/Portfolio/#stream">Explore benchmark</a>
     </td>
     <td width="50%" valign="top">
-      <a href="./Portfolio/assets/logger-anatomy.png?raw=true"><img src="./Portfolio/assets/logger-anatomy.png" width="400" alt="Single sample log file record with timestamp, severity and message callouts, plus nested severity sets for development, standard and production (click for full resolution)"></a><br>
+      <a href="./Portfolio/assets/logger-anatomy.png?raw=true"><img src="./Portfolio/assets/logger-anatomy.png" width="400" alt="Log Record Detail and Severity Controls: single sample log file record with timestamp, severity and message callouts, plus nested severity sets for development, standard and production (click for full resolution)"></a><br>
       <strong><a href="./GlidePhaseLogger/">GlidePhaseLogger</a></strong><br>
       Secure, bounded, extensible application diagnostics, including diskless fatal-only operation.<br>
       Python standard library<br>

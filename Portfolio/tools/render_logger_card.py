@@ -43,12 +43,12 @@ def build_svg(sample):
     segments.append(f'<text x="{start+advance*previous:.2f}" y="176" fill="#dce8f2" font-family="DejaVu Sans Mono, monospace" font-size="25" xml:space="preserve">{escape(line[previous:])}</text>')
     arrows = "".join(f'<marker id="arrow-{key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{color}"/></marker>' for key,color in colors.items())
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 656" width="1152" height="656" role="img" aria-labelledby="logger-diagram-title logger-diagram-desc">
-<title id="logger-diagram-title">Log anatomy and severity thresholds</title>
+<title id="logger-diagram-title">Log Record Detail and Severity Controls</title>
 <desc id="logger-diagram-desc">Actual synthetic log record: {escape(line)}. The timestamp, severity and message have labeled callouts. Nested sets show that development accepts DEBUG and above; standard accepts INFO and above; production accepts CRITICAL only. Fatal-only shares production's threshold but writes stderr only.</desc>
 <defs>{arrows}</defs>
 <rect width="1152" height="656" rx="0" fill="#182d43"/>
 <g font-family="DejaVu Sans, sans-serif" fill="#f4f8ff">
-<text x="41" y="59" font-size="38" font-weight="700">Log anatomy &amp; severity thresholds</text>
+<text x="41" y="59" font-size="38" font-weight="700">Log Record Detail and Severity Controls</text>
 <rect x="34" y="137" width="1084" height="66" rx="10" fill="#0c192a" stroke="#3b526b" stroke-width="2"/>
 {''.join(labels)}
 {''.join(segments)}

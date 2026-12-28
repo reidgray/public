@@ -12,7 +12,7 @@ On GitHub, open the file and use **Download raw file** (or download the branch Z
 |---|---|---|
 | SmartCrossLinker | [Saved hybrid report](../SmartCrossLinker/examples/crosslinks.json) | Explore a precomputed semantic map and saved ranks; no browser-side recomputation. |
 | BurstDetector | [Statistical observations](../BurstDetector/examples/output/statistical_observations.csv), [summary](../BurstDetector/examples/output/summary.json) | Reclassify the 280 saved holdout observations using the fixed prior forecast plus k times the prior residual SD. At k=5, the default 42 detected samples match the saved run. This does not rerun adaptation or retrain the model; results are synthetic. |
-| StreamTester | [Three-profile screen](stream-profile-screen.md), [Phase 5 benchmark results](../GlidePhaseStreamTester/docs/phase5-benchmark-results.md) | Explore concurrent clients versus total measured payload throughput, alongside maximum startup latency, nominal demand and playback screening for three workloads at eight sampled concurrency tiers. The separate earlier benchmark retains its two-run throughput ranges and strict pass counts. No traffic is generated. |
+| StreamTester | [Three-profile screen](stream-profile-screen.md), [Phase 5 benchmark results](../GlidePhaseStreamTester/docs/phase5-benchmark-results.md) | Explore concurrent clients versus total measured payload throughput, alongside maximum startup latency, nominal demand and playback screening for three workloads at nine sampled concurrency tiers, including a historical Akamai-informed three-rate mix with seeded staggered heavy-client starts. The separate earlier benchmark retains its two-run throughput ranges and strict pass counts. No traffic is generated. |
 | ContextHelpResolver | [Pure URL resolver](../ContextHelpResolver/src/index.js), [manifest](../ContextHelpResolver/examples/demo/topics.json), [sample help](../ContextHelpResolver/examples/demo/help/network.html) | The copied pure resolver maps fields to topics with a demo-only origin; the inline display omits independent help window handling. |
 | GlidePhaseLogger | [Captured synthetic log record](logger-sample.log), [configuration and profile defaults](../GlidePhaseLogger/README.md) | Annotated actual file record; nested inclusive severity sets and illustrative profile filtering. The browser does not run Python or write logs. |
 
@@ -51,9 +51,9 @@ From the repository root:
 node Portfolio/tests/verify.cjs
 ```
 
-This dependency-free Node test exercises the actual inline JavaScript with a small DOM stub; it checks all five demos, including the ten earlier benchmark combinations, 24 workload-profile combinations, and four logger profiles. It is not a substitute for a real-browser layout or accessibility test.
+This dependency-free Node test exercises the actual inline JavaScript with a small DOM stub; it checks all five demos, including the ten earlier benchmark combinations, 27 workload-profile combinations, and four logger profiles. It is not a substitute for a real-browser layout or accessibility test.
 
-The example-corpus SmartCrossLinker graphic and the other engineering project thumbnails can be regenerated from the embedded snapshot with Python, NumPy and Matplotlib. The separate corpus-derived README graphics are approved static images and is intentionally not regenerated from the licensed guide in this repo:
+The example-corpus SmartCrossLinker graphic and the other engineering project thumbnails can be regenerated from the embedded snapshot with Python, NumPy and Matplotlib. The separate corpus-derived README graphics are approved static images and are intentionally not regenerated from the licensed guide in this repo:
 
 ```sh
 python Portfolio/tools/render_project_cards.py

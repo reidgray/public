@@ -50,16 +50,28 @@ for(const r of data.bench) for(const mode of ['range','progressive']){
  change('clients',String(r[0]));change('mode',mode);const range=mode==='range';chk('payload',r[range?4:2].toFixed(1)+'–'+r[range?5:3].toFixed(1));chk('passed',r[range?7:6]+'/2');
 }
 const measured=JSON.parse(fs.readFileSync('Portfolio/stream-profile-results.json','utf8'));
-assert.equal(data.workloads.rows.length,24);
+assert.equal(data.workloads.rows.length,27);
 for(const r of measured.results){
  const row=data.workloads.rows.find(x=>x[0]===r.profile&&x[1]===r.clients);
- assert.deepEqual(row,[r.profile,r.clients,r.nominal_mbps,r.max_startup_ms,r.startup_playback_target_met,r.all_started,r.groups.reduce((sum,g)=>sum+g.mean_payload_mbps,0)]);
+ const details=data.workloads.details[r.profile+"-"+r.clients], trials=[r,...measured.mixed_additional_trials.filter(x=>x.profile===r.profile&&x.clients===r.clients)];
+ assert.deepEqual(details.clients,r.group_clients);
+ assert.deepEqual(details.requests,Object.fromEntries(r.groups.map(g=>[g.id,g.requests_started])));
+ assert.deepEqual(details.starts,r.heavy_starts.map(x=>x.dispatch_s));
+ assert.equal(details.passes,trials.filter(x=>x.startup_playback_target_met).length);
+ assert.equal(details.trials,trials.length);
+ if(r.profile==="mixed"){
+   assert.equal(Object.keys(r.group_clients).length,3);assert.equal(details.trials,3);
+   assert(r.heavy_starts.every(x=>x.planned_s>=0&&x.planned_s<3&&x.dispatch_s>=x.planned_s-0.01));
+ }
+ assert.deepEqual(row.slice(0,6),[r.profile,r.clients,r.nominal_mbps,r.max_startup_ms,r.startup_playback_target_met,r.all_started]);
+ assert(Math.abs(row[6]-r.groups.reduce((sum,g)=>sum+g.mean_payload_mbps,0))<1e-9);
  change('workload-clients',String(r.clients));change('workload-profile',r.profile);
- chk('workload-throughput',row[6].toFixed(1));chk('workload-demand',String(r.nominal_mbps));chk('workload-startup',r.max_startup_ms.toFixed(1));chk('workload-status',r.startup_playback_target_met?'Met':'Not met');
+ chk('workload-throughput',row[6].toFixed(1));chk('workload-demand',String(r.nominal_mbps));chk('workload-startup',r.max_startup_ms===null?'Not observed':r.max_startup_ms.toFixed(1));chk('workload-status',r.startup_playback_target_met?'Met':'Not met');
  const segments=elements['workload-chart'].children.filter(e=>e.tag==='polyline');
- assert.equal(segments.length,21);
- for(const profile of ['light','mixed','heavy'])assert.equal(segments.filter(e=>e.attributes['data-profile']===profile).length,7);
+ assert.equal(segments.length,24);
+ for(const profile of ['light','mixed','heavy'])assert.equal(segments.filter(e=>e.attributes['data-profile']===profile).length,8);
  assert(elements['workload-chart'].attributes['aria-label'].includes(row[6].toFixed(1)+' Mbps'));
+ assert(elements['workload-composition'].textContent.includes(details.passes+'/'+details.trials+' trials'));
  assert(elements['workload-chart'].children.some(e=>e.textContent==='Total client payload throughput (Mbps)'));
  const selected=elements['workload-chart'].children.find(e=>e.tag==='circle'&&e.attributes.r==='9');
  const maxThroughput=Math.max(data.workloads.cap,...data.workloads.rows.map(r=>r[6]))*1.1;
@@ -80,4 +92,4 @@ for(const [profile,count,sink] of [['DEVELOPMENT','5 / 5','Console + file'],['ST
 }
 assert.equal((data.burst.filter(r=>r[4])).length,42);
 assert.equal(data.burst.length,280);
-console.log('All five demos passed programmatic interaction tests against a DOM stub; 10 earlier benchmark combinations, 24 three-profile combinations, four help fields, all logging profiles, and threshold/rank changes, semantic-map selection, and excluded-affinity toggling.');
+console.log('All five demos passed programmatic interaction tests against a DOM stub; 10 earlier benchmark combinations, 27 three-profile combinations, four help fields, all logging profiles, and threshold/rank changes, semantic-map selection, and excluded-affinity toggling.');

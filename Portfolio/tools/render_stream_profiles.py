@@ -22,12 +22,12 @@ args = parser.parse_args()
 data = json.loads(args.results.read_text())
 rows, info = data["results"], data["experiment"]
 profiles = [("light", "Light · 0.5 Mbps", "#76f7ff"),
-            ("mixed", "Mixed · 50/50", "#ffc76e"),
-            ("heavy", "Heavy · 8 Mbps", "#f7a1b9")]
+            ("mixed", "Mixed · 3 rates", "#ffc76e"),
+            ("heavy", "Heavy · 2.5 Mbps", "#f7a1b9")]
 bg, fg, muted = "#1b3047", "#f7fbff", "#d4e2ef"
 fig = plt.figure(figsize=(7.2, 4.1), dpi=160, facecolor=bg)
-fig.text(.055, .91, "Concurrent clients vs. throughput", fontsize=20, weight="bold", color=fg)
-fig.text(.055, .847, f'{info["shaped_mbps"]:.0f} Mbps shaped loopback · {info["startup_limit_ms"]} ms startup target',
+fig.text(.055, .91, "Concurrent Clients, Different Bitrates", fontsize=18.5, weight="bold", color=fg)
+fig.text(.055, .847, f'{info["shaped_mbps"]:.0f} Mbps shaped loopback · {info["startup_limit_ms"]} ms startup target · 5s screen',
          fontsize=11, color=muted)
 ax = fig.add_axes([.13, .29, .82, .44], facecolor=bg)
 tiers, cap = info["tiers"], info["shaped_mbps"]
@@ -35,7 +35,7 @@ max_mbps = max(cap, max(aggregate_mbps(r) for r in rows))
 ax.set_xlim(0, max_mbps * 1.10)
 ax.set_yscale("log", base=2)
 ax.set_ylim(tiers[0] / 1.20, tiers[-1] * 1.23)
-ax.yaxis.set_major_locator(FixedLocator(tiers))
+ax.yaxis.set_major_locator(FixedLocator([n for n in tiers if n & (n-1) == 0]))
 ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: str(int(y))))
 ax.set_xlabel("Total client payload throughput (Mbps)", color=fg, fontsize=10, labelpad=6)
 ax.set_ylabel("Concurrent clients (log₂ scale)", color=fg, fontsize=10, labelpad=4)
@@ -65,7 +65,7 @@ handles = [Line2D([0], [0], color=c, lw=2.2, label=label) for _, label, c in pro
 fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.53, .805), ncol=3,
            frameon=False, fontsize=9.2, labelcolor=fg)
 fig.text(.055, .102, "●  Startup + playback target met    ×  Target not met", fontsize=9.8, color=fg, weight="medium")
-fig.text(.055, .045, "5-second single-run screen; not qualified production capacity.", fontsize=8.6, color=muted)
+fig.text(.055, .045, "Mix: 17/47/36% at 0.5/1.5/2.5 Mbps · randomized heavy starts.", fontsize=8.5, color=muted)
 args.output.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(args.output, facecolor=bg, dpi=160)
 plt.close(fig)
