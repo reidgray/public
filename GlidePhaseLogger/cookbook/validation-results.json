@@ -1,0 +1,116 @@
+{
+  "platform": "Linux",
+  "python": "3.12.16",
+  "passed": 12,
+  "total": 12,
+  "scenarios": {
+    "development": {
+      "status": "PASS",
+      "evidence": {
+        "debug_delivered": true,
+        "normal_files": 1,
+        "safe_metric_and_exception_class": true,
+        "raw_exception_present": false
+      }
+    },
+    "standard": {
+      "status": "PASS",
+      "evidence": {
+        "debug_suppressed": true,
+        "stderr_records": 1,
+        "log_directory_created": false
+      }
+    },
+    "production": {
+      "status": "PASS",
+      "evidence": {
+        "quiet_normal_files": 0,
+        "critical_files": 1,
+        "durability": "SYNC",
+        "critical_persistence_required": true
+      }
+    },
+    "diskless": {
+      "status": "PASS",
+      "evidence": {
+        "successful_critical_records": 1,
+        "failed_run_exit": 2,
+        "storage_objects_constructed": 0,
+        "log_directory_created": false
+      }
+    },
+    "off": {
+      "status": "PASS",
+      "evidence": {
+        "critical_suppressed": true,
+        "stderr_records": 0,
+        "log_directory_created": false
+      }
+    },
+    "temporary-verbosity": {
+      "status": "PASS",
+      "evidence": {
+        "temporary_debug_records": 1,
+        "restored_level": "INFO",
+        "restored_detail": "STANDARD"
+      }
+    },
+    "rotation-retention": {
+      "status": "PASS",
+      "evidence": {
+        "line_rotation_retained_files": 2,
+        "line_rotation_retained_records": 3,
+        "prior_session_preserved": true,
+        "byte_rotation_files": 3,
+        "byte_rotation_records": 100,
+        "byte_limit": 4096
+      }
+    },
+    "destination-failure": {
+      "status": "PASS",
+      "evidence": {
+        "stdout_disposition": "RECOVERED",
+        "fallback_console": true,
+        "delivery_failures": 1,
+        "invalid_file_destination_exit": 2
+      }
+    },
+    "recovery-after-failure": {
+      "status": "PASS",
+      "evidence": {
+        "application_exit": 2,
+        "recovery_records": 1,
+        "recovery_file_present": true,
+        "raw_exception_present": false
+      }
+    },
+    "monitor-health": {
+      "status": "PASS",
+      "evidence": {
+        "disposition": "PARTIAL",
+        "close_ok": false,
+        "status": "DEGRADED",
+        "pending_records": 0,
+        "dropped_records": 1,
+        "shutdown_dropped_records": 1,
+        "shutdown_failed": true,
+        "critical_persistence_failed": true
+      }
+    },
+    "cli-configuration": {
+      "status": "PASS",
+      "evidence": {
+        "invalid_configurations_rejected": 3,
+        "explicit_opt_out_exit": 7,
+        "disk_fallback_allowed": true
+      }
+    },
+    "supervisor": {
+      "status": "PASS",
+      "evidence": {
+        "child_timeout_detected": true,
+        "fixture_timeout_seconds": 0.25
+      }
+    }
+  }
+}

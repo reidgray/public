@@ -109,7 +109,7 @@ On a sink failure, the logger attempts a sanitized stderr fallback when another 
 
 ## Production deployment controls
 
-See [OPERATIONS.md](OPERATIONS.md) for mandatory stdout/stderr drainage, supervisor deadlines, filesystem quotas, retention across sessions, and the limits of synchronous I/O.
+See the [Operations Guide](OPERATIONS.md) for profile selection, mandatory stdout/stderr drainage, supervisor deadlines, filesystem quotas, retention across sessions, and the limits of synchronous I/O. The [Configuration Cookbook](cookbook/README.md) provides executable, validated operator scenarios.
 
 ## Security contract
 
