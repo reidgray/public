@@ -1,0 +1,59 @@
+site_name: GlidePhase | Writing Samples
+site_description: Cloud Numerics — a technical writing sample by Reid Gray.
+site_url: https://reidgray.github.io/public/WritingSamples/CloudNumerics/
+repo_url: https://github.com/reidgray/public
+repo_name: reidgray/public
+docs_dir: ../../WritingSamples/CloudNumerics
+site_dir: site
+use_directory_urls: true
+exclude_docs: |
+  .DS_Store
+  **/.DS_Store
+nav:
+  - Cloud Numerics: README.md
+  - MOVEit Connector: https://reidgray.github.io/public/WritingSamples/MuleSoftConnector/
+  - Portfolio home: https://reidgray.github.io/public/
+
+theme:
+  name: material
+  font: false
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - toc.follow
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2-3
+  - pymdownx.magiclink
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+hooks:
+  - hooks.py
+
+validation:
+  links:
+    anchors: warn
+    not_found: warn
