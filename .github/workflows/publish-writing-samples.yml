@@ -60,6 +60,7 @@ jobs:
               <ul>
                 <li><a href="Portfolio/">Interactive engineering demonstrations</a></li>
                 <li><a href="WritingSamples/MuleSoftConnector/">MOVEit Transfer Connector for Mule 4</a></li>
+                <li><a href="WritingSamples/CloudNumerics/">Microsoft Codename "Cloud Numerics"</a></li>
               </ul>
               <p><a href="https://github.com/reidgray/public/tree/main/WritingSamples">Browse the writing sample repository</a></p>
             </main>

@@ -10,7 +10,7 @@ These samples reflect my experience working directly with or on engineering team
 
 | Writing sample | Technical domain | Content type | Technical coverage |
 |---|---|---|---|
-| [Microsoft Codename "Cloud Numerics"](./CloudNumerics/) | Distributed computing and cloud HPC | Developer guide | C#, .NET, distributed arrays, parallel programming, numerical computing, and Azure deployment |
+| [Microsoft Codename "Cloud Numerics"](https://reidgray.github.io/public/WritingSamples/CloudNumerics/)<br>[Source](./CloudNumerics/) | Distributed computing and cloud HPC | Developer guide | C#, .NET, distributed arrays, parallel programming, numerical computing, and Azure deployment |
 | [MOVEit Transfer Connector for Mule 4](./MuleSoftConnector/) | Enterprise integration and secure file transfer | Developer and integration guide | API operations, OAuth 2.0, authentication, streaming, data transformations, and integration workflows |
 | [Vividon Load Tester — User Guide](./VividonLoadTester/) | High-performance systems and networking | Engineering and operations guide | Distributed load generation, TCP/IP, UDP, streaming media, test configuration, and performance analysis |
 
