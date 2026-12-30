@@ -11,7 +11,7 @@ from pygments.formatters import HtmlFormatter
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "WritingSamples" / "CloudNumerics"
 URL = "https://reidgray.github.io/public/WritingSamples/CloudNumerics/"
-SOURCE_URL = "https://github.com/reidgray/public/blob/main/WritingSamples/CloudNumerics/README.md"
+SOURCE_URL = "https://github.com/reidgray/public/blob/main/WritingSamples/CloudNumerics/CloudNumerics.md"
 TITLE = 'Microsoft Codename "Cloud Numerics"'
 DESCRIPTION = ("Original developer guide by Reid Gray covering C#, .NET, distributed arrays, "
                "numerical computing, parallel programming, and deployment on Windows Azure.")
@@ -190,7 +190,7 @@ class Verify(HTMLParser):
             self.list_stack.pop()
 
 def main():
-    original = (SAMPLE / "README.md").read_text(encoding="utf-8").replace(PUBLISHED_LINK+"\n\n", "")
+    original = (SAMPLE / "CloudNumerics.md").read_text(encoding="utf-8").replace(PUBLISHED_LINK+"\n\n", "")
     normalized, expected_steps = normalize_ordered_lists(original)
     prepared = NOTE.sub(format_notes, normalized)
     md = markdown.Markdown(

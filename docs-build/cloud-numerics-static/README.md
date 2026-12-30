@@ -1,6 +1,7 @@
 # Cloud Numerics static HTML
 
-The source remains `WritingSamples/CloudNumerics/README.md`, with original images in
+The article source is `WritingSamples/CloudNumerics/CloudNumerics.md`; `README.md` is the
+portfolio landing page. Original images are in
 `images/`. Generate the adjacent `index.html` locally from the repository root:
 
 ```sh
