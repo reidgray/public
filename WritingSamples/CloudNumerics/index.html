@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Codename &quot;Cloud Numerics&quot; | Reid Gray</title>
+<meta name="description" content="Original developer guide by Reid Gray covering C#, .NET, distributed arrays, numerical computing, parallel programming, and deployment on Windows Azure.">
+<link rel="canonical" href="https://reidgray.github.io/public/WritingSamples/CloudNumerics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft Codename &quot;Cloud Numerics&quot;">
+<meta property="og:description" content="Original developer guide by Reid Gray covering C#, .NET, distributed arrays, numerical computing, parallel programming, and deployment on Windows Azure.">
+<meta property="og:url" content="https://reidgray.github.io/public/WritingSamples/CloudNumerics/">
+<meta property="og:image" content="https://reidgray.github.io/public/WritingSamples/CloudNumerics/images/numerics-azure.jpg">
+<meta property="og:image:alt" content="Original Cloud Numerics diagram showing the Windows Azure execution architecture.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microsoft Codename &quot;Cloud Numerics&quot;">
+<meta name="twitter:description" content="Original developer guide by Reid Gray covering C#, .NET, distributed arrays, numerical computing, parallel programming, and deployment on Windows Azure.">
+<meta name="twitter:image" content="https://reidgray.github.io/public/WritingSamples/CloudNumerics/images/numerics-azure.jpg">
+<style>
+:root{color-scheme:light;--ink:#262b32;--muted:#53606f;--line:#dce1e7;--surface:#f6f8fa;--accent:#2156a5;--sidebar:19.5rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.25rem}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.16em}a:hover{color:#153d78}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem 1rem;z-index:5}.skip:focus{top:1rem}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-right:1px solid var(--line);padding:1.5rem 1.15rem;scrollbar-width:thin}
+.portfolio-link{display:inline-block;font-size:.82rem;font-weight:600;color:var(--accent);margin-bottom:1.3rem;text-decoration:none}
+.toc-label{margin:0 0 .65rem;font-size:1rem;font-weight:650;color:#222c38}
+.toc-label:focus-visible{outline:2px solid var(--accent)}
+.toc-list,.toc-list ul{list-style:none;margin:0;padding:0}
+.toc-list ul{margin-left:.9rem;border-left:1px solid #d8dfe8;padding-left:.65rem}
+.toc-list li{margin:.12rem 0}
+.toc-list a{display:block;padding:.3rem .42rem;font-size:.84rem;line-height:1.4;color:#3d4c5e;text-decoration:none;border-radius:3px}
+.toc-list>li>a{font-weight:600;color:#243449}
+.toc-list a:hover{background:#e8edf3;color:#153d78}
+.toc-list a[aria-current="location"]{color:#154785;background:#e1ebf7;font-weight:650;box-shadow:inset 3px 0 #2156a5}
+main{min-width:0;width:100%;max-width:68rem;margin:0 auto;padding:2rem clamp(1.1rem,4vw,3.7rem) 4rem}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 .85rem;font-size:.82rem;color:var(--muted)}
+.eyebrow a{font-weight:500}
+article h1{font-size:clamp(1.8rem,3.15vw,2.3rem);line-height:1.22;font-weight:600;letter-spacing:-.025em;margin:.1rem 0 1.4rem;border-bottom:1px solid var(--line);padding-bottom:.85rem}
+article h2{font-size:1.55rem;line-height:1.3;margin:2.35rem 0 .8rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+article h3{font-size:1.21rem;line-height:1.35;margin:1.75rem 0 .65rem;font-weight:650}
+article h4{font-size:1.04rem;margin:1.3rem 0 .6rem;font-weight:650}
+article p{margin:0 0 .95rem}article ul,article ol{padding-left:1.6rem;margin:0 0 1rem}article li{margin:.25rem 0}article li>p{margin:.45rem 0}article li ul,article li ol{margin:.2rem 0 .4rem}
+article img{display:block;max-width:100%;height:auto;margin:.8rem 0;object-fit:contain}
+article blockquote{border-left:3px solid var(--line);color:var(--muted);margin:1rem 0;padding:.1rem 1rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:1rem 0 1.3rem}
+article table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.5}
+article th,article td{border:1px solid var(--line);padding:.6rem .7rem;vertical-align:top;text-align:left}
+article th{background:#e9eef3;color:#273748;font-weight:650}
+article tbody tr:nth-child(even){background:#f8fafb}
+article code,article pre{font: .89rem/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+article :not(pre)>code{background:#eef1f4;padding:.12rem .3rem;border-radius:3px}
+article pre{margin:0;padding:1rem;overflow-x:auto;max-width:100%;white-space:pre;tab-size:4;overflow-wrap:normal}
+article .highlight{margin:1rem 0;border:1px solid var(--line);border-radius:5px;background:#f6f8fa;min-width:0}
+.admonition{margin:1rem 0 1.2rem;padding:.8rem 1rem .7rem;border:1px solid #cbd9ea;border-left:4px solid #4777ad;background:#f3f7fc;border-radius:3px}
+.admonition-title{font-weight:650;color:#213e65;margin-bottom:.3rem}
+.admonition p:last-child{margin-bottom:0}
+#toc-toggle{display:none}
+@media(max-width:800px){
+ .layout{display:block}.sidebar{height:auto;position:static;padding:1rem;max-height:none;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ .portfolio-link{margin-bottom:.55rem}.toc-label{display:none}
+ #toc-toggle{display:block;border:1px solid #c8d2df;color:#243449;background:#fff;font:inherit;font-weight:600;border-radius:4px;padding:.48rem .7rem;width:100%;text-align:left;cursor:pointer}
+ .toc-list{margin-top:.6rem;max-height:50vh;overflow-y:auto}.toc-list[hidden]{display:none}
+ main{padding:1.35rem 1rem 3rem}.eyebrow{margin-bottom:.7rem}article h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.layout{display:block}.sidebar,.eyebrow,.skip{display:none}main{max-width:none;padding:0}article h2,article h3{break-after:avoid}article img,article table,article pre{break-inside:avoid}article pre{white-space:pre-wrap}}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to article</a>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="portfolio-link" href="../../">GlidePhase writing portfolio</a>
+    <nav aria-label="Table of contents">
+      <div class="toc-label">Table of Contents</div>
+      <button type="button" id="toc-toggle" aria-controls="toc-list" aria-expanded="true">Table of Contents</button>
+      <ul class="toc-list" id="toc-list">
+<li><a href="#providing-feedback-and-getting-support">Providing Feedback and Getting Support</a></li>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#feature-summary">Feature Summary</a></li>
+<li><a href="#application-and-library-architecture">Application and Library Architecture</a><ul>
+<li><a href="#cloud-numerics-mathematical-libraries-for-net">Cloud Numerics Mathematical Libraries for .NET</a></li>
+<li><a href="#cloud-numerics-distributed-array-algorithm-and-runtime-libraries">Cloud Numerics Distributed Array, Algorithm, and Runtime Libraries</a></li>
+<li><a href="#cloud-numerics-project-template">Cloud Numerics Project Template</a></li>
+<li><a href="#cloud-numerics-deployment-utility">Cloud Numerics Deployment Utility</a></li>
+</ul></li>
+<li><a href="#modes-of-use">Modes of Use</a><ul>
+<li><a href="#run-a-distributed-or-serial-application-locally">Run a Distributed or Serial Application Locally</a></li>
+<li><a href="#running-on-azure-with-numerics-runtime">Running on Azure (with Numerics Runtime)</a></li>
+</ul></li>
+<li><a href="#software-and-platform-requirements">Software and Platform Requirements</a><ul>
+<li><a href="#os-requirements-for-local-development-system">OS Requirements (for Local Development System)</a></li>
+<li><a href="#application-and-sdk-requirements-installed-on-local-development-system">Application and SDK Requirements (Installed on Local Development System)</a></li>
+<li><a href="#windows-azure-specific-requirements">Windows Azure-Specific Requirements</a></li>
+</ul></li>
+<li><a href="#install-cloud-numerics-software">Install Cloud Numerics Software</a></li>
+<li><a href="#download-the-lab-distribution-package">Download the Lab Distribution Package</a></li>
+<li><a href="#install-the-software">Install the Software</a></li>
+<li><a href="#guidelines-for-developing-locally-and-launching-on-azure">Guidelines for Developing Locally and Launching on Azure</a><ul>
+<li><a href="#step-1-develop-and-run-locally">Step 1: Develop and Run Locally</a></li>
+<li><a href="#step-2-prepare-the-distributed-application-for-azure">Step 2: Prepare the Distributed Application for Azure</a></li>
+<li><a href="#step-3-launch-the-deployment">Step 3: Launch the Deployment</a></li>
+<li><a href="#last-steps-get-filter-and-visualize-results">Last Steps: Get, Filter, and Visualize Results</a></li>
+</ul></li>
+<li><a href="#get-a-windows-azure-subscription">Get a Windows Azure Subscription</a></li>
+<li><a href="#run-a-distributed-application-locally">Run a Distributed Application Locally</a></li>
+<li><a href="#build-and-run-your-application">Build and Run Your Application</a><ul>
+<li><a href="#specifying-the-number-of-cores-to-run-on">Specifying the Number of Cores to Run On</a></li>
+</ul></li>
+<li><a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a><ul>
+<li><a href="#summary-of-steps">Summary of Steps</a></li>
+<li><a href="#step-1-get-an-azure-subscription-id">Step 1: Get an Azure Subscription ID</a></li>
+<li><a href="#step-2-create-a-cloud-numerics-project-and-launch-the-cloud-numerics-deployment-utility">Step 2: Create a Cloud Numerics Project and Launch the Cloud Numerics Deployment Utility</a></li>
+<li><a href="#step-3-configure-your-azure-service-account">Step 3: Configure Your Azure Service Account</a></li>
+<li><a href="#step-4-specify-cluster-sign-in-information-and-specify-number-of-nodes">Step 4: Specify Cluster Sign-in Information and Specify Number of Nodes</a></li>
+<li><a href="#step-5-manage-your-sql-azure-storage-service">Step 5: Manage Your SQL Azure Storage Service</a></li>
+<li><a href="#step-6-create-configure-and-deploy-a-cloud-numerics-cluster">Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster</a></li>
+<li><a href="#step-7-submit-a-job-and-view-its-status-and-output">Step 7: Submit a Job and View Its Status and Output</a><ul>
+<li><a href="#submit-a-job">Submit a Job</a></li>
+<li><a href="#get-job-status-from-the-azure-hpc-scheduler-web-portal">Get Job Status from the Azure HPC Scheduler Web Portal</a></li>
+</ul></li>
+<li><a href="#final-step-get-job-results-data">Final Step: Get Job Results Data</a></li>
+</ul></li>
+<li><a href="#extracting-and-viewing-the-function-library-reference-help">Extracting and Viewing the Function Library Reference Help</a></li>
+<li><a href="#convert-existing-c-application-to-use-cloud-numerics">Convert Existing C# Application to Use Cloud Numerics</a></li>
+<li><a href="#simple-examples">Simple Examples</a></li>
+<li><a href="#simple-serial-examples">Simple Serial Examples</a></li>
+<li><a href="#simple-distributed-example">Simple Distributed Example</a></li>
+</ul>
+    </nav>
+  </aside>
+  <main id="content">
+    <div class="eyebrow"><span>Technical writing sample</span><a href="https://github.com/reidgray/public/blob/main/WritingSamples/CloudNumerics/README.md">Markdown source on GitHub</a></div>
+    <article>
+<h1 id="microsoft-codename-cloud-numerics">Microsoft Codename "Cloud Numerics"</h1>
+<p><strong>Original author:</strong> Reid Gray, Microsoft Codename "Cloud Numerics" Lab</p>
+<p><strong>Original publication:</strong> <a href="https://learn.microsoft.com/en-us/archive/technet-wiki/5993.microsoft-codename-cloud-numerics">Microsoft TechNet Wiki — Microsoft Codename "Cloud Numerics" (Microsoft Learn archive)</a></p>
+<p><em>My original work. Microsoft and other applicable rights holders retain their respective rights. The original illustrations are credited to Microsoft Codename "Cloud Numerics" Lab.</em></p>
+<p><a href="http://www.microsoft.com/en-us/sqlazurelabs/labs/numerics.aspx">Microsoft codename “Cloud Numerics” lab</a> (also referred to as “Cloud Numerics”) was a numerical and data analytics library for data scientists, quantitative analysts, and others who write C# applications in Visual Studio. It was a pilot project that adapted StarP's technology into what would become Azure Machine Learning Studio. It enables HPC (High-performance Computing) applications to be scaled out, deployed, and run on Windows Azure.</p>
+<h4 id="providing-feedback-and-getting-support">Providing Feedback and Getting Support</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>For this type of correspondence…</strong></th>
+<th><strong>Use this e-mail address…</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technical support.</td>
+<td><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;">&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;</a></td>
+</tr>
+<tr>
+<td>Product feedback, product documentation feedback, feature suggestions, and general observations.</td>
+<td><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#102;&#101;&#101;&#100;&#98;&#97;&#99;&#107;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;">&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#102;&#101;&#101;&#100;&#98;&#97;&#99;&#107;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;</a></td>
+</tr>
+<tr>
+<td>Specific issues observed with steps to reproduce them.</td>
+<td><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#98;&#117;&#103;&#115;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;">&#99;&#110;&#117;&#109;&#101;&#114;&#105;&#99;&#115;&#45;&#98;&#117;&#103;&#115;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview">Overview</h2>
+<p>This section includes the following topics:</p>
+<ul>
+<li><a href="#feature-summary">Feature Summary</a></li>
+<li><a href="#application-and-library-architecture">Application and Library Architecture</a></li>
+<li><a href="#modes-of-use">Modes of Use</a></li>
+</ul>
+<h2 id="feature-summary">Feature Summary</h2>
+<p>Microsoft “Cloud Numerics” provides:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Feature</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A .NET solution to scale out numerical and data-analytics applications to Windows Azure.</td>
+<td>This lab solution enables you to: <br>- Run applications that work on “big data” or are computationally intensive.<br>- Leverage and extend a programming paradigm that allows you to develop applications that execute across multiple nodes.<br>- Run applications over all your available Windows Azure nodes. This lab exercised a subset of array math functions over 32 Windows Azure nodes (256 cores).</td>
+</tr>
+<tr>
+<td>Comprehensive math, array, and algorithm libraries.</td>
+<td>These libraries include: <br>- Numerical methods that work on distributed data structures.<br>- Mathematics, statistics, linear algebra, signal processing, and time series analysis coverage.</td>
+</tr>
+<tr>
+<td>A distributed runtime library.</td>
+<td>This runtime library features: <br>- Distributed or local <em>n</em>-dimensional arrays and associated operations on either a local multi-core system or Windows Azure.<br>- A programming model that shields end-users from the complexities of developing distributed, multi-node applications.</td>
+</tr>
+<tr>
+<td>Ability to run distributed applications on a local development machine.</td>
+<td>This local distributed programming experience facilitates developing and running distributed applications that exercise the same code on your multi-core PC that would run on Windows Azure clusters. <br>A local programming experience has the following benefits:<br><br>- You can develop, debug, and refine code before you deploy it to Windows Azure.<br>- Only one codebase is required to run both locally and on Windows Azure.</td>
+</tr>
+<tr>
+<td>A configuration utility, Visual Studio project template, and workflow for deploying applications to Windows Azure.</td>
+<td>This utility enables you to make application deployment cluster configuration settings from the development machine, publish them to Windows Azure along with associated infrastructure and dependencies, and submit your code as a job to be run on Windows Azure.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="application-and-library-architecture">Application and Library Architecture</h2>
+<p>The following components comprise the “Cloud Numerics” lab:</p>
+<ul>
+<li>Mathematics, statistics, and numerics libraries for .NET.</li>
+<li>Distributed array and algorithm libraries for .NET.</li>
+<li>A GUI-driven utility for deploying and running .NET applications on Azure.</li>
+<li>A Visual Studio project type that includes a project template, a sample application, and logic for configuring and deploying your application to Windows Azure.</li>
+</ul>
+<h3 id="cloud-numerics-mathematical-libraries-for-net">Cloud Numerics Mathematical Libraries for .NET</h3>
+<p>The table that follows lists the "Cloud Numerics" Mathematical Libraries for .NET.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Namespace</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numerics.Math</td>
+<td>Elementary mathematics methods, operators, query methods, transformations, array manipulators, and reductions.</td>
+</tr>
+<tr>
+<td>Numerics.LinearAlgebra</td>
+<td>Algorithms and techniques for matrix operations, decompositions, and solvers of systems of linear equations.</td>
+</tr>
+<tr>
+<td>Numerics.Signal</td>
+<td>Thresholds, windowing, filter design, impulse response filters, and transfer functions.</td>
+</tr>
+<tr>
+<td>Numerics.Statistics</td>
+<td>Probability density, probability distribution, statistical inference and regression, data processing, machine learning, and descriptive statistics functions.</td>
+</tr>
+<tr>
+<td>Numerics.TimeSeries</td>
+<td>Analysis, forecast, estimation, and moving average functions.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cloud-numerics-distributed-array-algorithm-and-runtime-libraries">Cloud Numerics Distributed Array, Algorithm, and Runtime Libraries</h3>
+<p>The table that follows lists the "Cloud Numerics" Distributed Array and Runtime Libraries for .NET.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Namespace</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numerics</td>
+<td>The Numerics namespace encapsulates the runtime engine. It includes initialization, shutdown, status, and basic primitive data types.</td>
+</tr>
+<tr>
+<td>Numerics.Local</td>
+<td>Local (non-distributed) <em>n</em>-dimensional arrays and array operations.</td>
+</tr>
+<tr>
+<td>Numerics.Distributed</td>
+<td>Distributed (locally or on Windows Azure) <em>n</em>-dimensional arrays and array operations.</td>
+</tr>
+<tr>
+<td>Numerics.Distributed.IO</td>
+<td>Reading and writing arrays to and from stable storage such as: <br>- CSV files<br>- Azure Blobs<br>- Hadoop distributed file system sequences (HDFS)</td>
+</tr>
+<tr>
+<td>Numerics.DataParallelOps</td>
+<td>Methods for controlling and performing “embarrassingly parallel” data parallel operations over distributed arrays.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cloud-numerics-project-template">Cloud Numerics Project Template</h3>
+<p><img alt="Visual Studio project with annotated components" src="images/visual-studio-project-callouts.jpg"></p>
+<h3 id="cloud-numerics-deployment-utility">Cloud Numerics Deployment Utility</h3>
+<p><img alt="Visual Studio project and deployment utility" src="images/visual-studio-project-deployment-utility.png"></p>
+<h2 id="modes-of-use">Modes of Use</h2>
+<p>“Cloud Numerics” has the following primary modes of use:</p>
+<ul>
+<li>Running a Distributed or Serial Application Locally</li>
+<li>Running on Azure</li>
+</ul>
+<h3 id="run-a-distributed-or-serial-application-locally">Run a Distributed or Serial Application Locally</h3>
+<p>As outlined in the following figure:</p>
+<p><img alt="Cloud Numerics local execution architecture" src="images/numerics-local.jpg"></p>
+<p>Running locally using the Numerics.Runtime provides the following functionality:</p>
+<ul>
+<li>Access from .NET applications and calling routines to a library of numerical algorithms ranging from simple math to advanced statistics to linear algebra and signal processing.</li>
+<li>Distributed and non-distributed <em>n</em>-dimensional arrays and the operators and functions to manipulate them.</li>
+<li>Ability to spread out your computation as well as your data over many cores in Single Instruction Multiple Data (SIMD) fashion.</li>
+<li>Ability to invoke user-defined methods in parallel in Single Program Multiple Data (SPMD) fashion using the Apply Framework.</li>
+<li>A development environment where you can design, test, and iterate over your algorithms before you deploy and scale them out on Azure.</li>
+</ul>
+<p>To leverage the "Cloud Numerics" libraries and distributed array data while running locally:</p>
+<ol>
+<li>Follow the steps to run a sample program in the section titled <a href="#run-a-distributed-application-locally">Run a Distributed Application Locally</a>.</li>
+<li>Modify the sample program, or copy a distributed example over the sample program, build it, and run it.</li>
+<li>View the precompiled example programs in the <a href="http://connect.microsoft.com/site1267/Microsoft%20Codename%20Cloud%20Numerics">Cloud Numerics API reference</a> and in the <a href="#simple-examples">Simple Examples</a> section of this wiki.</li>
+<li>See the blog post titled <a href="http://blogs.msdn.com/b/cloudnumerics/archive/2012/01/20/using-data.aspx">Using Data</a> for tips and code examples helpful for working with, casting, and loading arrays.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You must initialize a Numerics.Runtime session to have access to distributed arrays.</p>
+</div>
+<h3 id="running-on-azure-with-numerics-runtime">Running on Azure (with Numerics Runtime)</h3>
+<p>As outlined in the following figure:</p>
+<p><img alt="Cloud Numerics Azure execution architecture" src="images/numerics-azure.jpg"></p>
+<p>Running "Cloud Numerics" projects on Windows Azure provides the following functionality:</p>
+<ul>
+<li>Access from .NET applications and calling routines to a library of numerical algorithms ranging from simple math to advanced statistics to linear algebra and signal processing.</li>
+<li>Distributed and non-distributed <em>n</em>-dimensional arrays and the operators and functions to manipulate them.</li>
+<li>Ability to spread out your computation as well as your data in Single Instruction Multiple Data (SIMD) fashion.</li>
+<li>Ability to invoke user-defined methods in parallel in Single Program Multiple Data (SPMD) fashion using the Apply Framework.</li>
+<li>Ability to scale out Azure cloud compute and Azure SQL storage resources on demand.</li>
+<li>Access to large-scale staging, backup, or production environment resources, which can access SQL Azure data.</li>
+</ul>
+<p>To leverage the "Cloud Numerics" libraries using either serial or distributed array data while running on Azure:</p>
+<ol>
+<li>Follow the steps to run a sample program in the section titled <a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a>.</li>
+<li>Modify the sample program, or copy a distributed example over the sample program, build it, and run it.</li>
+<li>View the precompiled example programs in the <a href="https://connect.microsoft.com/site1267/Microsoft%20Codename%20Cloud%20Numerics">Cloud Numerics function library reference help</a> and in the section titled <a href="#simple-examples">Simple Examples</a>.</li>
+<li>See the blog post titled <a href="http://blogs.msdn.com/b/cloudnumerics/archive/2012/01/20/using-data.aspx">Using Data</a> for tips and example code helpful for working with, casting, and loading arrays, and creating arrays from Windows Azure blob storage.</li>
+</ol>
+<h2 id="software-and-platform-requirements">Software and Platform Requirements</h2>
+<p>This section contains the software and platform requirements for using the "Cloud Numerics" libraries for the following modes of use:</p>
+<ul>
+<li>Local distributed mode</li>
+<li>Distributed mode on Windows Azure</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The "Cloud Numerics Lab" runs on 64-bit platforms and requires 64-bit applications. When choosing applications from the download site, select the x64 version (not the x86 version) for all of the application and SDK prerequisites.</p>
+</div>
+<h3 id="os-requirements-for-local-development-system">OS Requirements (for Local Development System)</h3>
+<p>You must have one of the following operating systems installed on your local development system to use the "Cloud Numerics" Lab:</p>
+<ul>
+<li>Windows 7 Home Premium (x64)</li>
+<li>Windows 7 Professional (x64)</li>
+<li>Windows 7 Ultimate (x64)</li>
+</ul>
+<h3 id="application-and-sdk-requirements-installed-on-local-development-system">Application and SDK Requirements (Installed on Local Development System)</h3>
+<p>These requirements satisfy both:</p>
+<ul>
+<li>Local distributed mode</li>
+<li>Distributed mode on Windows Azure</li>
+</ul>
+<p>To run code that uses “Cloud Numerics” libraries on the Windows Azure cloud, ensure that you have the following software installed on your local development machine. Portions of this software, which you will install locally, will be bundled up as part of the package you deploy to your Windows Azure cluster.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before you install these, ensure that you uninstall the earlier superseded Azure and Windows HPC packages (historical cross-reference; target no longer present).</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Required Software</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual Studio 2010 (SP1 or later) Professional or Ultimate Edition x64</td>
+<td>You develop your C# application and deploy your Azure package containing this application to the cloud using Visual Studio.</td>
+</tr>
+<tr>
+<td>Windows Azure SDK 1.7 x64</td>
+<td>The Windows Azure SDK installs the following pieces: <br>- Windows Azure Authoring Tools<br>- Windows Azure Emulator<br>- Windows Azure SDK<br>- Windows Azure Libraries for .NET 1.7<br>- Windows Azure Tools for Microsoft Visual Studio 2010<br><br><a href="http://www.windowsazure.com/en-us/develop/net/">http://www.windowsazure.com/en-us/develop/net/</a><br><br><strong>Note:</strong> For this lab release, you must install the Windows Azure SDK in the default destination folder. The Windows Azure SDK installer fills in the “Install to” field with a directory path from your local development machine. This is considered the default destination folder.</td>
+</tr>
+<tr>
+<td>Windows Azure HPC Scheduler SDK 1.7 x64</td>
+<td>All jobs are run through the Windows Azure HPC Scheduler. <br><a href="http://go.microsoft.com/fwlink/?LinkId=231893">http://go.microsoft.com/fwlink/?LinkId=231893</a><br><br><strong>Note:</strong> For this lab release, you must install the Windows Azure HPC Scheduler SDK in the default destination folder. The Windows Azure HPC Scheduler SDK installer fills in the “Install to” field with a directory path from your local development machine. This is considered the default destination folder.</td>
+</tr>
+<tr>
+<td>Windows HPC Pack 2008 R2 with SP4 Client Utilities</td>
+<td><a href="http://go.microsoft.com/fwlink/?LinkId=231888">http://go.microsoft.com/fwlink/?LinkId=231888</a><br><br><strong>Note:</strong> For this lab release, you must install Windows HPC Pack 2008 with Client Utilities in the default destination folder. The Windows HPC Pack with Client Utilities installer fills in the “Install to” field with a directory path from your local development machine. This is considered the default destination folder.</td>
+</tr>
+<tr>
+<td>Microsoft HPC Pack 2008 R2 MS-MPI with SP4 redistributable package:</td>
+<td><a href="http://go.microsoft.com/fwlink/?LinkId=231890">http://go.microsoft.com/fwlink/?LinkId=231890</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="windows-azure-specific-requirements">Windows Azure-Specific Requirements</h3>
+<p>This section contains the additional environment-related requirements for using the "Cloud Numerics" libraries.</p>
+<p>The following table lists the additional requirements you need to run your application using the “Cloud Numerics” distributed runtime libraries using the MPI-based local distributed libraries.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Windows Azure subscription</td>
+<td>You need a Windows Azure subscription to run your application in the cloud. You will begin to pay for Windows Azure time only when your cluster is deployed, using one or more cores, and in the created state. <br><br><strong>Note:</strong> You can find instructions on how to get a Windows Azure subscription here: <a href="http://msdn.microsoft.com/en-us/library/windowsazure/gg433024.aspx">http://msdn.microsoft.com/en-us/library/windowsazure/gg433024.aspx</a></td>
+</tr>
+<tr>
+<td>An encrypted password certificate file.</td>
+<td>In order to connect from your local development machine to Azure, you need to generate a .cer file and upload it to your Azure account. You can create this file using the "Cloud Numerics" Deployment Utility included in the “Cloud Numerics” lab product distribution. For details, refer to the section titled <a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a>.</td>
+</tr>
+<tr>
+<td>A gateway client</td>
+<td>Depending on your site IT policy, you might need a gateway client in order to set up a connection with the Azure Storage service. <br><a href="http://www.microsoft.com/en-us/server-cloud/forefront/threat-management-gateway-trial.aspx">http://www.microsoft.com/en-us/server-cloud/forefront/threat-management-gateway-trial.aspx</a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MSDN subscribers can try out Windows Azure at no extra charge. For details, please see: <a href="http://www.microsoft.com/windowsazure/msdn-benefits/">http://www.microsoft.com/windowsazure/msdn-benefits/</a>.</p>
+</div>
+<h2 id="install-cloud-numerics-software">Install Cloud Numerics Software</h2>
+<p>After you satisfy the software and platform requirements, you can install the Microsoft codename “Cloud Numerics” software. Once you install the software on a local machine running Visual Studio, you can deploy and run the sample application supplied as part of the "Cloud Numerics" Visual Studio project deployment template.</p>
+<p>The "Cloud Numerics" installer includes:</p>
+<ul>
+<li>Math, Statistics, and Signal Processing libraries as managed dynamic-link library (DLL) files.</li>
+<li>DLLs for initializing and running jobs on Windows Azure used by the Math, Signal, and Statistics libraries.</li>
+<li>Associated IntelliSense files for the DLLs.</li>
+<li>A project deployment template and utility for deploying your application package to Azure.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Please refer to the release notes for “Cloud Numerics” on the Microsoft Connect download site (<a href="http://connect.microsoft.com/">http://connect.microsoft.com/</a>).</p>
+</div>
+<h2 id="download-the-lab-distribution-package">Download the Lab Distribution Package</h2>
+<p>Once you are registered for the lab, you can download the software from <a href="http://connect.microsoft.com/">http://connect.microsoft.com/</a></p>
+<p>The registration confirmation e-mail contains a hyperlink to the latest “Cloud Numerics” lab distribution media. If you do not yet have a confirmation e-mail, you can get one by registering <a href="https://connect.microsoft.com/continue.aspx?pageType=2&amp;regType=2&amp;cru=%2fsite1267%2fSelfNomination.aspx%3fProgramID%3d7456%26pageType%3d1&amp;cu=">here</a>.</p>
+<h2 id="install-the-software">Install the Software</h2>
+<p>After you satisfy the software and platform requirements, you can install the “Cloud Numerics” software.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can choose to participate in the <a href="https://www.microsoft.com/products/ceip/EN-US/default.mspx">Customer Experience Improvement Program</a> (CEIP) at installation time. To change your participation in the CEIP program from "opt-in" to "opt-out" or from "opt-out" to "opt-in" (after your initial installation session), you must uninstall Microsoft Codename "Cloud Numerics" and reinstall.</p>
+</div>
+<p>To install the “Cloud Numerics” software:</p>
+<ol>
+<li>
+<p>Run the installer.</p>
+<p><img alt="Installer welcome screen" src="images/installer-welcome.png">
+2. Accept the Microsoft Software License Terms.</p>
+<p><img alt="Installer license terms screen" src="images/installer-license.png">
+3. Choose an installation directory.</p>
+<p><img alt="Installer destination directory screen" src="images/installer-destination.png">
+4. Click the <strong>Install</strong> button on the Ready to Install screen. After you see the Installation Complete screen, restart your machine and proceed to the section titled <a href="#run-a-distributed-application-locally">Run a Distributed Application Locally</a> or <a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a>.</p>
+</li>
+</ol>
+<h2 id="guidelines-for-developing-locally-and-launching-on-azure">Guidelines for Developing Locally and Launching on Azure</h2>
+<p>This section outlines the typical programming model and sequence for writing distributed applications.</p>
+<h3 id="step-1-develop-and-run-locally">Step 1: Develop and Run Locally</h3>
+<p>You can develop, test, debug, and refine your application and algorithms on a local development system such as a multiprocessor or multi-core workstation or laptop. This is outlined in the Modes of Use section in the subsection titled Running a Distributed or Serial Application Locally (with Numerics Runtime).</p>
+<ul>
+<li>If you have not already built parallel programming into your code, look for cases where data or execution can be distributed over processors.</li>
+<li>When you run your application in your development environment, you typically exercise your application on smaller sets of computation or data.</li>
+</ul>
+<h3 id="step-2-prepare-the-distributed-application-for-azure">Step 2: Prepare the Distributed Application for Azure</h3>
+<p>Next, you must prepare your application to be run on Azure.</p>
+<ul>
+<li>To ensure the highest performance and to avoid blocking, ensure that all input is read from files or blobs and all output is written to files or blobs. For example, search your program for interactive prompts or methods such as Console.ReadLine. Replace these instances with the appropriate file input functions.</li>
+<li>For guidelines and examples for partitioning your input data, see the blog post titled <a href="http://blogs.msdn.com/b/cloudnumerics/archive/2012/01/20/using-data.aspx">Creating Distributed Arrays from Azure Blobs</a>, or view the examples in the online <a href="#extracting-and-viewing-the-function-library-reference-help">help</a>.</li>
+<li>Ensure that exceptions are suitable for asynchronous execution on Azure.</li>
+<li>Do not generate modal or blocking alert dialogs.</li>
+<li>Non-critical exceptions should log messages rather than stopping program flow.</li>
+<li>Ensure you capture your output data and execution state when catching an exception and before program exit.</li>
+<li>Ensure distributed arrays are not initialized with null input references. Passing null inputs to distributed functions will trigger a null-argument exception (ArgumentNullException).</li>
+</ul>
+<h3 id="step-3-launch-the-deployment">Step 3: Launch the Deployment</h3>
+<p>After you have created and compiled your "Cloud Numerics" project locally, you can switch to Azure simply by selecting a new startup project and by providing your deployment and cluster information using the "Cloud Numerics" Deployment Utility. The "Cloud Numerics" Deployment Utility is detailed in the section titled Run a Distributed Application over an Azure Cluster.</p>
+<h3 id="last-steps-get-filter-and-visualize-results">Last Steps: Get, Filter, and Visualize Results</h3>
+<p>The final step is to get your results data from blob storage, filter it, and visualize it using your favorite visualization tool such as Microsoft Excel.</p>
+<h2 id="get-a-windows-azure-subscription">Get a Windows Azure Subscription</h2>
+<p>You will need a Windows Azure subscription ID when you use the "Cloud Numerics" Deployment Utility to set up your cluster's deployment configuration.</p>
+<p>You can find instructions on how to get an Azure subscription here: <a href="http://www.microsoft.com/windowsazure/offers/">http://www.microsoft.com/windowsazure/offers/</a>.</p>
+<p>To get a free Windows Azure platform trial, navigate to <a href="http://www.microsoft.com/windowsazure/free-trial/">http://www.microsoft.com/windowsazure/free-trial/</a> and sign up for the free trial service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you use a Windows Azure trial subscription, you will be limited to using two Windows Azure nodes for your cluster. Trial subscriptions employ usage quotas for the number of cores you can allocate concurrently (20).</p>
+</div>
+<h2 id="run-a-distributed-application-locally">Run a Distributed Application Locally</h2>
+<p>To get started with “Cloud Numerics” and its associated distributed runtime, you can:</p>
+<ul>
+<li>Use the sample application provided in the project.</li>
+<li>Write your own application.</li>
+<li>Use one of the sample applications provided in this wiki page.</li>
+</ul>
+<h2 id="build-and-run-your-application">Build and Run Your Application</h2>
+<p>To run your distributed application on a local multi-core machine, complete the steps detailed in this section.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default number of cores for running locally is one, which is the easiest to debug as you develop your application. To run on more than one core, see the section titled <a href="#specifying-the-number-of-cores-to-run-on">Specifying the Number of Cores to Run On</a>.</p>
+</div>
+<p>To create a Visual Studio project of type Microsoft Cloud Numerics:</p>
+<ol>
+<li>Open Visual Studio as Administrator.</li>
+<li>
+<p>From the <strong>File</strong> menu, select <strong>New Project</strong>.</p>
+<p>The New Project window displays.
+3. From the <strong>New Project</strong> window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
+<p>Solution Explorer displays a newly created project. By default, the project is named MSCloudNumericsProject.
+4. For this step, you can either:</p>
+<ul>
+<li>Use the sample code shipped with the project (Program.cs).</li>
+<li>Replace the body of the example code in Program.cs with the code example in the section titled <a href="#simple-distributed-example">Simple Distributed Example</a>.</li>
+<li>From the Visual Studio Build menu, select <strong>Build Solution</strong>.</li>
+<li>From Solution Explorer in the Visual Studio IDE, right-click the <strong>MsCloudNumericsApp</strong> subproject and select <strong>Set as Startup Project</strong>.</li>
+<li>In Solution Explorer, right-click <strong>MsCloudNumericsApp</strong>, choose <strong>Debug</strong>, and select <strong>Start New Instance</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>A console window displays the sample application’s output.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you run for the first time in this mode, you might see an access message from Windows Firewall. This occurs in local distributed mode due to interprocess communication between cores on your machine in the form of network calls to localhost. In order for the application to execute, you must grant network access to this application.</p>
+</div>
+<h3 id="specifying-the-number-of-cores-to-run-on">Specifying the Number of Cores to Run On</h3>
+<p>In order to run your application locally on more than one processor core, use the following sequence of steps:</p>
+<ol>
+<li>
+<p>From the Solution Explorer window, right-click the <strong>MsCloudNumericsApp</strong> and select <strong>Properties</strong>.</p>
+<p>The project Properties window displays.
+2. Click the <strong>Debug</strong> tab and click the <strong>external program</strong> option button.</p>
+<p>The Debug tab displays.
+3. In the Start Options frame, type in the number of cores you prefer to run on in the <strong>Command line arguments</strong> text input field.</p>
+<p><img alt="Specifying processor cores for a local application" src="images/choose-number-of-cores.png">
+4. Run your application.</p>
+<ul>
+<li>If your application is already built, right-click <strong>MsCloudNumericsApp</strong>, choose <strong>Debug</strong>, and select <strong>Start New Instance</strong>.</li>
+<li>If you have not yet built your application, follow the instructions in the section titled <a href="#build-and-run-your-application">Build and Run Your Application</a>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</h2>
+<p>This section details the sequence for how to:</p>
+<ul>
+<li>Configure and deploy a "Cloud Numerics" cluster on Windows Azure.</li>
+<li>Run your application or a sample application on the cluster.</li>
+</ul>
+<p>The following table outlines the steps for both deploying "Cloud Numerics" to a cluster and running your distributed application. This process is detailed in the subsections that follow.</p>
+<h3 id="summary-of-steps">Summary of Steps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Steps</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Step 1</strong>: <a href="#step-1-get-an-azure-subscription-id">Get an Azure Subscription ID</a></td>
+<td>You need an Azure Subscription ID to run your application in the Windows Azure cloud. <br><br><strong>Note:</strong> You can find instructions on how to get an Azure subscription in the section titled Get an Azure Subscription and Step 1: Get an Azure Subscription ID.</td>
+</tr>
+<tr>
+<td><strong>Step 2</strong>: <a href="#step-2-create-a-cloud-numerics-project-and-launch-the-cloud-numerics-deployment-utility">Create a Numerics Project and Launch the Azure Deployment Utility</a><br><br><strong>Note:</strong> The Cloud Numerics Deployment Utility prepopulates a Visual Studio project pre-configured for the Mixed Platforms build configuration setting. If you select a platform other than Mixed Platforms in your build properties configuration, this can cause issues when you try to deploy your cluster.</td>
+<td>The Azure Deployment Utility enables you to: <br>- Configure your Azure cluster.<br>- Submit an application to be run as a job on Azure.<br>- Check job status.</td>
+</tr>
+<tr>
+<td><strong>Step 3</strong>: <a href="#step-3-configure-your-azure-service-account">Configure Your Azure Service Account</a></td>
+<td>Provide the username and password for an existing Windows Azure service account where you will create your Azure cluster, or create a new service account. You will also upload a credentials certificate in this step to the Windows Azure Service Portal. This enables the "Cloud Numerics" Deployment Utility to authenticate and interact with the Azure Management Service and the Azure Job Scheduler.</td>
+</tr>
+<tr>
+<td><strong>Step 4</strong>: <a href="#step-4-specify-cluster-sign-in-information-and-specify-number-of-nodes">Specify Cluster Sign-in Information and Specify Number of Nodes</a></td>
+<td>Specify your cluster characteristics such as the number of nodes to run on, or accept the default values.</td>
+</tr>
+<tr>
+<td><strong>Step 5</strong>: <a href="#step-5-manage-your-sql-azure-storage-service">Manage Your SQL Azure Storage Service</a></td>
+<td>Provide the username and password for an existing SQL Azure database or create a new database instance.</td>
+</tr>
+<tr>
+<td><strong>Step 6</strong>: <a href="#step-6-create-configure-and-deploy-a-cloud-numerics-cluster">Create, Configure, and Deploy a Numerics Cluster</a><br><br><strong>Note:</strong> If you are submitting your application to an existing cluster, you can skip this step.</td>
+<td>After you fill in the required fields and choose settings from the various drop-down lists, you can use the Azure Deployment Utility to create, configure, and deploy a new "Cloud Numerics" cluster.</td>
+</tr>
+<tr>
+<td><strong>Step 7</strong>: <a href="#submit-a-job">Submit a Job</a></td>
+<td>To run your .exe file on Azure, you submit it to the Azure Scheduler.</td>
+</tr>
+<tr>
+<td><strong>Step 8</strong>: <a href="#final-step-get-job-results-data">Get Job Results Data</a></td>
+<td>You can get results either through the Azure Deployment Utility or through the Azure Management Console. Results data on jobs run in Azure are output to Azure blob storage.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="step-1-get-an-azure-subscription-id">Step 1: Get an Azure Subscription ID</h3>
+<p>To get your Azure subscription ID:</p>
+<ol>
+<li>
+<p>Navigate to the following URL (<a href="https://windows.azure.com/">https://windows.azure.com/</a>) and sign in to your Windows Azure Management Portal.</p>
+<p><img alt="Legacy Windows Azure management portal" src="images/azure-portal.jpg">
+2. In the left pane, click the <strong>Hosted Services, Storage Accounts &amp; CDN</strong> tab.
+3. In the Subscription and Services view (center pane), click your active subscription.</p>
+<p>The main view displays.
+4. In the Properties pane, scroll down and copy your Subscription ID. You will need your subscription ID to deploy and configure your Azure cluster.</p>
+<p><img alt="Subscription ID field in the Windows Azure portal" src="images/azure-subscription-id.png">
+5. Proceed to the next section titled Step 2: Create a Numerics Project and Launch the Azure Deployment.</p>
+</li>
+</ol>
+<h3 id="step-2-create-a-cloud-numerics-project-and-launch-the-cloud-numerics-deployment-utility">Step 2: Create a Cloud Numerics Project and Launch the Cloud Numerics Deployment Utility</h3>
+<p>To launch the "Cloud Numerics" Deployment Utility:</p>
+<ol>
+<li>Open Visual Studio as Administrator.</li>
+<li>
+<p>From the File menu, select <strong>New Project</strong>.</p>
+<p>The New Project window displays.
+3. From the New Project window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
+<p>Solution Explorer displays a newly created project named MSCloudNumericsProject.
+4. For this step, you can either:</p>
+<ul>
+<li>Do nothing and use the sample application (Program.cs) in the <a href="#cloud-numerics-project-template">MSCloudNumericsApp subproject</a>.</li>
+<li>Replace the body of the sample application (Program.cs in the <a href="#cloud-numerics-project-template">MSCloudNumericsApp subproject</a>) with the code example in the section titled <a href="#simple-distributed-example">Simple Distributed Example</a>.</li>
+<li>From Solution Explorer in the Visual Studio IDE, right-click the <strong>AppConfigure</strong> project and select <strong>Set as Startup Project</strong>.</li>
+<li>Press the F5 key. (Note that this might take a few minutes to build the deployment package.)</li>
+</ul>
+<p>The "Cloud Numerics" Deployment Utility displays.
+7. Proceed to the section titled Step 3: Configure Your Azure Service Account.</p>
+</li>
+</ol>
+<h3 id="step-3-configure-your-azure-service-account">Step 3: Configure Your Azure Service Account</h3>
+<p><img alt="Configuring the Azure deployment utility" src="images/configure-azure-deployment-utility.jpg"></p>
+<p>To configure your Azure service account from the "Cloud Numerics" Deployment Utility:</p>
+<ol>
+<li>From the <strong>Azure Account</strong> tab, type in the Azure subscription ID you copied from the Azure Management Console.</li>
+<li>
+<p>Get a certificate (.cer) file to authenticate your remote machine with the Azure Management Console, either by using an existing certificate file or by creating a new one. To get a certificate file, complete either of the following:</p>
+<ul>
+<li>Browse the file system and select an existing certificate file.</li>
+<li>
+<p>Click the <strong>Create</strong> button (creates a new certificate).</p>
+<ol>
+<li>Change the default friendly name in the <strong>Certificate Name</strong> text field to a unique and easily identifiable name that you will recognize later.</li>
+<li>Browse to the directory where you want to create the certificate file and specify a name for the output file.</li>
+<li>
+<p>Click <strong>OK</strong>.</p>
+<p><strong>Note:</strong> If an alert box warns you that you are changing the credentials list on your local development machine, click <strong>Yes</strong> to accept the change and save your newly created certificate. Make a note of the directory path where your certificate is created.</p>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p>Upload the certificate file you created or referenced in the previous step to Azure.</p>
+<ol>
+<li>Navigate to the Windows Azure Platform portal at <a href="http://windows.azure.com">http://windows.azure.com</a> and sign in.</li>
+<li>
+<p>Click the <strong>Hosted Services, Storage Accounts, &amp; CDN</strong> tab.</p>
+<p>The main browser pane opens to the Deployment Health view.
+    3. In the navigation pane, click <strong>Management Certificates</strong>.</p>
+<p>The management view for your active Azure subscription displays.
+    4. Click the <strong>Add Certificate</strong> icon.</p>
+<p>The Add New Management Certificate dialog displays.</p>
+<p><strong>Note:</strong> If the Add Certificate icon is grayed out, indicating that it is not enabled, you might have reached the limit of certificates you can upload for this account. The default setting for this limit is 10. To work around this, you can delete a single certificate. This will make the Add Certificate icon active (not grayed out) and enable you to add your certificate.</p>
+</li>
+<li>
+<p>Browse to the place on your local development machine where you created the certificate (.cer) file, click <strong>Open</strong> to select it, and click <strong>OK</strong> in the Add New Management Certificate dialog to upload it to your Azure account.</p>
+<p>Your certificate has been uploaded to Azure. You can now continue filling out the fields in the <strong>Azure Account</strong> tab.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Add a service name to the <strong>Service Name</strong> text field.</p>
+<p><img alt="Azure service name field" src="images/service-name.jpg"></p>
+<p>You can add a service in either of the following ways:</p>
+<ul>
+<li>Type in a new service name in the <strong>Service Name</strong> text entry field.</li>
+<li>Type in the name of an existing service associated with the current Azure subscription.</li>
+<li>Select a data center location for your Azure cluster.</li>
+</ul>
+<p><strong>Note:</strong> You must upload your certificate file successfully to Azure before the <strong>Location</strong> drop-down list becomes active. There might be a short delay after you upload your certificate before the Location drop-down list becomes active and populates.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+<p>The Cluster in Azure tab displays.
+7. Proceed to the section titled Step 4: Configure Your Cluster.</p>
+</li>
+</ol>
+<h3 id="step-4-specify-cluster-sign-in-information-and-specify-number-of-nodes">Step 4: Specify Cluster Sign-in Information and Specify Number of Nodes</h3>
+<p><img alt="Cluster configuration and compute node settings" src="images/cluster-compute-nodes.jpg"></p>
+<p>To configure your Azure cluster through the "Cloud Numerics" Deployment Utility:</p>
+<ol>
+<li>From the Cluster in Azure tab, create a cluster administrator user name or enter an existing name by typing it into the Name text field.</li>
+<li>To add or create a password for this administrator, type it into the Password text fields.</li>
+<li>If you want a different number of head nodes from the default, type the number in the Head text field.</li>
+<li>
+<p>If you want a different number of compute nodes from the default, type the number in the Compute text field.</p>
+<p><strong>Note:</strong> If you are using a Windows Azure trial subscription, set the number of compute nodes to a value of two. Trial subscriptions employ a usage quota for concurrent cores (20). The cores used by the head node, compute nodes, and the web service ("Web FrontEnd") count toward this quota.</p>
+</li>
+<li>
+<p>If you want a different number of administrative nodes from the default, type the number in the Web FrontEnd text field.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+<p>The SQL Azure Server tab displays.
+7. Proceed to the next section titled Step 5: Manage Your SQL Azure Storage Service.</p>
+</li>
+</ol>
+<h3 id="step-5-manage-your-sql-azure-storage-service">Step 5: Manage Your SQL Azure Storage Service</h3>
+<p><img alt="SQL Azure server configuration" src="images/sql-azure-deployment-utility.jpg"></p>
+<p>To manage your SQL Azure Storage Service through the "Cloud Numerics" Deployment Utility:</p>
+<ol>
+<li>
+<p>From the SQL Azure Server tab, complete either one of the following:</p>
+<ul>
+<li>Create a new SQL storage instance.</li>
+<li>Use an existing storage instance by selecting it from the drop-down list.</li>
+<li>
+<p>From the Database Server Credentials pane, complete either one of the following:</p>
+</li>
+<li>
+<p>Click the <strong>Use the Same Username and Password as the Cluster</strong> to use your Azure credentials to authenticate to your Azure SQL storage instance. <strong>(Recommended.)</strong></p>
+</li>
+<li>Specify the username and password to use when you authenticate to your Azure SQL storage instance.</li>
+<li>Click <strong>Next</strong>.</li>
+</ul>
+<p>The Application Code tab displays.
+4. Proceed to the next section titled Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster.</p>
+</li>
+</ol>
+<h3 id="step-6-create-configure-and-deploy-a-cloud-numerics-cluster">Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster</h3>
+<p><img alt="Deployment actions in the Cloud Numerics utility" src="images/deployment-actions.jpg"></p>
+<p>After you fill in the necessary fields in the Azure Account, Cluster in Azure, and SQL Azure Server tabs, you can use the "Cloud Numerics" Deployment Utility to create, configure, and deploy a new "Cloud Numerics" cluster. If you have previously deployed your cluster, do not attempt to redeploy over an existing cluster.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are submitting an application to be run on a previously deployed cluster, skip this step.</p>
+</div>
+<p>To create, configure, and deploy your cluster:</p>
+<ol>
+<li>
+<p>From the <strong>Deployment Actions</strong> frame of the "Cloud Numerics" Deployment Utility, click the <strong>Configure Cluster</strong> button to create and configure your Windows Azure cluster.</p>
+<p>The status bar indicates the gradual progress of the configuration step. When it is finished, the “Configuration complete” message displays.
+2. Click the <strong>Deploy Cluster</strong> button to deploy the necessary services on your Azure HPC cluster. This step might take more than 10 minutes.</p>
+<p>The status bar indicates the progress of the deployment. This step includes installing the necessary software on the Azure cluster nodes. When it is finished, the “Deployment complete” message displays.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can also access cluster deployment status from the Azure Management Console or through the Azure Service Manager using your web browser.</p>
+</div>
+<h3 id="step-7-submit-a-job-and-view-its-status-and-output">Step 7: Submit a Job and View Its Status and Output</h3>
+<p><img alt="Submitting a job with the deployment utility" src="images/submit-job.jpg"></p>
+<p>This procedure lists how to submit a compiled .NET application as a job to be run on the Azure HPC Scheduler. It consists of the following parts:</p>
+<ul>
+<li>Submit a Job</li>
+<li>View Job Status and Output from the Azure HPC Scheduler Web Portal</li>
+</ul>
+<h4 id="submit-a-job">Submit a Job</h4>
+<p>To submit a job to be run on your Windows Azure cluster:</p>
+<ol>
+<li>
+<p>Specify a compiled application (.exe) to deploy to the cluster. For this application, you can specify the sample application provided with the "Cloud Numerics" project. You can find the project executable in your Visual Studio Projects directory.</p>
+<p>If you used the default project name, the default directory path for this project executable is in your Visual Studio Projects directory.</p>
+<p><code>C:\Users\&lt;user_name&gt;\Documents\Visual Studio 2010\Projects\MSCloudNumerics\MSCloudNumerics\MSCloudNumericsApp\bin\Debug\</code>
+2. From the <strong>Deployment Actions</strong> frame of the "Cloud Numerics" Deployment Utility, click the <strong>Submit Job and View Status and Output</strong> button to submit the application and dependencies.</p>
+<p>The status bar indicates the progress of the job submission step. When it is finished, the “Job successfully submitted” message displays.</p>
+<p><img alt="Job submission confirmation" src="images/job-successfully-submitted.jpg"></p>
+</li>
+</ol>
+<p>You can also access job status from either of the following:</p>
+<ul>
+<li>Azure Management Console.</li>
+<li>Azure Admin Service using a web browser or web client using the URL: <code>https://&lt;your service name&gt;.cloudapp.net</code>.</li>
+</ul>
+<h4 id="get-job-status-from-the-azure-hpc-scheduler-web-portal">Get Job Status from the Azure HPC Scheduler Web Portal</h4>
+<p>To access job status and application console output from the Azure HPC Scheduler web portal:</p>
+<ol>
+<li>
+<p>In a web browser, navigate to <code>https://&lt;your service name&gt;.cloudapp.net</code>.</p>
+<p><strong>Note:</strong> If the following message displays in an alert box:</p>
+<blockquote>
+<p>“There is a problem with this website’s security certificate”</p>
+</blockquote>
+<p>Check that you have entered the correct service name. If the service name you typed is correct, click <strong>Continue to this website</strong>.</p>
+<p>The Windows Azure Sample Application page displays in your browser.</p>
+<p><img alt="Windows Azure Sample Application page" src="images/windows-azure-sample-application.jpg"></p>
+</li>
+<li>
+<p>Click <strong>Windows Azure HPC Scheduler Web Portal</strong>.</p>
+</li>
+<li>
+<p>Enter your cluster user name and password when prompted.</p>
+<p>When the page loads, the Windows Azure HPC Scheduler Web Portal displays.
+4. Click <strong>My Jobs</strong>.</p>
+<p>When the web page loads, you will see the jobs submitted to the cluster scheduler in a table with the following column headings.</p>
+<p><img alt="Windows Azure HPC Scheduler web portal with jobs" src="images/hpc-scheduler-web-portal.jpg">
+5. Find your job in the <strong>Name</strong> column and click it. If you used the default name created for you in the "Cloud Numerics" project, the job name is MSCloudNumericsApp.exe.</p>
+<p><img alt="Viewing Azure job status and output" src="images/view-job-status-output.jpg">
+6. Click the Tasks tab and then click the link under the Command line column that begins with "mpiexec" and ends with your application name.</p>
+<p>Job results display in the <strong>Output</strong> frame.</p>
+</li>
+</ol>
+<h3 id="final-step-get-job-results-data">Final Step: Get Job Results Data</h3>
+<p>You can get your results data by:</p>
+<ul>
+<li>Signing in to the Azure console, selecting the storage account you created, and viewing your blob.</li>
+<li>
+<p>Retrieving your results with the Blob Service REST API.</p>
+<p>(<a href="http://msdn.microsoft.com/en-us/library/windowsazure/dd135733.aspx">http://msdn.microsoft.com/en-us/library/windowsazure/dd135733.aspx</a>)</p>
+</li>
+</ul>
+<h2 id="extracting-and-viewing-the-function-library-reference-help">Extracting and Viewing the Function Library Reference Help</h2>
+<p>You can download the Microsoft codename “Cloud Numerics” library and distributed runtime reference help to your local development machine from the Microsoft Connect portal (<a href="http://connect.microsoft.com/">http://connect.microsoft.com/</a>). The “Cloud Numerics” library and runtime reference pages are encapsulated in a single compiled HTML archive (.CHM file).</p>
+<ol>
+<li>If you registered to participate in the Microsoft codename "Cloud Numerics" lab, sign in to the Microsoft Connect portal with your Windows Live ID. Otherwise, use <a href="https://connect.microsoft.com/continue.aspx?pageType=2&amp;regType=2&amp;cru=%2fsite1267%2fSelfNomination.aspx%3fProgramID%3d7456%26pageType%3d1&amp;cu=">this link</a> to register.</li>
+<li>
+<p>Use a web browser such as Internet Explorer to navigate to the Microsoft codename "Cloud Numerics" documentation download page. If you already registered to participate in the lab and signed in to Microsoft Connect, you can use this URL.</p>
+<p><a href="http://connect.microsoft.com/site1267/Downloads/DownloadDetails.aspx?DownloadID=40550">http://connect.microsoft.com/site1267/Downloads/DownloadDetails.aspx?DownloadID=40550</a></p>
+<p>The Microsoft Connect download page appears.</p>
+<p><img alt="Lab software download details page" src="images/lab-download-details.jpg">
+3. Download the package to your local development machine.
+4. Read the README.txt file.
+5. Double-click the .CHM file to open it with Windows Help Viewer.</p>
+<p>The “Cloud Numerics” library function help file displays.</p>
+<p><img alt="Cloud Numerics reference help screen" src="images/reference-help-screen.png"></p>
+<p><strong>Note:</strong> If you do not see content in the right pane of the Help Viewer when you open the .CHM file, you must change a file property attribute that blocks it. Right-click the .CHM file icon, select <strong>Properties</strong>, and under the Attributes section of the General tab, click <strong>Unblock</strong>. For details, follow the instructions in the README.txt file.</p>
+</li>
+</ol>
+<h2 id="convert-existing-c-application-to-use-cloud-numerics">Convert Existing C# Application to Use Cloud Numerics</h2>
+<p>This section outlines how to convert an existing C# Visual Studio application to use the "Cloud Numerics" distributed runtime by adding the necessary library references, calls to initialize a runtime session, and calls to create distributed data within your project and application.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can also convert your existing application by inserting it into the "Cloud Numerics" project template as outlined in the sections titled Run a Distributed Application Locally or the section titled Run a Distributed Application over an Azure Cluster. You can either paste your program over the example program in the "Cloud Numerics" project (Program.cs) or add your application directly to the "Cloud Numerics" project.</p>
+</div>
+<p>To convert an existing C# project to use the "Cloud Numerics" Runtime:</p>
+<ol>
+<li>From the <strong>Add Reference</strong> dialog in Visual Studio, browse to the following “Cloud Numerics” DLLs and add them to your project. (By default, these DLLs are installed in C:\Program Files\Microsoft Numerics\v0.1\Bin)<ul>
+<li>Microsoft.Numerics.DenseArrays</li>
+<li>Microsoft.Numerics.Distributed.IO</li>
+<li>Microsoft.Numerics.Distributed.DenseArrays</li>
+<li>Microsoft.Numerics.ManagedArrayImpl</li>
+<li>Microsoft.Numerics.Math</li>
+<li>Microsoft.Numerics.Runtime</li>
+<li>Microsoft.Numerics.Signal</li>
+<li>Microsoft.Numerics.Statistics</li>
+<li>TCDistArrayHandle</li>
+</ul>
+</li>
+<li>Add the Numerics.Runtime.Initialize() routine to your program to initialize the session so that it can utilize distributed data or computation.<ul>
+<li>For smaller programs, you would typically add this right to the Main program scope.</li>
+<li>In larger programs, you can:<ul>
+<li>Initialize the runtime session where you want to perform distributed data processing.</li>
+<li>Create distributed arrays using a method or constructor in the Microsoft.Numerics.Distributed namespace.</li>
+<li>Perform single program multiple data (SPMD)-style data parallelism by passing in your method and a distributed data object to the "Cloud Numerics" Apply Framework or use a "Cloud Numerics" library method with a distributed overload for single instruction multiple data (SIMD)-style data parallelism.</li>
+<li>Perform subsequent processing on the results data or save the results to a local array using the NumericDenseArrayFactory.CreateFromSystemArray method.</li>
+<li>Call Shutdown() on the Numerics.Runtime to end your distributed session.</li>
+<li>Output your results data to a file.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="simple-examples">Simple Examples</h2>
+<p>The following serial and distributed examples can be used, along with any of those provided in the library function reference help, in place of the sample application provided in your Microsoft codename “Cloud Numerics” Visual Studio C# project. The library function reference help is available by way of the Microsoft Connect portal (<a href="http://connect.microsoft.com/">http://connect.microsoft.com/</a>).</p>
+<h2 id="simple-serial-examples">Simple Serial Examples</h2>
+<p>The following example operates on local (non-distributed) arrays created using the Numerics.Local.NumericDenseArrayFactory method.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics.Local</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics.Mathematics</span><span class="p">;</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">BasicMathModExample</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">BasicMathModExample</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Construct input arrays</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">CreateFromSystemArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="mf">15.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">17.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">24.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">30.0</span>
+<span class="w">            </span><span class="p">});</span>
+
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">divisors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">CreateFromSystemArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="mf">3.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">5.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">7.0</span><span class="p">,</span>
+<span class="w">                </span><span class="mf">9.0</span>
+<span class="w">            </span><span class="p">});</span>
+
+<span class="w">            </span><span class="c1">// Compute Mod function value and write result</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">modulus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Mod</span><span class="p">(</span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">divisors</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">modulus</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The following is a serial signal processing example. The "Cloud Numerics" signal processing library methods can be used with local arrays.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics.Local</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics.Signal</span><span class="p">;</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">IIRExample</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">IIRExample</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Counting of signal</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// Generate the input signal</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Local</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">UniformGrid</span><span class="o">&lt;</span><span class="n">Double</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">.</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">PI</span><span class="p">,</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">.</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">PI</span><span class="p">);</span>
+
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">inputSignal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">.</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+
+<span class="w">            </span><span class="c1">// Frequencies</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">Freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">NoiseFreq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// Generate noise</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Local</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">UniformGrid</span><span class="o">&lt;</span><span class="n">Double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">Noise</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">.</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Mathematics</span><span class="p">.</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NoiseFreq</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Freq</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// Input signal with noise</span>
+<span class="w">            </span><span class="n">inputSignal</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Noise</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// Create a low-pass IIR Chebyshev-I filter</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">filterOrder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">ripple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.001</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">cutOffFreq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">IIRFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IIR</span><span class="p">.</span><span class="n">ChebyshevI</span><span class="p">(</span><span class="n">filterOrder</span><span class="p">,</span><span class="n">FilterKind</span><span class="p">.</span><span class="n">LowPass</span><span class="p">,</span><span class="n">cutOffFreq</span><span class="p">,</span><span class="n">ripple</span><span class="p">);</span>
+
+<span class="w">            </span><span class="c1">// Apply the IIR filter to the noisy input signal</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">outputSignal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Filtering</span><span class="p">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">IIRFilter</span><span class="p">,</span><span class="w"> </span><span class="n">inputSignal</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"The filtered signal (IIR): {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">outputSignal</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="simple-distributed-example">Simple Distributed Example</h2>
+<p>The following example creates local arrays with Numerics.Local.NumericDenseArrayFactory, operates on them with the Kronecker product method, casts the result array to be distributed, and then operates on this distributed array. You can run this example either by using the local distributed runtime or on Windows Azure.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">msnl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Local</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">msnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">Distributed</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.Numerics.Mathematics</span><span class="p">;</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">BasicMathExample</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">BasicMathExample</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Demonstrate identity sin(x)*sin(x) + cos(x)*cos(x) = 1, for local real, local complex, and distributed arrays</span>
+<span class="w">            </span><span class="c1">// Initialize distributed runtime</span>
+<span class="w">            </span><span class="n">NumericsRuntime</span><span class="p">.</span><span class="n">Initialize</span><span class="p">();</span>
+<span class="w">            </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">minValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">maxValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msnl</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">UniformGrid</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">minValue</span><span class="p">,</span><span class="w"> </span><span class="n">maxValue</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Cos</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Identity check result: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// Show that the identity holds for complex values too</span>
+<span class="w">            </span><span class="c1">// Construct vector of complex numbers with specified phase and magnitude</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">msnl</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">CreateFromSystemArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">});</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">magnitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msnl</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">CreateFromSystemArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">double</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">});</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">complexValues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">magnitude</span><span class="p">.</span><span class="n">ConvertTo</span><span class="o">&lt;</span><span class="n">Complex128</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Cis</span><span class="p">(</span><span class="n">phase</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// Apply formula</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">complexResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">complexValues</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Cos</span><span class="p">(</span><span class="n">complexValues</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Identity check for complex numbers"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Magnitude: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Abs</span><span class="p">(</span><span class="n">complexResult</span><span class="p">));</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Real Part: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">RealPart</span><span class="p">(</span><span class="n">complexResult</span><span class="p">));</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Complex Part: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">ImaginaryPart</span><span class="p">(</span><span class="n">complexResult</span><span class="p">));</span>
+<span class="w">            </span><span class="c1">// Show that the identity holds for large distributed array,</span>
+<span class="w">            </span><span class="c1">// by using distributed function overloads</span>
+<span class="w">            </span><span class="c1">// Use Kronecker product to expand vector into distributed matrix</span>
+<span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">;</span>
+<span class="w">            </span><span class="n">msnd</span><span class="p">.</span><span class="n">NumericDenseArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msnl</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">UniformGrid</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">minValue</span><span class="p">,</span><span class="w"> </span><span class="n">maxValue</span><span class="p">).</span><span class="n">Reshape</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">long</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">});</span>
+<span class="w">            </span><span class="n">msnd</span><span class="p">.</span><span class="n">NumericDenseArray</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msnl</span><span class="p">.</span><span class="n">NumericDenseArrayFactory</span><span class="p">.</span><span class="n">UniformGrid</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">minValue</span><span class="p">,</span><span class="w"> </span><span class="n">maxValue</span><span class="p">).</span><span class="n">Reshape</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">long</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">});</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">distributedValues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Microsoft</span><span class="p">.</span><span class="n">Numerics</span><span class="p">.</span><span class="n">LinearAlgebra</span><span class="p">.</span><span class="n">Operations</span><span class="p">.</span><span class="n">KroneckerProduct</span><span class="p">(</span><span class="n">column</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// Compute distributed sin function and compare to exact result of 1</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">distributedResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Cos</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">maxError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArrayMath</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">BasicMath</span><span class="p">.</span><span class="n">Abs</span><span class="p">(</span><span class="n">distributedResult</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"Maximum error in distributed result: {0}"</span><span class="p">,</span><span class="w"> </span><span class="n">maxError</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// Shut down distributed runtime</span>
+<span class="w">            </span><span class="n">NumericsRuntime</span><span class="p">.</span><span class="n">Shutdown</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+    </article>
+  </main>
+</div>
+<script>
+(() => {
+  const nav = document.getElementById('toc-list');
+  const toggle = document.getElementById('toc-toggle');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  const mobile = matchMedia('(max-width:800px)');
+  function setMenu(open) {
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function resetMenu() { setMenu(!mobile.matches); }
+  toggle.addEventListener('click', () => setMenu(nav.hidden));
+  mobile.addEventListener('change', resetMenu);
+  resetMenu();
+  let active = -1, scheduled = false;
+  function track() {
+    scheduled = false;
+    let current = -1;
+    for (let i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 50) current = i;
+    }
+    if (current === active) return;
+    if (active >= 0) links[active].removeAttribute('aria-current');
+    active = current;
+    if (active >= 0) {
+      links[active].setAttribute('aria-current', 'location');
+      if (!mobile.matches) {
+        const item = links[active].getBoundingClientRect();
+        const viewport = sidebar.getBoundingClientRect();
+        if (item.top < viewport.top + 8) sidebar.scrollTop += item.top - viewport.top - 8;
+        else if (item.bottom > viewport.bottom - 8) sidebar.scrollTop += item.bottom - viewport.bottom + 8;
+      }
+    }
+  }
+  // Only scroll the sidebar, not the document, when synchronizing the active item.
+  const sidebar = document.getElementById('sidebar');
+  function onScroll() {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(track); }
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll, {passive:true});
+  for (const link of links) link.addEventListener('click', () => { if (mobile.matches) setMenu(false); });
+  track();
+})();
+</script>
+</body>
+</html>

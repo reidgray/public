@@ -1,5 +1,7 @@
 # Microsoft Codename "Cloud Numerics"
 
+[Read the rendered HTML guide with navigation](https://reidgray.github.io/public/WritingSamples/CloudNumerics/)
+
 **Original author:** Reid Gray, Microsoft Codename "Cloud Numerics" Lab
 
 **Original publication:** [Microsoft TechNet Wiki — Microsoft Codename "Cloud Numerics" (Microsoft Learn archive)](https://learn.microsoft.com/en-us/archive/technet-wiki/5993.microsoft-codename-cloud-numerics)
