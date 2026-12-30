@@ -10,7 +10,7 @@ python -m pip install -r docs-build/cloud-numerics-static/requirements.txt
 python docs-build/cloud-numerics-static/render.py
 ```
 
-The script validates heading anchors, image paths and note/code counts before writing.
+The script validates heading anchors, image paths, ordered step counts, and note/code counts before writing.
 Commit the regenerated HTML with any source changes. The existing GitHub Pages
 workflow publishes the static HTML and original images as-is; no rendering tool or
 external dependency is needed by the site or its publisher.

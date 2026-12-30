@@ -515,12 +515,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ol>
 <li>
 <p>Run the installer.</p>
-<p><img alt="Installer welcome screen" src="images/installer-welcome.png">
-2. Accept the Microsoft Software License Terms.</p>
-<p><img alt="Installer license terms screen" src="images/installer-license.png">
-3. Choose an installation directory.</p>
-<p><img alt="Installer destination directory screen" src="images/installer-destination.png">
-4. Click the <strong>Install</strong> button on the Ready to Install screen. After you see the Installation Complete screen, restart your machine and proceed to the section titled <a href="#run-a-distributed-application-locally">Run a Distributed Application Locally</a> or <a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a>.</p>
+<p><img alt="Installer welcome screen" src="images/installer-welcome.png"></p>
+</li>
+<li>
+<p>Accept the Microsoft Software License Terms.</p>
+<p><img alt="Installer license terms screen" src="images/installer-license.png"></p>
+</li>
+<li>
+<p>Choose an installation directory.</p>
+<p><img alt="Installer destination directory screen" src="images/installer-destination.png"></p>
+</li>
+<li>
+<p>Click the <strong>Install</strong> button on the Ready to Install screen. After you see the Installation Complete screen, restart your machine and proceed to the section titled <a href="#run-a-distributed-application-locally">Run a Distributed Application Locally</a> or <a href="#run-a-distributed-application-over-an-azure-cluster">Run a Distributed Application over an Azure Cluster</a>.</p>
 </li>
 </ol>
 <h2 id="guidelines-for-developing-locally-and-launching-on-azure">Guidelines for Developing Locally and Launching on Azure</h2>
@@ -572,18 +578,24 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>Open Visual Studio as Administrator.</li>
 <li>
 <p>From the <strong>File</strong> menu, select <strong>New Project</strong>.</p>
-<p>The New Project window displays.
-3. From the <strong>New Project</strong> window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
-<p>Solution Explorer displays a newly created project. By default, the project is named MSCloudNumericsProject.
-4. For this step, you can either:</p>
+<p>The New Project window displays.</p>
+</li>
+<li>
+<p>From the <strong>New Project</strong> window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
+<p>Solution Explorer displays a newly created project. By default, the project is named MSCloudNumericsProject.</p>
+</li>
+<li>
+<p>For this step, you can either:</p>
 <ul>
 <li>Use the sample code shipped with the project (Program.cs).</li>
 <li>Replace the body of the example code in Program.cs with the code example in the section titled <a href="#simple-distributed-example">Simple Distributed Example</a>.</li>
-<li>From the Visual Studio Build menu, select <strong>Build Solution</strong>.</li>
-<li>From Solution Explorer in the Visual Studio IDE, right-click the <strong>MsCloudNumericsApp</strong> subproject and select <strong>Set as Startup Project</strong>.</li>
-<li>In Solution Explorer, right-click <strong>MsCloudNumericsApp</strong>, choose <strong>Debug</strong>, and select <strong>Start New Instance</strong>.</li>
 </ul>
 </li>
+<li>
+<p>From the Visual Studio Build menu, select <strong>Build Solution</strong>.</p>
+</li>
+<li>From Solution Explorer in the Visual Studio IDE, right-click the <strong>MsCloudNumericsApp</strong> subproject and select <strong>Set as Startup Project</strong>.</li>
+<li>In Solution Explorer, right-click <strong>MsCloudNumericsApp</strong>, choose <strong>Debug</strong>, and select <strong>Start New Instance</strong>.</li>
 </ol>
 <p>A console window displays the sample application’s output.</p>
 <div class="admonition note">
@@ -595,12 +607,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ol>
 <li>
 <p>From the Solution Explorer window, right-click the <strong>MsCloudNumericsApp</strong> and select <strong>Properties</strong>.</p>
-<p>The project Properties window displays.
-2. Click the <strong>Debug</strong> tab and click the <strong>external program</strong> option button.</p>
-<p>The Debug tab displays.
-3. In the Start Options frame, type in the number of cores you prefer to run on in the <strong>Command line arguments</strong> text input field.</p>
-<p><img alt="Specifying processor cores for a local application" src="images/choose-number-of-cores.png">
-4. Run your application.</p>
+<p>The project Properties window displays.</p>
+</li>
+<li>
+<p>Click the <strong>Debug</strong> tab and click the <strong>external program</strong> option button.</p>
+<p>The Debug tab displays.</p>
+</li>
+<li>
+<p>In the Start Options frame, type in the number of cores you prefer to run on in the <strong>Command line arguments</strong> text input field.</p>
+<p><img alt="Specifying processor cores for a local application" src="images/choose-number-of-cores.png"></p>
+</li>
+<li>
+<p>Run your application.</p>
 <ul>
 <li>If your application is already built, right-click <strong>MsCloudNumericsApp</strong>, choose <strong>Debug</strong>, and select <strong>Start New Instance</strong>.</li>
 <li>If you have not yet built your application, follow the instructions in the section titled <a href="#build-and-run-your-application">Build and Run Your Application</a>.</li>
@@ -662,13 +680,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ol>
 <li>
 <p>Navigate to the following URL (<a href="https://windows.azure.com/">https://windows.azure.com/</a>) and sign in to your Windows Azure Management Portal.</p>
-<p><img alt="Legacy Windows Azure management portal" src="images/azure-portal.jpg">
-2. In the left pane, click the <strong>Hosted Services, Storage Accounts &amp; CDN</strong> tab.
-3. In the Subscription and Services view (center pane), click your active subscription.</p>
-<p>The main view displays.
-4. In the Properties pane, scroll down and copy your Subscription ID. You will need your subscription ID to deploy and configure your Azure cluster.</p>
-<p><img alt="Subscription ID field in the Windows Azure portal" src="images/azure-subscription-id.png">
-5. Proceed to the next section titled Step 2: Create a Numerics Project and Launch the Azure Deployment.</p>
+<p><img alt="Legacy Windows Azure management portal" src="images/azure-portal.jpg"></p>
+</li>
+<li>
+<p>In the left pane, click the <strong>Hosted Services, Storage Accounts &amp; CDN</strong> tab.</p>
+</li>
+<li>
+<p>In the Subscription and Services view (center pane), click your active subscription.</p>
+<p>The main view displays.</p>
+</li>
+<li>
+<p>In the Properties pane, scroll down and copy your Subscription ID. You will need your subscription ID to deploy and configure your Azure cluster.</p>
+<p><img alt="Subscription ID field in the Windows Azure portal" src="images/azure-subscription-id.png"></p>
+</li>
+<li>
+<p>Proceed to the next section titled Step 2: Create a Numerics Project and Launch the Azure Deployment.</p>
 </li>
 </ol>
 <h3 id="step-2-create-a-cloud-numerics-project-and-launch-the-cloud-numerics-deployment-utility">Step 2: Create a Cloud Numerics Project and Launch the Cloud Numerics Deployment Utility</h3>
@@ -677,18 +703,28 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>Open Visual Studio as Administrator.</li>
 <li>
 <p>From the File menu, select <strong>New Project</strong>.</p>
-<p>The New Project window displays.
-3. From the New Project window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
-<p>Solution Explorer displays a newly created project named MSCloudNumericsProject.
-4. For this step, you can either:</p>
+<p>The New Project window displays.</p>
+</li>
+<li>
+<p>From the New Project window, click <strong>Visual C#</strong> in the Installed Templates pane, and then select <strong>Microsoft Cloud Numerics Application</strong>. <img alt="Cloud Numerics project icon" src="images/project-icon.jpg"></p>
+<p>Solution Explorer displays a newly created project named MSCloudNumericsProject.</p>
+</li>
+<li>
+<p>For this step, you can either:</p>
 <ul>
 <li>Do nothing and use the sample application (Program.cs) in the <a href="#cloud-numerics-project-template">MSCloudNumericsApp subproject</a>.</li>
 <li>Replace the body of the sample application (Program.cs in the <a href="#cloud-numerics-project-template">MSCloudNumericsApp subproject</a>) with the code example in the section titled <a href="#simple-distributed-example">Simple Distributed Example</a>.</li>
-<li>From Solution Explorer in the Visual Studio IDE, right-click the <strong>AppConfigure</strong> project and select <strong>Set as Startup Project</strong>.</li>
-<li>Press the F5 key. (Note that this might take a few minutes to build the deployment package.)</li>
 </ul>
-<p>The "Cloud Numerics" Deployment Utility displays.
-7. Proceed to the section titled Step 3: Configure Your Azure Service Account.</p>
+</li>
+<li>
+<p>From Solution Explorer in the Visual Studio IDE, right-click the <strong>AppConfigure</strong> project and select <strong>Set as Startup Project</strong>.</p>
+</li>
+<li>
+<p>Press the F5 key. (Note that this might take a few minutes to build the deployment package.)</p>
+<p>The "Cloud Numerics" Deployment Utility displays.</p>
+</li>
+<li>
+<p>Proceed to the section titled Step 3: Configure Your Azure Service Account.</p>
 </li>
 </ol>
 <h3 id="step-3-configure-your-azure-service-account">Step 3: Configure Your Azure Service Account</h3>
@@ -719,10 +755,14 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>Navigate to the Windows Azure Platform portal at <a href="http://windows.azure.com">http://windows.azure.com</a> and sign in.</li>
 <li>
 <p>Click the <strong>Hosted Services, Storage Accounts, &amp; CDN</strong> tab.</p>
-<p>The main browser pane opens to the Deployment Health view.
-    3. In the navigation pane, click <strong>Management Certificates</strong>.</p>
-<p>The management view for your active Azure subscription displays.
-    4. Click the <strong>Add Certificate</strong> icon.</p>
+<p>The main browser pane opens to the Deployment Health view.</p>
+</li>
+<li>
+<p>In the navigation pane, click <strong>Management Certificates</strong>.</p>
+<p>The management view for your active Azure subscription displays.</p>
+</li>
+<li>
+<p>Click the <strong>Add Certificate</strong> icon.</p>
 <p>The Add New Management Certificate dialog displays.</p>
 <p><strong>Note:</strong> If the Add Certificate icon is grayed out, indicating that it is not enabled, you might have reached the limit of certificates you can upload for this account. The default setting for this limit is 10. To work around this, you can delete a single certificate. This will make the Add Certificate icon active (not grayed out) and enable you to add your certificate.</p>
 </li>
@@ -739,14 +779,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ul>
 <li>Type in a new service name in the <strong>Service Name</strong> text entry field.</li>
 <li>Type in the name of an existing service associated with the current Azure subscription.</li>
-<li>Select a data center location for your Azure cluster.</li>
 </ul>
+</li>
+<li>
+<p>Select a data center location for your Azure cluster.</p>
 <p><strong>Note:</strong> You must upload your certificate file successfully to Azure before the <strong>Location</strong> drop-down list becomes active. There might be a short delay after you upload your certificate before the Location drop-down list becomes active and populates.</p>
 </li>
 <li>
 <p>Click <strong>Next</strong>.</p>
-<p>The Cluster in Azure tab displays.
-7. Proceed to the section titled Step 4: Configure Your Cluster.</p>
+<p>The Cluster in Azure tab displays.</p>
+</li>
+<li>
+<p>Proceed to the section titled Step 4: Configure Your Cluster.</p>
 </li>
 </ol>
 <h3 id="step-4-specify-cluster-sign-in-information-and-specify-number-of-nodes">Step 4: Specify Cluster Sign-in Information and Specify Number of Nodes</h3>
@@ -765,8 +809,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </li>
 <li>
 <p>Click <strong>Next</strong>.</p>
-<p>The SQL Azure Server tab displays.
-7. Proceed to the next section titled Step 5: Manage Your SQL Azure Storage Service.</p>
+<p>The SQL Azure Server tab displays.</p>
+</li>
+<li>
+<p>Proceed to the next section titled Step 5: Manage Your SQL Azure Storage Service.</p>
 </li>
 </ol>
 <h3 id="step-5-manage-your-sql-azure-storage-service">Step 5: Manage Your SQL Azure Storage Service</h3>
@@ -778,17 +824,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ul>
 <li>Create a new SQL storage instance.</li>
 <li>Use an existing storage instance by selecting it from the drop-down list.</li>
+</ul>
+</li>
 <li>
 <p>From the Database Server Credentials pane, complete either one of the following:</p>
+<ul>
+<li>Click the <strong>Use the Same Username and Password as the Cluster</strong> to use your Azure credentials to authenticate to your Azure SQL storage instance. <strong>(Recommended.)</strong></li>
+<li>Specify the username and password to use when you authenticate to your Azure SQL storage instance.</li>
+</ul>
 </li>
 <li>
-<p>Click the <strong>Use the Same Username and Password as the Cluster</strong> to use your Azure credentials to authenticate to your Azure SQL storage instance. <strong>(Recommended.)</strong></p>
+<p>Click <strong>Next</strong>.</p>
+<p>The Application Code tab displays.</p>
 </li>
-<li>Specify the username and password to use when you authenticate to your Azure SQL storage instance.</li>
-<li>Click <strong>Next</strong>.</li>
-</ul>
-<p>The Application Code tab displays.
-4. Proceed to the next section titled Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster.</p>
+<li>
+<p>Proceed to the next section titled Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster.</p>
 </li>
 </ol>
 <h3 id="step-6-create-configure-and-deploy-a-cloud-numerics-cluster">Step 6: Create, Configure, and Deploy a Cloud Numerics Cluster</h3>
@@ -802,8 +852,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <ol>
 <li>
 <p>From the <strong>Deployment Actions</strong> frame of the "Cloud Numerics" Deployment Utility, click the <strong>Configure Cluster</strong> button to create and configure your Windows Azure cluster.</p>
-<p>The status bar indicates the gradual progress of the configuration step. When it is finished, the “Configuration complete” message displays.
-2. Click the <strong>Deploy Cluster</strong> button to deploy the necessary services on your Azure HPC cluster. This step might take more than 10 minutes.</p>
+<p>The status bar indicates the gradual progress of the configuration step. When it is finished, the “Configuration complete” message displays.</p>
+</li>
+<li>
+<p>Click the <strong>Deploy Cluster</strong> button to deploy the necessary services on your Azure HPC cluster. This step might take more than 10 minutes.</p>
 <p>The status bar indicates the progress of the deployment. This step includes installing the necessary software on the Azure cluster nodes. When it is finished, the “Deployment complete” message displays.</p>
 </li>
 </ol>
@@ -824,8 +876,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>
 <p>Specify a compiled application (.exe) to deploy to the cluster. For this application, you can specify the sample application provided with the "Cloud Numerics" project. You can find the project executable in your Visual Studio Projects directory.</p>
 <p>If you used the default project name, the default directory path for this project executable is in your Visual Studio Projects directory.</p>
-<p><code>C:\Users\&lt;user_name&gt;\Documents\Visual Studio 2010\Projects\MSCloudNumerics\MSCloudNumerics\MSCloudNumericsApp\bin\Debug\</code>
-2. From the <strong>Deployment Actions</strong> frame of the "Cloud Numerics" Deployment Utility, click the <strong>Submit Job and View Status and Output</strong> button to submit the application and dependencies.</p>
+<p><code>C:\Users\&lt;user_name&gt;\Documents\Visual Studio 2010\Projects\MSCloudNumerics\MSCloudNumerics\MSCloudNumericsApp\bin\Debug\</code></p>
+</li>
+<li>
+<p>From the <strong>Deployment Actions</strong> frame of the "Cloud Numerics" Deployment Utility, click the <strong>Submit Job and View Status and Output</strong> button to submit the application and dependencies.</p>
 <p>The status bar indicates the progress of the job submission step. When it is finished, the “Job successfully submitted” message displays.</p>
 <p><img alt="Job submission confirmation" src="images/job-successfully-submitted.jpg"></p>
 </li>
@@ -853,13 +907,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </li>
 <li>
 <p>Enter your cluster user name and password when prompted.</p>
-<p>When the page loads, the Windows Azure HPC Scheduler Web Portal displays.
-4. Click <strong>My Jobs</strong>.</p>
+<p>When the page loads, the Windows Azure HPC Scheduler Web Portal displays.</p>
+</li>
+<li>
+<p>Click <strong>My Jobs</strong>.</p>
 <p>When the web page loads, you will see the jobs submitted to the cluster scheduler in a table with the following column headings.</p>
-<p><img alt="Windows Azure HPC Scheduler web portal with jobs" src="images/hpc-scheduler-web-portal.jpg">
-5. Find your job in the <strong>Name</strong> column and click it. If you used the default name created for you in the "Cloud Numerics" project, the job name is MSCloudNumericsApp.exe.</p>
-<p><img alt="Viewing Azure job status and output" src="images/view-job-status-output.jpg">
-6. Click the Tasks tab and then click the link under the Command line column that begins with "mpiexec" and ends with your application name.</p>
+<p><img alt="Windows Azure HPC Scheduler web portal with jobs" src="images/hpc-scheduler-web-portal.jpg"></p>
+</li>
+<li>
+<p>Find your job in the <strong>Name</strong> column and click it. If you used the default name created for you in the "Cloud Numerics" project, the job name is MSCloudNumericsApp.exe.</p>
+<p><img alt="Viewing Azure job status and output" src="images/view-job-status-output.jpg"></p>
+</li>
+<li>
+<p>Click the Tasks tab and then click the link under the Command line column that begins with "mpiexec" and ends with your application name.</p>
 <p>Job results display in the <strong>Output</strong> frame.</p>
 </li>
 </ol>
@@ -880,10 +940,14 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>Use a web browser such as Internet Explorer to navigate to the Microsoft codename "Cloud Numerics" documentation download page. If you already registered to participate in the lab and signed in to Microsoft Connect, you can use this URL.</p>
 <p><a href="http://connect.microsoft.com/site1267/Downloads/DownloadDetails.aspx?DownloadID=40550">http://connect.microsoft.com/site1267/Downloads/DownloadDetails.aspx?DownloadID=40550</a></p>
 <p>The Microsoft Connect download page appears.</p>
-<p><img alt="Lab software download details page" src="images/lab-download-details.jpg">
-3. Download the package to your local development machine.
-4. Read the README.txt file.
-5. Double-click the .CHM file to open it with Windows Help Viewer.</p>
+<p><img alt="Lab software download details page" src="images/lab-download-details.jpg"></p>
+</li>
+<li>
+<p>Download the package to your local development machine.</p>
+</li>
+<li>Read the README.txt file.</li>
+<li>
+<p>Double-click the .CHM file to open it with Windows Help Viewer.</p>
 <p>The “Cloud Numerics” library function help file displays.</p>
 <p><img alt="Cloud Numerics reference help screen" src="images/reference-help-screen.png"></p>
 <p><strong>Note:</strong> If you do not see content in the right pane of the Help Viewer when you open the .CHM file, you must change a file property attribute that blocks it. Right-click the .CHM file icon, select <strong>Properties</strong>, and under the Attributes section of the General tab, click <strong>Unblock</strong>. For details, follow the instructions in the README.txt file.</p>
@@ -897,7 +961,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <p>To convert an existing C# project to use the "Cloud Numerics" Runtime:</p>
 <ol>
-<li>From the <strong>Add Reference</strong> dialog in Visual Studio, browse to the following “Cloud Numerics” DLLs and add them to your project. (By default, these DLLs are installed in C:\Program Files\Microsoft Numerics\v0.1\Bin)<ul>
+<li>
+<p>From the <strong>Add Reference</strong> dialog in Visual Studio, browse to the following “Cloud Numerics” DLLs and add them to your project. (By default, these DLLs are installed in C:\Program Files\Microsoft Numerics\v0.1\Bin)</p>
+<ul>
 <li>Microsoft.Numerics.DenseArrays</li>
 <li>Microsoft.Numerics.Distributed.IO</li>
 <li>Microsoft.Numerics.Distributed.DenseArrays</li>
@@ -909,7 +975,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>TCDistArrayHandle</li>
 </ul>
 </li>
-<li>Add the Numerics.Runtime.Initialize() routine to your program to initialize the session so that it can utilize distributed data or computation.<ul>
+<li>
+<p>Add the Numerics.Runtime.Initialize() routine to your program to initialize the session so that it can utilize distributed data or computation.</p>
+<ul>
 <li>For smaller programs, you would typically add this right to the Main program scope.</li>
 <li>In larger programs, you can:<ul>
 <li>Initialize the runtime session where you want to perform distributed data processing.</li>

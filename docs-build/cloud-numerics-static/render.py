@@ -123,6 +123,30 @@ def format_notes(match):
     lines = [line.removeprefix(">").removeprefix(" ") for line in match.group(1).splitlines()]
     return "!!! note\n" + "\n".join("    " + line if line else "" for line in lines) + "\n"
 
+def normalize_ordered_lists(source):
+    """Separate GFM step markers from preceding indented screenshots or notes.
+
+    Python-Markdown otherwise treats some consecutive numbered steps as lazy
+    paragraph continuations. Insert presentation-only blank lines outside
+    fenced code blocks while keeping the Markdown source unchanged.
+    """
+    lines = []
+    in_fence = False
+    count = 0
+    for line in source.splitlines(keepends=True):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        step = re.match(r"^( *)\d+\. ", line)
+        if step and not in_fence:
+            count += 1
+            if lines:
+                previous = lines[-1]
+                indent = len(previous) - len(previous.lstrip(" "))
+                if previous.strip() and indent > len(step[1]):
+                    lines.append("\n")
+        lines.append(line)
+    return "".join(lines), count
+
 def navigation(tokens, root=True):
     items = []
     for token in tokens:
@@ -141,6 +165,8 @@ class Verify(HTMLParser):
         self.headings = []
         self.images = []
         self.classes = []
+        self.list_stack = []
+        self.ordered_items = 0
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
@@ -154,10 +180,19 @@ class Verify(HTMLParser):
         if tag == "img":
             self.images.append(attrs["src"])
         self.classes.extend(attrs.get("class", "").split())
+        if tag in ("ol", "ul"):
+            self.list_stack.append(tag)
+        elif tag == "li" and self.list_stack and self.list_stack[-1] == "ol":
+            self.ordered_items += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("ol", "ul"):
+            self.list_stack.pop()
 
 def main():
     original = (SAMPLE / "README.md").read_text(encoding="utf-8").replace(PUBLISHED_LINK+"\n\n", "")
-    prepared = NOTE.sub(format_notes, original)
+    normalized, expected_steps = normalize_ordered_lists(original)
+    prepared = NOTE.sub(format_notes, normalized)
     md = markdown.Markdown(
         extensions=["admonition", "tables", "toc", "pymdownx.magiclink",
                     "pymdownx.highlight", "pymdownx.superfences"],
@@ -218,6 +253,8 @@ def main():
     expected_notes = len(re.findall(r"(?m)^> \[!NOTE\]", original))
     expected_code = len(re.findall(r"(?m)^\x60{3}csharp\b", original))
     expected_images = re.findall(r"!\[[^\]]*\]\((images/[^)]+)\)", original)
+    if parser.ordered_items != expected_steps:
+        raise ValueError(f"Ordered list step mismatch: {parser.ordered_items} of {expected_steps}")
     if len(parser.headings) != expected_headings:
         raise ValueError("Heading count mismatch")
     if parser.classes.count("admonition") != expected_notes:
@@ -234,7 +271,8 @@ def main():
             raise ValueError(f"Image missing: {path}")
     (SAMPLE / "index.html").write_text(page, encoding="utf-8")
     print(f"Verified {expected_headings} headings, {expected_notes} notes, {expected_code} code examples, "
-          f"{len(parser.images)} image references, and {len(parser.fragments)} internal links.")
+          f"{len(parser.images)} image references, {parser.ordered_items} ordered steps, "
+          f"and {len(parser.fragments)} internal links.")
 
 if __name__ == "__main__":
     main()
